@@ -1,0 +1,2583 @@
+<!doctype html><html lang="pt-BR"><head><script src="/jogostaka/rpc-bridge.js" data-game="show-torta-na-cara"></script><script>window.TAKA_APP_URL="https://jogos-do-taka.rafaeltakahashi.chatgpt.site/jogos/show-torta-na-cara/";window.TAKA_ASSETS={};</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gerenciador · Show Torta na Cara</title><style>:root{font:16px/1.5 system-ui,sans-serif;color:#19345b;background:#f5ead2}*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:auto;padding:30px 20px}h1{font-size:32px;margin:12px 0}h2{font-size:23px;margin-top:0}a{color:#235f8e;font-weight:750}.tag{display:block;margin-top:25px;letter-spacing:2px;font-size:11px;font-weight:850;color:#937138}section{margin:22px 0;padding:24px;background:#fffbef;border:1px solid #dbccad;border-radius:18px}.choices{display:grid;grid-template-columns:1fr 2fr 1fr;gap:15px}label{font-size:13px;font-weight:750}select{display:block;width:100%;margin-top:8px;min-height:48px;padding:10px;border:1px solid #c5cbbd;border-radius:9px;font:inherit;background:white;color:#19345b}.actions,.savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}button{min-height:48px;padding:12px 16px;border:0;border-radius:10px;background:#19345b;color:white;font:700 14px system-ui;cursor:pointer}.secondary{background:#e5edf0;color:#19345b}.danger{background:#a9324f}textarea{width:100%;min-height:400px;padding:16px;font:14px/1.7 ui-monospace,Consolas,monospace;border:2px solid #bdc9c9;border-radius:12px;resize:vertical;background:white;color:#142940}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cf9d2e;outline-offset:3px}code{overflow-wrap:anywhere;color:#7c5c32}small,.help{color:#73807a}section small{display:block;margin-top:13px}#errors{white-space:pre-line;color:#a42740}#status{color:#236b4e}#status.error{color:#a42740}footer{text-align:center;border-top:2px solid #d3ba85;padding:22px 0;margin-top:30px}footer span,footer strong,footer small{display:block}footer span{font-size:10px;letter-spacing:3px}footer strong{font-size:14px}.savebar a{padding:12px}button:disabled{opacity:.5}[hidden]{display:none!important}@media(max-width:650px){main{padding:18px 12px}section{padding:17px}.choices{grid-template-columns:1fr}.actions button{flex:1 1 140px}h1{font-size:27px}textarea{min-height:350px}.savebar button{width:100%}}
+button:disabled{cursor:wait;opacity:.5}
+</style><script>window.TORTA_APP_URL="https://jogos-do-taka.rafaeltakahashi.chatgpt.site/jogos/show-torta-na-cara/";</script></head><body><main><a id="back">← Ir ao jogo</a><span class="tag">ÁREA DO PROFESSOR</span><h1>Gerenciador de perguntas</h1><section><div class="choices"><label>Ciclo<select id="cycle"><option value="finais">Anos finais · 6º ao 9º</option><option value="medio">Ensino médio · 1ª à 3ª série</option></select></label><label>Matéria<select id="subject"></select></label><label>Dificuldade<select id="level"><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select></label></div><p id="preview"></p><button id="save-ready">Salvar</button></section><button id="custom" class="secondary" aria-expanded="false" aria-controls="editor">Questões personalizadas</button><section id="editor" hidden><h2>Questões personalizadas</h2><button id="copy-prompt" class="secondary">Copiar prompt para IA</button><p>Cole o prompt em uma IA. Ela perguntará somente o nível e o tema. Depois, cole as perguntas geradas abaixo.</p><p>Cole 40 questões por disciplina. O salvamento distribui as corretas em 10 / 10 / 10 / 10, mantendo as respostas certas. Uma questão por linha:</p><code>Pergunta | Alternativa 1 | Alternativa 2 | Alternativa 3 | Alternativa 4 | Correta (1 a 4) | Tema</code><textarea id="questions" aria-label="Questões personalizadas" spellcheck="false"></textarea><textarea id="prompt-fallback" aria-label="Prompt para copiar" readonly hidden></textarea><p id="count"></p><p id="errors" role="alert"></p><div class="actions"><button id="clear" class="danger">Apagar</button><button id="restore" class="secondary">Restaurar</button><button id="save">Salvar</button></div></section><p id="status" role="status" aria-live="polite"></p><p class="help">As perguntas salvas ficam disponíveis neste navegador. Inicie uma nova partida para usá-las.</p><footer><span>AUTORIA</span><strong>Professor Rafael Vieira Takahashi</strong></footer></main><script>/* Banco inicial: 40 questões de Matemática, nível fácil; corretas 10/10/10/10. */
+window.TORTA_PERGUNTAS=[
+  {
+    "pergunta": "Dois triângulos semelhantes têm razão de lados 2. O menor tem área 12 cm². Qual é a área do maior em centímetros quadrados?",
+    "alternativas": [
+      "50",
+      "46",
+      "53",
+      "48"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Há 24 estudantes distribuídos igualmente em 2 equipes. Quantos ficam em cada equipe?",
+    "alternativas": [
+      "14",
+      "10",
+      "17",
+      "12"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Em escala 1:100, uma parede real mede 4 metros. Quantos centímetros deve medir no desenho?",
+    "alternativas": [
+      "4",
+      "6",
+      "2",
+      "9"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Na sequência 2, 5, 8, 11, qual é o próximo termo?",
+    "alternativas": [
+      "14",
+      "16",
+      "19",
+      "12"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Uma compra custa R$ 31 e é paga com R$ 60. Qual é o troco em reais?",
+    "alternativas": [
+      "34",
+      "27",
+      "29",
+      "31"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Qual é o resto da divisão de 23 por 9?",
+    "alternativas": [
+      "5",
+      "7",
+      "10",
+      "3"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um retângulo tem lados 5 m e 7 m. Qual é seu perímetro em metros?",
+    "alternativas": [
+      "22",
+      "26",
+      "29",
+      "24"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "As temperaturas registradas foram 14, 17, 11 e 19 °C. Qual é a amplitude em graus Celsius?",
+    "alternativas": [
+      "6",
+      "13",
+      "10",
+      "8"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Entre 20 participantes, 8 escolheram música. Qual é essa frequência percentual?",
+    "alternativas": [
+      "45",
+      "42",
+      "40",
+      "38"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Uma mensalidade de R$ 200 aumenta 15%. Qual é o novo valor em reais?",
+    "alternativas": [
+      "232",
+      "230",
+      "235",
+      "228"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um veículo percorre 180 km em 6 horas. Qual é a rapidez média em km/h?",
+    "alternativas": [
+      "30",
+      "32",
+      "28",
+      "35"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Se f(x) = 3x − 12, qual é o valor de x que torna f(x) igual a zero?",
+    "alternativas": [
+      "6",
+      "4",
+      "9",
+      "2"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Uma escola precisa de 60 livros e tem 38. Quantos faltam?",
+    "alternativas": [
+      "27",
+      "20",
+      "22",
+      "24"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um piso retangular mede 4 m por 8 m. Qual é sua área em metros quadrados?",
+    "alternativas": [
+      "30",
+      "32",
+      "34",
+      "37"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Uma atividade começa às 8h10min e termina às 10h20min. Qual é a duração em minutos?",
+    "alternativas": [
+      "135",
+      "128",
+      "130",
+      "132"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Uma coleção começa com 2 itens e triplica. Quantos itens tem após essa mudança?",
+    "alternativas": [
+      "4",
+      "6",
+      "8",
+      "11"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Calcule (4 + 4) × 3 − 2. Qual é o resultado?",
+    "alternativas": [
+      "27",
+      "20",
+      "22",
+      "24"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Há 4 camisetas e 5 calças. Quantas combinações com uma camiseta e uma calça são possíveis?",
+    "alternativas": [
+      "18",
+      "25",
+      "22",
+      "20"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um reservatório contém 2500 mL. Quantos litros isso representa?",
+    "alternativas": [
+      "2,5",
+      "7,5",
+      "4,5",
+      "0,5"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um quadrado tem lado 7 cm. Qual é sua área em centímetros quadrados?",
+    "alternativas": [
+      "54",
+      "49",
+      "47",
+      "51"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "R$ 200 rendem juros compostos de 10% por período durante 2 períodos. Qual é o montante em reais?",
+    "alternativas": [
+      "240",
+      "247",
+      "244",
+      "242"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um retângulo tem área 10 cm² e base 2 cm. Qual é a altura em centímetros?",
+    "alternativas": [
+      "10",
+      "5",
+      "3",
+      "7"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Uma turma concluiu três quintos de 50 exercícios. Quantos ainda faltam?",
+    "alternativas": [
+      "22",
+      "25",
+      "20",
+      "18"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "A temperatura passa de −5 °C para 4 °C. Qual foi o aumento em graus Celsius?",
+    "alternativas": [
+      "11",
+      "9",
+      "14",
+      "7"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Quatro máquinas iguais terminam um trabalho em 12 horas. Oito máquinas iguais levam quantas horas?",
+    "alternativas": [
+      "6",
+      "4",
+      "8",
+      "11"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "A chance de chover indicada num modelo é 20%. Qual é a chance percentual complementar de não chover nesse modelo?",
+    "alternativas": [
+      "85",
+      "82",
+      "80",
+      "78"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Uma papelaria vende 3 cadernos a R$ 6 cada e uma pasta a R$ 7. Qual é o total em reais?",
+    "alternativas": [
+      "23",
+      "27",
+      "30",
+      "25"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um capital de R$ 200 rende juros simples de 5% ao mês por 2 meses. Qual é apenas o valor dos juros em reais?",
+    "alternativas": [
+      "25",
+      "18",
+      "22",
+      "20"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um quadrado tem perímetro 24 cm. Qual é o lado em centímetros?",
+    "alternativas": [
+      "4",
+      "6",
+      "8",
+      "11"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Cada unidade de uma receita usa 0,25 kg de farinha. Quanto usam 8 unidades, em quilogramas?",
+    "alternativas": [
+      "2",
+      "0",
+      "4",
+      "7"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um jardim quadrado tem área 25 m². Quantos metros de cerca delimitam todo o jardim?",
+    "alternativas": [
+      "22",
+      "20",
+      "25",
+      "18"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Resolva x + 5 = 11. Qual é x?",
+    "alternativas": [
+      "4",
+      "8",
+      "6",
+      "11"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Calcule 2² + 2 × 2 − 1. Qual é o resultado?",
+    "alternativas": [
+      "9",
+      "5",
+      "7",
+      "12"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Uma biblioteca tem 120 livros; um terço são de literatura. Quantos são de literatura?",
+    "alternativas": [
+      "45",
+      "38",
+      "42",
+      "40"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Resolva 4x − 4 = 2x + 4. Qual é x?",
+    "alternativas": [
+      "4",
+      "2",
+      "9",
+      "6"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Dois ângulos internos de um triângulo medem 20° e 30°. Quanto mede o terceiro, em graus?",
+    "alternativas": [
+      "128",
+      "135",
+      "130",
+      "132"
+    ],
+    "correta": 2,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um produto de R$ 100 recebe desconto de 20%. Qual é o preço final em reais?",
+    "alternativas": [
+      "80",
+      "78",
+      "85",
+      "82"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Uma caixa mede 2 cm × 3 cm × 4 cm. Qual é o volume em centímetros cúbicos?",
+    "alternativas": [
+      "24",
+      "29",
+      "22",
+      "26"
+    ],
+    "correta": 0,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Qual é o máximo divisor comum de 12 e 18?",
+    "alternativas": [
+      "8",
+      "11",
+      "4",
+      "6"
+    ],
+    "correta": 3,
+    "tema": "Matemática"
+  },
+  {
+    "pergunta": "Um cubo tem volume 64 cm³. Qual é a aresta em centímetros?",
+    "alternativas": [
+      "2",
+      "4",
+      "6",
+      "9"
+    ],
+    "correta": 1,
+    "tema": "Matemática"
+  }
+];
+</script><script>(()=>{'use strict';const key='torta-na-cara-perguntas-v1',defaults=JSON.parse(JSON.stringify(window.TORTA_PERGUNTAS)),cloud=typeof google!=='undefined'&&!!google.script?.run;let remote=null,revision=0,loaded=!cloud;
+function validar(bank){return Array.isArray(bank)&&bank.length>0&&bank.length<=3000&&bank.every(q=>q&&typeof q.tema==='string'&&typeof q.pergunta==='string'&&q.pergunta.trim()&&Array.isArray(q.alternativas)&&q.alternativas.length===4&&q.alternativas.every(a=>typeof a==='string'&&a.trim())&&Number.isInteger(q.correta)&&q.correta>=0&&q.correta<4);}
+function carregar(){if(cloud)return JSON.parse(JSON.stringify(remote||defaults));try{const raw=localStorage.getItem(key);if(raw){const data=JSON.parse(raw);if(validar(data))return data;}}catch(e){}return JSON.parse(JSON.stringify(defaults));}
+function rpc(method,args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[method](...args));}
+async function carregarNuvem(){if(!cloud)return carregar();loaded=false;const r=await rpc('carregarPerguntasTorta',[]);if(r.perguntas!==null&&!validar(r.perguntas))throw Error('Banco da planilha inválido.');remote=r.perguntas||JSON.parse(JSON.stringify(defaults));revision=r.revision;loaded=true;return carregar();}
+async function salvar(data){if(!validar(data))throw Error('Confira as perguntas, quatro alternativas e resposta correta. O banco não pode ficar vazio.');if(cloud){if(!loaded)throw Error('Carregue o banco da planilha antes de salvar.');const r=await rpc('salvarPerguntasTorta',[data,revision]);remote=JSON.parse(JSON.stringify(data));revision=r.revision;return;}localStorage.setItem(key,JSON.stringify(data));if(localStorage.getItem(key)!==JSON.stringify(data))throw Error('Não foi possível confirmar o salvamento neste navegador.');}
+window.TortaBanco={carregar,salvar,validar,carregarNuvem,cloud,padrao:()=>JSON.parse(JSON.stringify(defaults))};})();
+</script><script>/* Conteúdos autorais para o gerador de questões. Conceitos distintos, sem preenchimento por troca de nomes/números. */
+(function(){'use strict';const sets={};function add(id,text){sets[id]=text.trim().split('\n').map(row=>{const p=row.split('|');if(p.length!==2)throw Error('Conteúdo inválido: '+id+' '+row);return {term:p[0].trim(),meaning:p[1].trim(),id:id+':'+p[0].trim()}})}
+add('portugues',`
+Substantivo|nomeia seres, objetos, lugares ou ideias
+Adjetivo|atribui característica a um substantivo
+Verbo|expressa ação, estado ou fenômeno da natureza
+Advérbio|modifica verbo, adjetivo ou outro advérbio
+Artigo definido|determina o substantivo como conhecido ou específico
+Pronome pessoal|representa participantes da situação comunicativa
+Preposição|liga termos estabelecendo relação de sentido
+Conjunção coordenativa|liga orações ou termos sintaticamente independentes
+Numeral ordinal|indica posição numa sequência
+Interjeição|expressa reação ou emoção de modo exclamativo
+Sujeito simples|tem apenas um núcleo
+Sujeito composto|tem mais de um núcleo
+Sujeito oculto|é identificado pela desinência verbal ou pelo contexto
+Sujeito indeterminado|existe, mas não é identificado na oração
+Oração sem sujeito|ocorre com verbos impessoais, como haver no sentido de existir
+Predicado verbal|tem como núcleo um verbo significativo
+Predicado nominal|tem como núcleo um predicativo ligado por verbo de ligação
+Objeto direto|completa verbo transitivo sem preposição obrigatória
+Objeto indireto|completa verbo transitivo com preposição exigida
+Vocativo|chama ou interpela o interlocutor
+Aposto explicativo|esclarece um termo anterior e costuma ser isolado por pontuação
+Adjunto adnominal|determina ou caracteriza um substantivo
+Adjunto adverbial|acrescenta circunstância, como tempo ou lugar
+Complemento nominal|completa o sentido de nome com preposição
+Agente da passiva|indica quem pratica a ação na voz passiva
+Voz ativa|apresenta o sujeito como agente da ação verbal
+Voz passiva analítica|emprega verbo auxiliar e particípio para apresentar o sujeito paciente
+Voz reflexiva|apresenta sujeito que pratica e recebe a própria ação
+Concordância verbal|relaciona flexão do verbo ao sujeito
+Concordância nominal|relaciona gênero e número entre nomes e determinantes
+Regência verbal|estuda a relação do verbo com seus complementos
+Crase|resulta da fusão da preposição a com outro a compatível
+Denotação|emprega palavra em sentido literal
+Conotação|emprega palavra em sentido figurado ou contextual
+Sinônimo|tem sentido semelhante ao de outra palavra em determinado contexto
+Antônimo|tem sentido oposto ao de outra palavra
+Homônimo|coincide na forma com outra palavra de sentido diferente
+Parônimo|tem forma parecida com outra palavra, mas sentido diferente
+Polissemia|reúne diferentes sentidos relacionados de uma mesma palavra
+Metáfora|aproxima sentidos sem usar comparação explícita
+Comparação|aproxima elementos por marcador como tal qual ou como
+Metonímia|substitui um termo por outro associado, como autor pela obra
+Personificação|atribui comportamento humano a ser não humano
+Hipérbole|amplia uma ideia por exagero expressivo
+Eufemismo|suaviza uma expressão considerada desagradável
+Antítese|aproxima ideias de sentidos opostos
+Paradoxo|reúne ideias aparentemente contraditórias numa formulação
+Ironia|expressa intenção que pode contrariar o sentido literal
+Aliteração|repete sons consonantais de forma expressiva
+Onomatopeia|representa linguisticamente um som
+Assonância|repete sons vocálicos de forma expressiva
+Pleonasmo expressivo|repete uma ideia para reforçar o sentido
+Anáfora expressiva|repete palavra ou expressão no início de segmentos
+Elipse|omite termo recuperável pelo contexto
+Zeugma|omite termo já expresso anteriormente
+Discurso direto|reproduz fala de personagem com delimitação explícita
+Discurso indireto|apresenta fala de personagem pela voz do narrador
+Discurso indireto livre|mistura vozes de narrador e personagem sem fronteira explícita
+Narrador observador|narra de fora e relata ações perceptíveis
+Narrador personagem|participa da história que conta
+Narrador onisciente|pode revelar pensamentos e sentimentos das personagens
+Coesão referencial|retoma ou antecipa informações por elementos de referência
+Coesão sequencial|liga segmentos por relações como causa ou oposição
+Coerência|organiza sentidos compatíveis numa unidade compreensível
+Ambiguidade|permite mais de uma interpretação
+Pressuposto|é informação implícita acionada por marca linguística
+Subentendido|é inferência contextual sem marca linguística obrigatória
+Intertextualidade|relaciona um texto a outros textos
+Variedade linguística|reflete diferenças de uso ligadas a grupos e situações
+Adequação linguística|ajusta o uso da língua ao contexto comunicativo
+Oração concessiva|indica obstáculo que não impede a ação principal
+Oração final|indica propósito da ação principal
+`);
+add('redacao',`
+Tese|posição central defendida num texto argumentativo
+Argumento|razão oferecida para sustentar uma posição
+Evidência|dado verificável usado para apoiar uma afirmação
+Contra-argumento|objeção possível à posição defendida
+Refutação|resposta fundamentada a uma objeção
+Introdução|apresenta tema e orienta a leitura do texto
+Desenvolvimento|expande ideias e sustenta o raciocínio
+Conclusão|fecha o percurso argumentativo sem abandonar a questão central
+Tema|assunto geral delimitado pela proposta
+Recorte temático|escolha de um aspecto específico do assunto
+Problematização|formula a questão que exige análise
+Planejamento textual|organiza objetivo, ideias e sequência antes da escrita
+Rascunho|primeira versão aberta a modificações
+Revisão de conteúdo|confere ideias, pertinência e sustentação do texto
+Revisão linguística|confere construção de frases, ortografia e pontuação
+Reescrita|produz nova versão após avaliar o texto
+Parágrafo|unidade organizada em torno de um núcleo de sentido
+Tópico frasal|apresenta a ideia principal de um parágrafo
+Progressão temática|acrescenta informação sem perder o fio do assunto
+Repetição improdutiva|retoma a mesma ideia sem avançar na discussão
+Exemplificação|concretiza uma ideia por um caso particular
+Comparação argumentativa|relaciona casos por semelhanças ou diferenças relevantes
+Argumento de autoridade|recorre a fonte competente e pertinente ao assunto
+Argumento por dados|usa informações quantitativas com contexto e fonte
+Causa e consequência|relaciona fatores a seus possíveis efeitos
+Generalização apressada|conclui sobre um conjunto a partir de casos insuficientes
+Falso dilema|reduz indevidamente uma questão a apenas duas opções
+Ataque pessoal|desqualifica a pessoa em vez de avaliar seu argumento
+Apelo à popularidade|trata aceitação coletiva como prova suficiente de verdade
+Correlação|indica associação entre variáveis sem provar causalidade
+Fonte primária|apresenta registro ou dado próximo à origem da informação
+Fonte secundária|analisa ou reorganiza informações de fontes anteriores
+Citação direta|reproduz trecho com indicação de autoria
+Paráfrase|reformula ideia de fonte com palavras próprias e crédito
+Plágio|apresenta criação alheia como se fosse própria
+Referência|permite localizar a fonte utilizada
+Resumo|condensa as ideias principais de um texto
+Resenha|apresenta uma obra e pode avaliá-la com critérios
+Sinopse|expõe de forma breve o conteúdo geral de uma obra
+Fichamento|registra informações de leitura para consulta posterior
+Artigo de opinião|defende ponto de vista sobre questão de interesse público
+Editorial|expressa posição institucional de um veículo
+Notícia|informa acontecimento com dados essenciais
+Reportagem|aprofunda um assunto com apuração e diferentes fontes
+Crônica|explora situações cotidianas com tratamento literário
+Conto|constrói narrativa breve com conflito concentrado
+Poema|explora organização expressiva da linguagem e dos versos
+Carta aberta|dirige reivindicação ou posicionamento a destinatário público
+Manifesto|declara princípios ou reivindicações de um grupo
+Relato pessoal|narra experiência vivida pelo enunciador
+Biografia|apresenta percurso de vida de outra pessoa
+Autobiografia|apresenta percurso de vida narrado pelo próprio sujeito
+Texto instrucional|orienta ações por procedimentos ou comandos
+Divulgação científica|comunica conhecimento científico a público mais amplo
+Lide|reúne informações fundamentais no início da notícia
+Título informativo|antecipa o assunto de modo claro e pertinente
+Legenda|contextualiza elemento visual e sua relação com o texto
+Inferência de leitura|constrói conclusão apoiada em pistas do texto
+Fato|afirmação sobre ocorrência que pode ser verificada
+Opinião|avaliação ou posicionamento de um enunciador
+Finalidade comunicativa|objetivo que orienta a produção do texto
+Público-alvo|grupo de leitores a quem o texto se dirige
+Registro formal|uso linguístico adequado a situações de maior formalidade
+Marcador de oposição|liga ideias contrastantes, como porém
+Marcador de conclusão|sinaliza decorrência do raciocínio, como portanto
+Marcador de adição|acrescenta informação, como além disso
+Marcador de explicação|esclarece uma informação, como isto é
+Proposta de intervenção|apresenta ação para enfrentar problema discutido
+Agente de intervenção|responsável por executar a ação proposta
+Meio de intervenção|forma ou recurso usado para realizar a ação
+Finalidade de intervenção|resultado pretendido com a ação proposta
+Detalhamento de intervenção|especifica aspecto concreto da proposta
+`);
+add('ingles',`
+Present simple|descreve hábitos ou fatos gerais em inglês
+Present continuous|descreve ação em andamento com be e verbo em ing
+Past simple|descreve ação concluída num momento passado
+Past continuous|descreve ação em andamento em determinado momento passado
+Present perfect|liga uma ação passada ao presente com have e particípio
+Future with will|pode expressar decisão tomada no momento da fala
+Going to|pode expressar plano anterior ou previsão baseada em evidência
+Can|expressa capacidade ou possibilidade
+Must|pode expressar obrigação forte
+Should|pode expressar recomendação
+May|pode expressar permissão ou possibilidade
+Must not|expressa proibição
+Do not have to|expressa ausência de necessidade
+Could|pode expressar habilidade passada ou pedido polido
+Comparative adjective|compara duas entidades, como bigger
+Superlative adjective|destaca um elemento num grupo, como the biggest
+Countable noun|admite contagem em unidades, como book
+Uncountable noun|normalmente não admite contagem direta, como information
+Many|quantifica substantivos contáveis no plural
+Much|quantifica substantivos incontáveis
+A few|indica pequena quantidade de elementos contáveis
+A little|indica pequena quantidade de algo incontável
+Some|indica quantidade indefinida e é comum em afirmações
+Any|é frequente em perguntas e negativas sobre quantidade indefinida
+There is|indica existência com expressão singular
+There are|indica existência com expressão plural
+Personal subject pronoun|ocupa função de sujeito, como she
+Object pronoun|ocupa função de objeto, como him
+Possessive adjective|acompanha um nome indicando posse, como my book
+Possessive pronoun|substitui expressão de posse, como mine
+Reflexive pronoun|retoma o próprio sujeito, como herself
+Who|pergunta ou faz referência a pessoa
+Where|pergunta ou faz referência a lugar
+When|pergunta ou faz referência a tempo
+Why|pergunta por uma razão
+How|pergunta por maneira ou modo
+Whose|pergunta por posse
+Which|seleciona entre possibilidades identificadas
+And|acrescenta ou conecta informações
+But|introduz contraste
+Because|introduz uma razão
+Although|introduz concessão
+Therefore|introduz conclusão ou consequência
+If|introduz condição
+Unless|introduz condição equivalente a se não
+Before|indica anterioridade
+After|indica posterioridade
+During|situa ocorrência no decorrer de um período
+Since in time expressions|marca ponto inicial de uma duração
+For in time expressions|marca extensão de uma duração
+Skimming|lê rapidamente para identificar o sentido geral
+Scanning|busca rapidamente informação específica no texto
+Cognate|tem forma e sentido semelhantes em línguas relacionadas
+False friend actually|significa na verdade, e não atualmente
+False friend pretend|significa fingir, e não pretender
+False friend library|significa biblioteca, e não livraria
+False friend parents|significa pais, e não parentes
+False friend push|significa empurrar, e não puxar
+False friend college|pode designar instituição de ensino superior, e não colégio básico
+Context clue|ajuda a inferir sentido por informações ao redor
+Main idea|ideia central de um texto ou parágrafo
+Supporting detail|informação que sustenta uma ideia central
+Headline|título destacado de notícia em inglês
+Caption|texto breve que acompanha imagem
+Formal greeting|saudação adequada a comunicação profissional
+Polite request|pedido que usa recursos como please ou could you
+Passive voice|apresenta sujeito paciente com be e particípio
+First conditional|relaciona condição possível a resultado futuro
+Second conditional|expressa hipótese pouco provável ou imaginária no presente
+Reported speech|relata fala de outra pessoa com adaptação do enunciado
+Relative clause|acrescenta informação sobre um nome usando elemento relativo
+Imperative|expressa comando ou instrução com forma verbal básica
+`);
+add('arte',`
+Ponto visual|marca elementar que pode organizar uma composição
+Linha de contorno|delimita a forma de uma figura
+Forma geométrica|usa configuração como círculo ou triângulo
+Forma orgânica|apresenta contorno irregular associado a formas naturais
+Textura visual|sugere qualidade de superfície por recursos da imagem
+Textura tátil|é percebida pelo contato com uma superfície
+Cores primárias em pigmentos tradicionais|correspondem ao modelo vermelho, amarelo e azul
+Cores primárias de luz|correspondem ao modelo vermelho, verde e azul
+Cor complementar|ocupa posição oposta a outra no círculo cromático adotado
+Cores quentes|incluem famílias de vermelho, laranja e amarelo
+Cores frias|incluem famílias de azul, verde e violeta
+Monocromia|explora variações de uma mesma cor
+Policromia|emprega várias cores numa composição
+Valor tonal|indica grau de claro ou escuro
+Saturação|indica intensidade ou pureza percebida de uma cor
+Contraste visual|destaca diferenças entre elementos da composição
+Equilíbrio simétrico|organiza pesos visuais de modo espelhado
+Equilíbrio assimétrico|equilibra elementos diferentes sem espelhamento
+Ponto focal|concentra atenção visual numa composição
+Perspectiva linear|usa linhas convergentes para sugerir profundidade
+Ponto de fuga|recebe convergência de linhas numa perspectiva
+Escorço|representa forma encurtada pela posição em relação ao observador
+Luz e sombra|modelam visualmente o volume de uma figura
+Natureza-morta|representa objetos inanimados organizados
+Retrato|representa uma pessoa como tema central
+Paisagem|representa espaço natural ou transformado como tema
+Abstração|afasta-se da representação reconhecível de objetos
+Figuração|representa formas identificáveis no mundo
+Colagem|combina fragmentos ou materiais sobre um suporte
+Gravura|produz imagem por impressão a partir de uma matriz
+Xilogravura|usa matriz de madeira para impressão
+Escultura|organiza formas tridimensionais no espaço
+Instalação|articula objetos e espaço na experiência do público
+Performance|usa ação do artista como parte central da obra
+Intervenção urbana|atua artisticamente no espaço da cidade
+Patrimônio material|abrange bens culturais físicos, como edificações
+Patrimônio imaterial|abrange práticas, saberes e expressões culturais
+Curadoria|seleciona e relaciona obras segundo uma proposta
+Mediação cultural|favorece relações entre público e produção artística
+Arte rupestre|compreende registros visuais em superfícies rochosas
+Renascimento|valorizou referências clássicas e estudos de perspectiva
+Barroco|explorou dramaticidade, movimento e contrastes de luz
+Impressionismo|investigou efeitos de luz e percepção do instante
+Expressionismo|intensificou formas e cores para expressar subjetividade
+Cubismo|fragmentou formas e articulou diferentes pontos de vista
+Surrealismo|explorou relações associadas a sonho e inconsciente
+Modernismo brasileiro|buscou renovação artística e debate sobre identidade nacional
+Semana de Arte Moderna de 1922|foi evento de renovação artística realizado em São Paulo
+Arte contemporânea|reúne práticas recentes e questionamentos sobre linguagens e contextos
+Timbre|permite distinguir fontes sonoras com mesma altura
+Altura sonora|diferencia sons graves e agudos
+Intensidade sonora musical|diferencia sons percebidos como fortes e fracos
+Duração sonora|indica tempo de permanência de um som
+Ritmo musical|organiza durações e acentos no tempo
+Melodia|organiza sucessão de alturas sonoras
+Harmonia|relaciona sons simultâneos numa organização musical
+Pulso musical|fornece referência regular de tempo
+Andamento|indica velocidade da execução musical
+Dinâmica musical|orienta variações de intensidade na execução
+Silêncio musical|participa da organização por pausas
+Dramaturgia|organiza ações e conflitos de uma obra cênica
+Cenografia|constrói o espaço visual da cena
+Figurino|compõe roupas e acessórios das personagens
+Iluminação cênica|usa luz para construir visibilidade e sentido na cena
+Improvisação teatral|cria ações cênicas durante a realização
+Expressão corporal|comunica por gestos, posturas e movimentos
+Coreografia|organiza movimentos numa composição de dança
+Kinesfera|espaço alcançável pelo corpo sem deslocar sua base
+Plano cinematográfico|trecho de imagem entre dois cortes
+Enquadramento|seleciona o que fica dentro dos limites da imagem
+Montagem audiovisual|relaciona planos e sons numa sequência
+Storyboard|planeja visualmente cenas por uma sequência de quadros
+`);
+add('educacao-fisica',`
+Cultura corporal|reúne práticas sociais como jogos, danças, lutas e esportes
+Jogo cooperativo|prioriza objetivos compartilhados entre participantes
+Jogo competitivo|organiza disputa segundo regras acordadas
+Esporte de invasão|disputa território para atingir meta adversária
+Esporte de rede|envia objeto sobre rede ou parede conforme regras
+Esporte de marca|compara medidas como tempo, distância ou carga
+Esporte de precisão|busca atingir alvo com maior exatidão
+Esporte técnico-combinatório|avalia sequências de movimentos por critérios técnicos
+Esporte de combate|opõe participantes em confronto corporal regulamentado
+Fair play|orienta respeito a regras, adversários e integridade da disputa
+Inclusão na prática corporal|adapta condições para ampliar participação
+Acessibilidade esportiva|remove barreiras de acesso à prática e ao espaço
+Regra adaptada|modifica condição do jogo para atender objetivo pedagógico
+Tática coletiva|organiza decisões da equipe diante de situações do jogo
+Técnica esportiva|forma de executar habilidade específica da modalidade
+Ataque|busca construir oportunidade de pontuar
+Defesa|busca impedir progressão e pontuação adversária
+Transição no jogo|mudança entre organização ofensiva e defensiva
+Passe|transfere controle da bola a companheiro
+Drible no basquete|desloca a bola por quique controlado
+Condução no futebol|desloca a bola mantendo domínio com os pés
+Saque no voleibol|coloca a bola em jogo a partir da zona de saque
+Bloqueio no voleibol|tenta interceptar ataque próximo à rede
+Manchete no voleibol|usa antebraços para controlar a bola
+Rebote no basquete|recupera bola após tentativa de arremesso
+Arremesso no handebol|dirige a bola ao gol com lançamento da mão
+Impedimento no futebol|depende da posição e da participação na jogada, não só de estar adiantado
+Atletismo|abrange provas de corridas, saltos, lançamentos e arremessos
+Revezamento|distribui percurso da prova entre integrantes de uma equipe
+Salto em distância|mede alcance horizontal obtido após impulsão
+Corrida de resistência|exige manutenção do esforço por percurso mais longo
+Natação|organiza deslocamento na água por estilos e provas
+Ginástica artística|combina habilidades em aparelhos e solo
+Ginástica rítmica|combina movimento corporal e manejo de aparelhos
+Ginástica geral|integra manifestações ginásticas com possibilidades de participação
+Capoeira|articula luta, jogo, música e expressão cultural
+Judô|usa técnicas de projeção e controle numa luta regulamentada
+Luta e violência|distinguem confronto consentido com regras de agressão sem esse acordo
+Dança de salão|organiza interação de pares em diferentes ritmos
+Danças urbanas|reúnem linguagens corporais ligadas a contextos urbanos
+Danças populares|expressam práticas e identidades de comunidades
+Ritmo corporal|organiza movimentos em relação a referências temporais
+Consciência corporal|percebe postura, movimento e sensações do próprio corpo
+Coordenação motora|articula movimentos para realizar uma tarefa
+Equilíbrio corporal|mantém ou recupera estabilidade em diferentes posições
+Agilidade|permite mudar direção ou posição com controle
+Velocidade motora|permite executar deslocamento ou ação em pouco tempo
+Força muscular|capacidade de produzir tensão para vencer ou sustentar resistência
+Resistência física|capacidade de sustentar esforço ao longo do tempo
+Flexibilidade|relaciona amplitude de movimento das articulações
+Aquecimento|prepara gradualmente o organismo para a atividade
+Volta à calma|reduz gradualmente a intensidade após a prática
+Alongamento|explora amplitude de movimento de estruturas corporais
+Frequência cardíaca|número de batimentos do coração por unidade de tempo
+Atividade física|movimento corporal que eleva gasto energético acima do repouso
+Exercício físico|atividade planejada e organizada com objetivo específico
+Comportamento sedentário|envolve baixo gasto energético em posição sentada ou reclinada
+Lazer ativo|usa tempo disponível em práticas com movimento corporal
+Autocuidado na prática|considera limites, condições e segurança individuais
+Hidratação|reposição de água necessária ao funcionamento do organismo
+Descanso|participa da recuperação entre esforços
+Segurança em trilhas|exige planejamento de percurso, condições e comunicação
+Orientação esportiva|usa mapa e pontos de controle para percorrer terreno
+Prática de aventura|envolve desafios corporais e avaliação de riscos do ambiente
+Esporte paralímpico|inclui modalidades adaptadas e critérios de classificação
+Goalball|usa bola sonora e vendas para uniformizar a condição visual
+Bocha paralímpica|busca posicionar bolas próximas à bola-alvo
+Estereótipo de gênero no esporte|limita participação por expectativas sociais sobre gênero
+Racismo no esporte|manifesta discriminação racial em práticas e instituições esportivas
+Mídia esportiva|seleciona e apresenta narrativas sobre práticas e atletas
+Imagem corporal|percepção e avaliação que a pessoa faz do próprio corpo
+Doping|uso de práticas ou substâncias proibidas segundo regras esportivas
+`);
+add('ciencias',`
+Ser vivo|apresenta organização celular e processos de manutenção da vida
+Célula|unidade estrutural e funcional básica dos seres vivos
+Membrana plasmática|delimita a célula e controla trocas com o meio
+Citoplasma|região celular que abriga estruturas e diversas reações
+Núcleo celular|abriga o material genético em células eucarióticas
+Mitocôndria|participa da respiração celular e produção de ATP
+Cloroplasto|realiza fotossíntese em células que possuem essa organela
+Parede celular|estrutura externa de sustentação presente em vários grupos de seres vivos
+Unicelular|organismo constituído por uma célula
+Multicelular|organismo constituído por muitas células
+Tecido|conjunto organizado de células com funções relacionadas
+Órgão|estrutura formada por diferentes tecidos que atuam em conjunto
+Sistema do corpo|conjunto de órgãos com funções articuladas
+Digestão|transforma alimentos em componentes que podem ser absorvidos
+Respiração pulmonar|realiza trocas gasosas entre ar e organismo
+Circulação|transporta substâncias pelo organismo
+Excreção|elimina produtos do metabolismo
+Sistema nervoso|processa informações e coordena respostas do organismo
+Sistema endócrino|coordena funções por substâncias chamadas hormônios
+Esqueleto|contribui para sustentação, proteção e movimento
+Músculo esquelético|produz movimento ao atuar com o esqueleto
+Fotossíntese|usa energia luminosa para produzir matéria orgânica
+Respiração celular|libera energia química de moléculas orgânicas
+Produtor|produz matéria orgânica a partir de fontes não orgânicas de carbono
+Consumidor|obtém matéria orgânica alimentando-se de outros organismos
+Decompositor|atua na transformação de restos orgânicos e reciclagem de nutrientes
+Cadeia alimentar|representa sequência linear de relações de alimentação
+Teia alimentar|representa conjunto interligado de relações alimentares
+Habitat|local onde uma espécie vive
+Nicho ecológico|conjunto de relações e condições de vida de uma espécie
+População biológica|indivíduos da mesma espécie numa área e período
+Comunidade biológica|conjunto de populações que convivem numa área
+Ecossistema|integra seres vivos e fatores físicos de um ambiente
+Biodiversidade|variedade de vida em genes, espécies e ecossistemas
+Extinção|desaparecimento de uma espécie
+Espécie invasora|espécie introduzida que se estabelece e causa impactos no ambiente
+Matéria|possui massa e ocupa espaço
+Massa|medida da quantidade de matéria e da inércia de um corpo
+Volume|medida do espaço ocupado por um corpo
+Densidade|razão entre massa e volume
+Estado sólido|mantém forma e volume aproximadamente definidos
+Estado líquido|mantém volume e assume forma do recipiente
+Estado gasoso|expande-se para ocupar o recipiente disponível
+Fusão|passagem do estado sólido para o líquido
+Solidificação|passagem do estado líquido para o sólido
+Vaporização|passagem do estado líquido para o gasoso
+Condensação|passagem do estado gasoso para o líquido
+Sublimação|passagem direta entre estado sólido e gasoso
+Mistura homogênea|apresenta uma fase observável
+Mistura heterogênea|apresenta mais de uma fase observável
+Filtração|separa sólido de fluido por meio de barreira porosa
+Decantação|separa componentes após diferença de densidade favorecer sedimentação
+Destilação|separa componentes por vaporização seguida de condensação
+Transformação química|forma substâncias diferentes das iniciais
+Transformação física|altera estado ou forma sem exigir mudança de composição química
+Energia cinética|está associada ao movimento
+Energia potencial gravitacional|depende da posição num campo gravitacional
+Condução térmica|transfere energia por interações sem transporte macroscópico de matéria
+Convecção térmica|transfere energia com movimento de fluido
+Radiação térmica|transfere energia por ondas eletromagnéticas
+Circuito fechado|oferece caminho contínuo para corrente elétrica
+Condutor elétrico|permite movimentação de cargas com relativa facilidade
+Isolante elétrico|dificulta movimentação de cargas elétricas
+Rotação terrestre|movimento associado à alternância de dia e noite
+Translação terrestre|movimento orbital da Terra em torno do Sol
+Estações do ano|resultam da inclinação do eixo terrestre combinada ao movimento orbital
+Fases da Lua|variam com a posição relativa entre Sol, Terra e Lua
+Eclipse solar|ocorre quando a Lua se coloca entre Sol e Terra
+Eclipse lunar|ocorre quando a Lua atravessa a sombra da Terra
+Ciclo da água|integra evaporação, condensação, precipitação e outros fluxos
+Efeito estufa natural|retém parte da energia térmica e ajuda a manter temperatura terrestre
+Camada de ozônio|absorve parcela importante da radiação ultravioleta solar
+`);
+add('historia',`
+Fonte histórica|vestígio analisado para investigar experiências humanas no tempo
+Fonte oral|registro de memória ou relato falado
+Fonte material|objeto ou estrutura física usado como vestígio histórico
+Fonte escrita|registro textual analisado historicamente
+Anacronismo|atribui a outra época categorias inadequadas ao seu contexto
+Periodização|organiza o tempo histórico por critérios escolhidos
+Patrimônio histórico|bens e referências associados à memória coletiva
+Arqueologia|investiga sociedades por vestígios materiais
+Nomadismo|modo de vida com deslocamentos frequentes
+Sedentarização|processo de fixação mais duradoura num território
+Revolução Neolítica|ampliação da agricultura e mudanças nas formas de vida
+Mesopotâmia|região entre Tigre e Eufrates onde se desenvolveram antigas cidades
+Escrita cuneiforme|sistema de escrita em sinais gravados associado à Mesopotâmia
+Egito antigo|sociedade cujo desenvolvimento se relacionou ao vale do Nilo
+Faraó|autoridade política e religiosa no Egito antigo
+Pólis grega|cidade-Estado com organização política própria
+Democracia ateniense antiga|participação política restrita a um grupo de cidadãos homens
+Esparta|pólis conhecida por organização militar e divisão social específica
+República romana|período romano com instituições como Senado e magistraturas
+Império romano|período de centralização política em torno do imperador
+Cristianismo antigo|religião surgida no contexto do domínio romano na Judeia
+Feudalismo|relações medievais ligadas a posse da terra e dependência pessoal
+Servidão medieval|condição de trabalho e obrigações ligada à terra senhorial
+Vassalagem|vínculo de compromisso entre membros da nobreza medieval
+Islamismo|religião monoteísta surgida na Península Arábica no século VII
+Cruzadas|expedições medievais com objetivos religiosos e políticos
+Renascimento comercial medieval|expansão de trocas e cidades na Europa medieval
+Humanismo renascentista|valorização dos estudos clássicos e da experiência humana
+Reforma Protestante|movimentos do século XVI que romperam com a Igreja de Roma
+Contrarreforma|reações e reformas católicas diante do protestantismo
+Absolutismo|modelo de centralização do poder monárquico
+Mercantilismo|políticas econômicas modernas de fortalecimento do Estado e comércio
+Expansão marítima europeia|processo de navegações e conquista de rotas a partir do século XV
+Colonização|dominação territorial com exploração e reorganização de sociedades
+Escravização atlântica|tráfico forçado e exploração de africanos nas Américas
+Quilombo|comunidade associada à resistência e autonomia de pessoas escravizadas
+Povos indígenas no Brasil|sociedades diversas presentes antes e depois da conquista europeia
+Economia açucareira colonial|produção exportadora com plantation e trabalho escravizado
+Bandeirantismo|expedições coloniais que incluíram apresamento indígena e busca de metais
+Mineração colonial|atividade que intensificou ocupação de áreas do interior no século XVIII
+Inconfidência Mineira|movimento de 1789 contra aspectos do domínio português em Minas
+Conjuração Baiana|movimento de 1798 com reivindicações políticas e sociais em Salvador
+Iluminismo|correntes que valorizaram razão e crítica a poderes tradicionais
+Revolução Francesa|processo iniciado em 1789 que transformou instituições francesas
+Revolução Industrial|transformação produtiva ligada à mecanização e ao trabalho fabril
+Ludismo|resistência operária que incluiu destruição de máquinas
+Movimento operário|organização de trabalhadores por direitos e condições de vida
+Independência do Brasil|ruptura política com Portugal declarada em 1822
+Primeiro Reinado|período brasileiro governado por Dom Pedro I
+Período Regencial|fase entre a abdicação de Dom Pedro I e o Segundo Reinado
+Segundo Reinado|período brasileiro governado por Dom Pedro II
+Lei Áurea|lei de 1888 que aboliu juridicamente a escravidão no Brasil
+Proclamação da República|mudança do regime monárquico brasileiro em 1889
+Coronelismo|relações de poder local ligadas ao controle político na Primeira República
+Imperialismo do século XIX|expansão de domínio de potências sobre territórios africanos e asiáticos
+Primeira Guerra Mundial|conflito de 1914 a 1918 ligado a rivalidades entre potências
+Revolução Russa|processos de 1917 que derrubaram o czarismo e levaram bolcheviques ao poder
+Crise de 1929|colapso financeiro que aprofundou a Grande Depressão
+Fascismo|movimento autoritário nacionalista surgido na Itália
+Nazismo|ideologia totalitária alemã marcada por racismo e antissemitismo
+Holocausto|genocídio nazista que assassinou cerca de seis milhões de judeus
+Segunda Guerra Mundial|conflito de 1939 a 1945 entre Eixo e Aliados
+Organização das Nações Unidas|organização criada em 1945 para cooperação internacional
+Guerra Fria|rivalidade entre blocos liderados por Estados Unidos e União Soviética
+Descolonização|processos de independência de territórios coloniais
+Era Vargas|períodos de governo brasileiro associados a Getúlio Vargas
+Estado Novo|ditadura brasileira de 1937 a 1945
+Ditadura militar brasileira|regime autoritário iniciado em 1964 e encerrado em 1985
+Diretas Já|mobilização por eleições presidenciais diretas na década de 1980
+Constituição brasileira de 1988|marco jurídico da redemocratização e ampliação de direitos
+Movimento de mulheres|organização histórica por direitos e igualdade de gênero
+Movimento negro|organização histórica contra racismo e por direitos da população negra
+`);
+add('geografia',`
+Espaço geográfico|resulta das relações entre sociedade e natureza
+Paisagem geográfica|reúne elementos percebidos de um espaço em determinado momento
+Lugar|espaço associado a experiências e vínculos cotidianos
+Território|espaço delimitado por relações de poder
+Região|recorte espacial definido por critérios comuns
+Escala cartográfica|relaciona distância no mapa à distância real
+Legenda cartográfica|explica símbolos e cores do mapa
+Orientação cartográfica|indica referências de direção no mapa
+Latitude|distância angular em relação à linha do Equador
+Longitude|distância angular em relação ao meridiano de Greenwich
+Paralelos|linhas de referência orientadas no sentido leste-oeste
+Meridianos|linhas de referência que ligam os polos
+Projeção cartográfica|representa superfície curva em plano com distorções
+Curva de nível|liga pontos de mesma altitude num mapa
+Mapa temático|representa distribuição espacial de um assunto específico
+Sensoriamento remoto|obtém informações da superfície por sensores a distância
+Sistema de informação geográfica|integra dados espaciais para consulta e análise
+Fuso horário|organiza referências horárias ligadas à longitude
+Tempo atmosférico|condições da atmosfera num lugar e momento
+Clima|padrão das condições atmosféricas ao longo de períodos extensos
+Umidade do ar|quantidade de vapor de água presente no ar
+Pressão atmosférica|efeito do peso da coluna de ar sobre uma superfície
+Massa de ar|porção extensa de ar com características de temperatura e umidade
+Frente fria|zona de encontro em que ar frio avança sobre ar mais quente
+Chuva orográfica|forma-se quando ar úmido sobe ao encontrar relevo
+Chuva convectiva|relaciona-se à subida de ar aquecido e úmido
+Ilha de calor|aquecimento urbano relativo a áreas vizinhas menos construídas
+Amplitude térmica|diferença entre temperaturas máxima e mínima num período
+Relevo|conjunto das formas da superfície terrestre
+Planalto|forma de relevo em que processos erosivos predominam
+Planície|forma de relevo em que deposição de sedimentos predomina
+Depressão relativa|área mais baixa que terrenos próximos
+Intemperismo|alteração de rochas por processos físicos, químicos ou biológicos
+Erosão|remoção e transporte de materiais da superfície
+Sedimentação|deposição de materiais transportados
+Tectônica de placas|explica movimentos de grandes blocos da litosfera
+Vulcanismo|envolve ascensão de magma e emissão de materiais
+Terremoto|vibração associada à liberação de energia na crosta
+Bacia hidrográfica|área drenada por um rio e seus afluentes
+Divisor de águas|separa áreas de drenagem de bacias
+Nascente|local de início de um curso de água
+Foz|local onde um rio desemboca
+Aquífero|formação que armazena e permite circulação de água subterrânea
+Mata ciliar|vegetação situada junto a cursos de água
+Assoreamento|acúmulo de sedimentos que reduz capacidade de corpos de água
+Bioma|conjunto regional de ecossistemas com características predominantes
+Amazônia|bioma brasileiro com ampla floresta tropical úmida
+Cerrado|bioma brasileiro com formações savânicas e grande diversidade
+Caatinga|bioma brasileiro associado ao clima semiárido
+Mata Atlântica|bioma brasileiro historicamente muito fragmentado pela ocupação
+Pantanal|bioma brasileiro marcado por áreas sazonalmente inundadas
+Pampa|bioma brasileiro com predomínio de campos no sul
+Urbanização|aumento da participação e da influência da população urbana
+Metropolização|concentração de funções e população em grandes centros urbanos
+Conurbação|integração física de áreas urbanas de municípios vizinhos
+Rede urbana|relações entre cidades por fluxos e funções
+Segregação socioespacial|separação desigual de grupos e oportunidades no espaço
+Gentrificação|valorização de área urbana que pode deslocar moradores de menor renda
+Migração|mudança de residência entre áreas
+Êxodo rural|migração do campo para a cidade
+Imigração|entrada de pessoas num território para nele residir
+Emigração|saída de pessoas de um território para residir em outro
+Migração pendular|deslocamento recorrente entre residência e trabalho ou estudo
+Densidade demográfica|razão entre população e área
+Crescimento vegetativo|diferença entre nascimentos e mortes
+Transição demográfica|mudanças históricas nas taxas de natalidade e mortalidade
+Pirâmide etária|representação da população por idade e sexo
+Globalização|intensificação de conexões e fluxos entre diferentes partes do mundo
+Divisão internacional do trabalho|distribuição de funções produtivas entre países
+Cadeia produtiva|sequência articulada de etapas até o produto final
+Matriz energética|conjunto das fontes de energia utilizadas numa sociedade
+Desenvolvimento sustentável|busca atender necessidades presentes considerando limites e gerações futuras
+`);
+add('financeira',`
+Receita pessoal|entrada de dinheiro no orçamento
+Despesa pessoal|saída de dinheiro no orçamento
+Saldo orçamentário|diferença entre receitas e despesas de um período
+Orçamento|planejamento e registro de entradas e saídas
+Despesa fixa|tende a se repetir com valor relativamente estável
+Despesa variável|muda conforme consumo ou decisões do período
+Despesa eventual|ocorre de forma não regular
+Necessidade de consumo|gasto ligado a condição essencial no contexto da pessoa
+Desejo de consumo|gasto associado a preferência que pode ser adiada
+Meta financeira|objetivo de uso de recursos com prazo e valor definidos
+Reserva de emergência|recursos separados para imprevistos
+Poupança como hábito|separação de parte da renda para uso futuro
+Planejamento de compra|avalia preço, necessidade e impacto no orçamento
+Pesquisa de preços|compara ofertas equivalentes antes da compra
+Custo por unidade|permite comparar embalagens ou quantidades diferentes
+Custo de oportunidade|benefício da melhor alternativa abandonada numa escolha
+Desconto|redução em relação ao preço de referência
+Acréscimo|aumento em relação ao valor de referência
+Porcentagem|razão expressa por cada cem unidades
+Juro|remuneração ou custo pelo uso de dinheiro ao longo do tempo
+Juro simples|incide sobre o capital inicial a cada período
+Juro composto|incide sobre o saldo acumulado a cada período
+Capital inicial|valor aplicado ou emprestado no início
+Montante|capital acrescido de juros ao final de um período
+Taxa de juros|percentual de remuneração ou custo por período
+Prazo financeiro|intervalo de tempo da operação
+Inflação|aumento persistente do nível geral de preços
+Poder de compra|quantidade de bens e serviços que o dinheiro permite adquirir
+Deflação|queda persistente do nível geral de preços
+Rendimento nominal|variação monetária sem descontar a inflação
+Rendimento real|variação de poder de compra após considerar inflação
+Crédito|possibilidade de usar recursos com obrigação de pagamento futuro
+Empréstimo|recebimento de valor para devolver conforme condições acordadas
+Financiamento|crédito geralmente vinculado à aquisição de bem ou serviço
+Parcela|parte de um pagamento dividido em períodos
+Custo efetivo total|reúne juros e outros custos da operação de crédito
+Inadimplência|descumprimento de obrigação de pagamento no prazo
+Endividamento|existência de obrigações financeiras a pagar
+Renegociação|revisão acordada de condições de uma dívida
+Pagamento mínimo de cartão|quita apenas parte da fatura e pode gerar financiamento do restante
+Débito|pagamento que utiliza saldo disponível na conta
+Crédito no cartão|pagamento que gera obrigação em fatura futura
+Pix|meio de transferência e pagamento instantâneo brasileiro
+Boleto|documento de cobrança com informações para pagamento
+Comprovante|registro que permite demonstrar uma transação
+Extrato bancário|listagem de movimentações e saldos de uma conta
+Conciliação financeira|confere registros próprios com movimentações reais
+Liquidez|facilidade de converter um ativo em dinheiro
+Risco financeiro|possibilidade de resultado diferente do esperado e de perda
+Rentabilidade|retorno obtido em relação ao valor investido
+Diversificação|distribuição de recursos entre exposições diferentes
+Renda fixa|investimento com regra de remuneração definida na contratação
+Renda variável|investimento cujo retorno não é conhecido previamente
+Volatilidade|intensidade de oscilação de um valor ao longo do tempo
+Taxa de administração|cobrança pela gestão de determinado produto financeiro
+Tarifa bancária|cobrança por serviço bancário
+Tributo|obrigação pecuniária instituída por lei
+Imposto|tributo sem vínculo direto a serviço estatal específico prestado ao contribuinte
+Nota fiscal|documento fiscal relativo a operação de venda ou serviço
+Consumo consciente|considera necessidade, orçamento e impactos da compra
+Compra por impulso|decisão rápida sem avaliação suficiente da necessidade
+Publicidade|comunicação que busca promover produtos, serviços ou ideias
+Oferta enganosa|apresenta informação falsa ou capaz de induzir erro relevante
+Golpe financeiro|tentativa fraudulenta de obter recursos ou dados
+Phishing|mensagem fraudulenta que tenta obter dados ou credenciais
+Senha única|credencial que não é reutilizada em diferentes serviços
+Autenticação em dois fatores|exige confirmação adicional além da senha
+Seguro|transfere determinados riscos conforme contrato e cobertura
+Franquia de seguro|parte do prejuízo atribuída ao segurado nas condições do contrato
+Economia compartilhada|organiza uso ou acesso a recursos entre diferentes participantes
+Renda ativa|depende diretamente de trabalho ou prestação de serviço
+Renda passiva|pode resultar de ativos sem prestação direta em cada recebimento
+`);
+add('projeto-vida',`
+Autoconhecimento|identificação de interesses, valores e características pessoais
+Valor pessoal|princípio que orienta decisões e prioridades
+Interesse|assunto ou atividade que desperta curiosidade e envolvimento
+Habilidade|capacidade desenvolvida para realizar determinada tarefa
+Competência|mobilização de conhecimentos, habilidades e atitudes numa situação
+Identidade|construção da percepção de si em relações sociais e experiências
+Pertencimento|sentimento de vínculo com grupos ou lugares
+Autonomia|capacidade de decidir com responsabilidade e consideração do contexto
+Responsabilidade|assumir compromissos e consequências das próprias ações
+Protagonismo|participação ativa na construção de decisões e ações
+Objetivo|resultado que se pretende alcançar
+Meta específica|define claramente o que se deseja realizar
+Meta mensurável|permite acompanhar progresso por critérios observáveis
+Meta alcançável|considera condições e recursos disponíveis
+Meta relevante|relaciona-se a uma prioridade significativa
+Meta temporal|estabelece prazo para realização
+Plano de ação|organiza etapas, recursos e responsáveis para atingir um objetivo
+Prioridade|define o que exige atenção antes de outras demandas
+Gestão do tempo|organiza atividades considerando duração e prazos
+Cronograma|distribui etapas ao longo do tempo
+Rotina de estudo|organiza práticas regulares de aprendizagem
+Técnica de revisão espaçada|retoma conteúdo em intervalos ao longo do tempo
+Recuperação ativa|tenta lembrar conteúdo antes de consultar a resposta
+Autoavaliação|analisa o próprio desempenho com critérios
+Feedback|informação que ajuda a compreender e melhorar um desempenho
+Aprendizagem contínua|mantém disposição para desenvolver conhecimentos ao longo da vida
+Curiosidade|impulsiona perguntas e busca de novas informações
+Pensamento crítico|avalia argumentos e evidências antes de concluir
+Pensamento criativo|produz possibilidades e soluções diferentes para uma questão
+Resolução de problemas|define desafio, avalia alternativas e testa soluções
+Tomada de decisão|escolhe alternativa considerando critérios e consequências
+Persistência|mantém esforço orientado apesar de dificuldades
+Flexibilidade|ajusta planos diante de novas condições
+Resiliência|reorganiza-se diante de adversidades com apoio e recursos
+Autorregulação|acompanha e ajusta ações em relação a objetivos
+Autoconfiança|confiança realista na própria capacidade de agir e aprender
+Empatia|busca compreender perspectiva e sentimentos de outra pessoa
+Escuta ativa|dedica atenção e verifica compreensão do interlocutor
+Comunicação assertiva|expressa necessidades com clareza e respeito
+Colaboração|atua com outras pessoas para alcançar objetivo comum
+Negociação|busca acordo considerando interesses envolvidos
+Mediação de conflito|facilita diálogo entre partes em desacordo
+Rede de apoio|pessoas e instituições que oferecem ajuda e orientação
+Bem-estar|condição que envolve dimensões físicas, emocionais e sociais
+Autocuidado|ações de atenção às próprias necessidades e limites
+Limite pessoal|condição que protege necessidades e integridade da pessoa
+Cidadania|participação social vinculada a direitos e deveres
+Participação comunitária|envolvimento em ações e decisões do coletivo
+Voluntariado|atuação por escolha em benefício social sem remuneração pelo serviço
+Ética|reflexão sobre critérios que orientam ações e relações
+Honestidade|coerência com a verdade e com compromissos assumidos
+Respeito à diversidade|reconhece diferenças sem inferiorizar pessoas
+Equidade|considera necessidades diferentes para reduzir desigualdades
+Preconceito|julgamento prévio que desconsidera características individuais
+Discriminação|tratamento desigual que restringe direitos ou oportunidades
+Projeto coletivo|plano construído em torno de objetivo compartilhado
+Orientação profissional|explora relações entre interesses, formação e possibilidades de trabalho
+Profissão|atividade de trabalho com conhecimentos e práticas característicos
+Ocupação|função ou atividade efetivamente exercida no trabalho
+Carreira|trajetória de experiências de formação e trabalho
+Currículo profissional|organiza formação, experiências e habilidades de uma pessoa
+Portfólio|reúne produções que demonstram percurso e capacidades
+Entrevista profissional|conversa estruturada para conhecer candidato e oportunidade
+Networking|construção e manutenção de relações profissionais
+Empregabilidade|condições e capacidades que favorecem inserção no trabalho
+Empreendedorismo|identifica oportunidades e organiza iniciativas para criar valor
+Educação técnica|formação voltada a competências de determinada área profissional
+Educação superior|formação acadêmica em cursos posteriores ao ensino médio
+Plano alternativo|prepara outro caminho caso uma hipótese não se realize
+Replanejamento|revê etapas e metas com base em avaliação e novas condições
+Impacto social|efeito de uma ação sobre pessoas e comunidades
+Legado|contribuições que permanecem e afetam outras pessoas
+`);
+add('biologia',`
+Procarionte|célula sem núcleo delimitado por membrana
+Eucarionte|célula com núcleo delimitado por membrana
+Ribossomo|estrutura que participa da síntese de proteínas
+Retículo endoplasmático rugoso|rede membranosa com ribossomos ligada à produção de proteínas
+Retículo endoplasmático liso|rede membranosa envolvida em síntese de lipídios e outros processos
+Complexo golgiense|modifica e distribui produtos celulares
+Lisossomo|vesícula com enzimas relacionadas à digestão intracelular
+Peroxissomo|organela envolvida em reações oxidativas e processamento de peróxido
+Vacúolo vegetal|compartimento que armazena substâncias e contribui para o turgor
+Citoesqueleto|rede de estruturas que participa de sustentação e movimento celular
+Difusão simples|passagem espontânea de partículas a favor do gradiente sem transportador
+Difusão facilitada|transporte passivo mediado por proteínas de membrana
+Osmose|movimento de água através de membrana seletiva
+Transporte ativo|movimenta substâncias com gasto de energia contra gradiente
+Endocitose|entrada de material por formação de vesículas
+Exocitose|liberação de material por fusão de vesículas com a membrana
+DNA|ácido nucleico que armazena informação genética celular
+RNA|ácido nucleico com funções na expressão e regulação genética
+Gene|segmento de informação genética relacionado a produto funcional
+Alelo|forma alternativa de um gene
+Cromossomo|estrutura de DNA associado a proteínas
+Genótipo|composição genética considerada para uma característica
+Fenótipo|característica observável resultante de fatores genéticos e ambientais
+Homozigose|presença de alelos iguais num locus considerado
+Heterozigose|presença de alelos diferentes num locus considerado
+Dominância completa|um alelo determina o fenótipo no heterozigoto para o caráter considerado
+Codominância|expressão reconhecível de ambos os alelos no heterozigoto
+Herança poligênica|participação de vários genes numa característica
+Mitose|divisão que geralmente conserva o número de cromossomos
+Meiose|divisão que reduz o número de cromossomos e gera variabilidade
+Crossing-over|troca de segmentos entre cromossomos homólogos na meiose
+Mutação|alteração na sequência ou organização do material genético
+Replicação|produção de cópias de DNA
+Transcrição|síntese de RNA a partir de molde de DNA
+Tradução|síntese de proteína a partir da informação de RNA mensageiro
+Códon|sequência de três nucleotídeos do RNA mensageiro
+Enzima|catalisador biológico que aumenta velocidade de reação
+ATP|molécula usada na transferência de energia em processos celulares
+Glicólise|etapa citosólica que transforma glicose em piruvato
+Fermentação|processo que regenera transportadores sem cadeia respiratória
+Seleção natural|favorece variantes hereditárias que aumentam sucesso reprodutivo no contexto
+Deriva genética|mudança aleatória na frequência de alelos
+Fluxo gênico|transferência de alelos entre populações
+Especiação|formação de novas espécies por processos evolutivos
+Órgãos homólogos|compartilham origem evolutiva, mesmo com funções diferentes
+Órgãos análogos|têm funções semelhantes sem mesma origem estrutural próxima
+Fóssil|registro preservado de organismo ou de sua atividade do passado
+Taxonomia|classifica e nomeia grupos de seres vivos
+Nome binomial|combina gênero e epíteto específico na nomenclatura de espécie
+Bactéria|organismo procariótico unicelular
+Vírus|agente acelular cuja reprodução depende de célula hospedeira
+Fungo|organismo eucariótico heterotrófico com absorção de nutrientes
+Protozoário|designação tradicional de eucariontes unicelulares heterotróficos
+Briófita|planta terrestre sem vasos condutores verdadeiros
+Pteridófita|planta vascular que se reproduz por esporos sem produzir sementes
+Gimnosperma|planta com sementes não encerradas em frutos
+Angiosperma|planta que produz flores e sementes encerradas em frutos
+Xilema|tecido vegetal que transporta água e sais minerais
+Floema|tecido vegetal que transporta substâncias orgânicas
+Estômato|estrutura que regula trocas gasosas na epiderme vegetal
+Polinização|transferência de pólen para estrutura reprodutiva receptora
+Sucessão ecológica|mudança de comunidades ao longo do tempo numa área
+Competição ecológica|disputa por recursos limitados
+Predação|relação em que um organismo captura outro para alimentação
+Parasitismo|relação em que um organismo explora hospedeiro e causa prejuízo
+Mutualismo|relação em que participantes obtêm benefícios
+Comensalismo|relação em que um participante se beneficia sem efeito significativo sobre o outro
+Capacidade de suporte|limite populacional associado aos recursos e condições ambientais
+Magnificação trófica|aumento da concentração de certos contaminantes ao longo dos níveis alimentares
+Ciclo do carbono|circulação de carbono entre organismos e reservatórios ambientais
+Ciclo do nitrogênio|transformações e circulação de compostos nitrogenados no ambiente
+Conservação ex situ|proteção de diversidade fora do habitat natural
+`);
+add('fisica',`
+Referencial|sistema escolhido para descrever posição e movimento
+Posição|localização de um corpo em relação ao referencial
+Deslocamento|diferença vetorial entre posições final e inicial
+Distância percorrida|comprimento total do trajeto realizado
+Velocidade média|razão entre deslocamento e intervalo de tempo
+Rapidez média|razão entre distância percorrida e intervalo de tempo
+Aceleração|taxa de variação da velocidade
+Movimento uniforme|ocorre com velocidade vetorial constante
+Movimento uniformemente variado|ocorre com aceleração constante
+Queda livre ideal|movimento sujeito apenas à gravidade
+Inércia|tendência de manter estado de repouso ou movimento uniforme
+Força resultante|soma vetorial das forças que atuam num corpo
+Primeira lei de Newton|relaciona força resultante nula à manutenção da velocidade
+Segunda lei de Newton|relaciona força resultante, massa e aceleração
+Terceira lei de Newton|descreve forças de interação iguais em módulo e opostas em corpos distintos
+Peso|força gravitacional exercida sobre um corpo
+Normal|força de contato perpendicular à superfície
+Atrito|força de contato que resiste ao movimento relativo ou sua tendência
+Tração|força transmitida por corda ou cabo tensionado
+Força elástica|surge da deformação de um elemento elástico
+Lei de Hooke|relaciona força restauradora e deformação no regime elástico linear
+Quantidade de movimento|produto vetorial da massa pela velocidade
+Impulso|efeito de uma força ao longo de um intervalo de tempo
+Trabalho mecânico|transferência de energia por força ao longo de deslocamento
+Potência|taxa de realização de trabalho ou transferência de energia
+Energia cinética|depende da massa e do quadrado da rapidez
+Energia potencial gravitacional próxima à superfície|depende de massa, gravidade e altura de referência
+Energia potencial elástica|energia armazenada numa deformação elástica
+Conservação de energia|energia total de um sistema isolado permanece constante
+Pressão|razão entre força perpendicular e área
+Densidade|razão entre massa e volume de um material
+Pressão hidrostática|cresce com profundidade num fluido em equilíbrio
+Princípio de Pascal|variação de pressão transmite-se num fluido confinado
+Empuxo|força resultante do fluido sobre corpo imerso
+Princípio de Arquimedes|relaciona empuxo ao peso do fluido deslocado
+Temperatura|grandeza ligada ao estado térmico de um sistema
+Calor|energia transferida por diferença de temperatura
+Equilíbrio térmico|condição em que sistemas em contato não trocam calor líquido
+Calor específico|energia por massa necessária para variar temperatura em uma unidade
+Capacidade térmica|energia necessária para variar temperatura de um corpo em uma unidade
+Calor latente|energia por massa associada a mudança de fase
+Dilatação térmica|variação das dimensões de material com temperatura
+Condução térmica|transferência por interações microscópicas sem fluxo macroscópico de matéria
+Convecção|transferência de energia térmica com movimento de fluido
+Radiação térmica|transferência de energia por ondas eletromagnéticas
+Primeira lei da termodinâmica|relaciona variação de energia interna, calor e trabalho
+Onda|perturbação que transporta energia sem exigir transporte líquido de matéria
+Onda mecânica|precisa de meio material para se propagar
+Onda eletromagnética|pode propagar-se no vácuo
+Frequência|número de oscilações por unidade de tempo
+Período|tempo de uma oscilação completa
+Comprimento de onda|distância entre pontos equivalentes sucessivos da onda
+Amplitude|afastamento máximo em relação à posição de equilíbrio
+Reflexão|retorno de onda ao encontrar uma interface
+Refração|mudança de propagação ao passar entre meios
+Difração|espalhamento de onda em obstáculos ou aberturas
+Interferência|superposição de ondas que altera amplitude resultante
+Ressonância|aumento de resposta ao excitar perto de frequência própria
+Efeito Doppler|mudança de frequência percebida por movimento relativo
+Imagem em espelho plano|é virtual, direita e de mesmo tamanho do objeto
+Lente convergente|pode aproximar raios incidentes paralelos num foco
+Carga elétrica|propriedade associada às interações elétricas
+Corrente elétrica|taxa de fluxo de carga através de uma seção
+Tensão elétrica|diferença de potencial entre dois pontos
+Resistência elétrica|relaciona tensão e corrente num elemento sob condições definidas
+Lei de Ohm|estabelece proporcionalidade entre tensão e corrente em resistor ôhmico
+Circuito em série|elementos sucessivos compartilham a mesma corrente
+Circuito em paralelo|ramos ligados aos mesmos nós compartilham a tensão
+Efeito Joule|conversão de energia elétrica em energia interna por corrente
+Campo magnético|grandeza que descreve interações magnéticas no espaço
+Indução eletromagnética|geração de força eletromotriz por variação de fluxo magnético
+Meia-vida|tempo para quantidade de núcleos radioativos cair à metade
+`);
+add('quimica',`
+Átomo|unidade de um elemento que mantém sua identidade química
+Próton|partícula com carga positiva no núcleo atômico
+Nêutron|partícula sem carga elétrica líquida no núcleo atômico
+Elétron|partícula com carga negativa associada à região extranuclear
+Número atômico|quantidade de prótons no núcleo
+Número de massa|soma de prótons e nêutrons do núcleo
+Isótopos|átomos do mesmo elemento com diferentes números de nêutrons
+Cátion|íon com carga líquida positiva
+Ânion|íon com carga líquida negativa
+Elemento químico|conjunto de átomos com mesmo número atômico
+Substância simples|formada por um único elemento químico
+Substância composta|formada por mais de um elemento químico
+Mistura|reúne duas ou mais substâncias
+Fase|porção de um sistema com propriedades uniformes
+Sistema homogêneo|apresenta uma única fase
+Sistema heterogêneo|apresenta mais de uma fase
+Alotropia|existência de substâncias simples diferentes de um mesmo elemento
+Período da tabela periódica|linha associada ao preenchimento de níveis eletrônicos
+Grupo da tabela periódica|coluna que reúne elementos com relações de propriedades
+Metal|classe de elementos geralmente bons condutores e maleáveis
+Gás nobre|elemento do grupo 18 com baixa reatividade nas condições usuais
+Halogênio|elemento pertencente ao grupo 17
+Metal alcalino|elemento metálico pertencente ao grupo 1
+Raio atômico|medida associada ao tamanho de um átomo
+Energia de ionização|energia necessária para retirar elétron de espécie gasosa
+Eletronegatividade|tendência de atrair elétrons numa ligação
+Ligação iônica|atração entre íons de cargas opostas
+Ligação covalente|envolve compartilhamento de pares de elétrons
+Ligação metálica|associa núcleos metálicos a elétrons deslocalizados
+Molécula polar|apresenta distribuição de cargas com dipolo resultante
+Molécula apolar|não apresenta dipolo elétrico resultante permanente
+Ligação de hidrogênio|interação envolvendo hidrogênio ligado a átomo muito eletronegativo
+Força de London|interação associada a dipolos instantâneos e induzidos
+Solubilidade|quantidade máxima dissolvida sob condições especificadas
+Solvente|componente que constitui o meio de dissolução
+Soluto|componente dissolvido numa solução
+Solução saturada|atinge o limite de solubilidade nas condições consideradas
+Concentração comum|razão entre massa de soluto e volume da solução
+Concentração molar|razão entre quantidade de matéria de soluto e volume de solução
+Diluição|reduz concentração por adição de solvente
+Mol|unidade de quantidade de matéria
+Massa molar|massa por mol de uma espécie química
+Equação química|representação simbólica de reagentes e produtos
+Balanceamento|ajusta coeficientes para conservar átomos na equação
+Reagente limitante|é consumido primeiro e limita a quantidade de produto
+Rendimento de reação|compara quantidade real de produto à quantidade teórica
+Lei de conservação da massa|massa total se conserva em reação num sistema fechado
+Reação de síntese|combina reagentes para formar produto mais complexo
+Reação de decomposição|transforma uma substância em produtos mais simples
+Neutralização|reação entre ácido e base com formação característica de sal
+Oxidação|perda de elétrons ou aumento do número de oxidação
+Redução|ganho de elétrons ou diminuição do número de oxidação
+Agente oxidante|promove oxidação de outra espécie e se reduz
+Agente redutor|promove redução de outra espécie e se oxida
+Reação exotérmica|libera energia na forma de calor para as condições consideradas
+Reação endotérmica|absorve energia na forma de calor para as condições consideradas
+Energia de ativação|barreira energética associada ao início da reação
+Catalisador|aumenta velocidade ao oferecer caminho reacional alternativo
+Equilíbrio químico dinâmico|reações direta e inversa mantêm taxas iguais
+Princípio de Le Chatelier|descreve resposta de equilíbrio a perturbação externa
+Ácido de Arrhenius|aumenta concentração de íons hidrogênio em água
+Base de Arrhenius|aumenta concentração de íons hidróxido em água
+pH|escala relacionada à atividade de íons hidrogênio
+Indicador ácido-base|muda de característica em determinada faixa de pH
+Hidrocarboneto|composto orgânico formado apenas por carbono e hidrogênio
+Álcool|função orgânica com hidroxila ligada a carbono saturado
+Ácido carboxílico|função orgânica que contém grupo carboxila
+Éster|função orgânica com carbonila ligada a oxigênio e a grupo carbônico
+Polímero|macromolécula formada por unidades repetidas
+Isomeria|existência de compostos com mesma fórmula molecular e estruturas distintas
+Pilha|dispositivo que converte energia química de reação espontânea em elétrica
+Eletrólise|usa energia elétrica para promover transformação não espontânea
+`);
+add('filosofia',`
+Filosofia|investigação crítica e racional de questões fundamentais
+Problema filosófico|questão que exige análise de conceitos e pressupostos
+Argumento|conjunto de razões apresentado em apoio a uma conclusão
+Premissa|afirmação usada como base de um raciocínio
+Conclusão|afirmação sustentada pelas premissas de um argumento
+Validade dedutiva|impossibilidade de premissas verdadeiras com conclusão falsa na mesma forma
+Argumento sólido|argumento dedutivo válido com premissas verdadeiras
+Dedução|raciocínio cuja conclusão decorre necessariamente das premissas se válido
+Indução|raciocínio que generaliza ou estima a partir de casos
+Analogia|raciocínio baseado em semelhanças pertinentes entre casos
+Contradição|afirmação simultânea de uma proposição e de sua negação
+Falácia|erro de raciocínio que pode parecer convincente
+Ad hominem|ataque à pessoa em lugar da avaliação da ideia
+Petição de princípio|usa como apoio aquilo que deveria demonstrar
+Falsa causa|atribui causalidade sem sustentação adequada
+Espantalho|distorce a posição alheia para refutá-la mais facilmente
+Ônus da prova|responsabilidade de sustentar uma alegação
+Dúvida metódica|procedimento de questionamento usado por Descartes
+Racionalismo|atribui papel central à razão na fundamentação do conhecimento
+Empirismo|atribui papel central à experiência na origem do conhecimento
+Ceticismo|questiona a possibilidade ou alcance de certezas
+Dogmatismo epistemológico|aceita certas crenças sem exame crítico suficiente
+Epistemologia|investiga conhecimento, justificativa e limites de conhecer
+Verdade por correspondência|relaciona verdade à adequação entre afirmação e realidade
+Verdade por coerência|relaciona verdade à consistência num sistema de proposições
+Conhecimento científico|usa métodos e avaliação pública de evidências
+Pseudociência|apresenta aparência científica sem critérios adequados de investigação
+Falsificabilidade|possibilidade de submeter afirmação a teste que poderia refutá-la
+Paradigma científico|quadro de referências que orienta pesquisa em uma comunidade
+Ética|reflexão sobre critérios de ação e vida em comum
+Moral|conjunto de normas e valores praticados por grupos
+Ética das virtudes|valoriza formação de disposições de caráter
+Ética deontológica|avalia ações por deveres e princípios
+Utilitarismo|avalia ações por consequências para bem-estar agregado
+Autonomia moral|capacidade de orientar ação por deliberação própria
+Heteronomia moral|submissão da regra de ação a determinação externa
+Imperativo categórico|princípio kantiano de ação válida independentemente de interesse particular
+Dilema moral|situação de conflito entre exigências ou valores
+Responsabilidade moral|relação entre agente, decisão e consequências atribuíveis
+Justiça distributiva|discute critérios de distribuição de recursos e oportunidades
+Equidade|considera diferenças relevantes para uma aplicação justa
+Liberdade negativa|ausência de interferência externa em determinado domínio
+Liberdade positiva|capacidade de agir e participar da direção da própria vida
+Livre-arbítrio|possibilidade de escolha atribuída ao agente
+Determinismo|tese de que eventos decorrem de condições e leis anteriores
+Compatibilismo|entende que certas formas de liberdade são compatíveis com determinação
+Contrato social|modelo que explica legitimidade política por acordo entre indivíduos
+Estado de natureza|hipótese sobre condição humana anterior à organização política
+Soberania|autoridade política suprema num âmbito definido
+Legitimidade|justificação reconhecida para exercício do poder
+Democracia|forma política ligada à participação e ao controle público do poder
+Autoritarismo|concentração de poder que restringe participação e contestação
+Esfera pública|espaço social de debate sobre questões coletivas
+Direitos humanos|direitos atribuídos às pessoas por sua condição humana
+Tolerância|convivência com diferenças sem exigir concordância integral
+Pluralismo|reconhecimento da coexistência de perspectivas e modos de vida
+Ideologia|sistema de ideias que orienta interpretações e pode legitimar relações sociais
+Alienação|distanciamento do sujeito em relação a sua atividade ou condições de vida
+Dialética|analisa tensões e relações de transformação entre posições ou processos
+Maiêutica|procedimento socrático que usa perguntas para examinar ideias
+Mundo das ideias em Platão|domínio inteligível relacionado às formas universais
+Virtude em Aristóteles|disposição construída por hábito e deliberação
+Estoicismo|valoriza discernir o que depende do agente e cultivar virtude
+Epicurismo|associa vida boa a prazeres moderados e ausência de perturbação
+Existencialismo|discute existência, escolha e responsabilidade humanas
+Fenomenologia|investiga como experiências e fenômenos se apresentam à consciência
+Estética|investiga experiência artística, beleza e modos de apreciação
+Belo|categoria estética relacionada a formas de apreciação e julgamento
+Sublime|experiência estética ligada a grandeza que excede apreensão imediata
+Indústria cultural|produção cultural padronizada sob lógica de mercado
+Bioética|reflexão sobre questões morais ligadas à vida e às práticas científicas
+Ética ambiental|discute responsabilidades nas relações com ambientes e seres vivos
+`);
+add('sociologia',`
+Sociologia|investiga relações, instituições e processos sociais
+Imaginação sociológica|relaciona experiências pessoais a contextos e estruturas sociais
+Socialização|processo de aprendizagem de práticas e referências sociais
+Socialização primária|aprendizagem inicial em vínculos próximos da infância
+Socialização secundária|aprendizagem em novos grupos e instituições ao longo da vida
+Instituição social|conjunto relativamente estável de normas e práticas coletivas
+Papel social|expectativas associadas a uma posição numa relação social
+Status social|posição ocupada em determinado contexto social
+Norma social|expectativa compartilhada sobre conduta
+Sanção social|reação de aprovação ou reprovação a uma conduta
+Cultura|conjunto de significados, práticas e modos de vida aprendidos
+Etnocentrismo|avalia outras culturas tomando a própria como medida superior
+Relativização cultural|busca compreender práticas em seus contextos sem hierarquia automática
+Diversidade cultural|coexistência de diferentes referências e práticas culturais
+Identidade cultural|vínculos e sentidos de pertencimento de um grupo
+Aculturação|mudanças culturais associadas ao contato entre grupos
+Subcultura|referências específicas compartilhadas num grupo de uma sociedade
+Contracultura|práticas que contestam padrões culturais dominantes
+Estereótipo|representação simplificada atribuída a integrantes de um grupo
+Preconceito|juízo prévio que inferioriza ou limita a compreensão de um grupo
+Discriminação|tratamento desigual que restringe condições e oportunidades
+Racismo estrutural|reprodução de desigualdades raciais em instituições e relações sociais
+Classe social|posição relacionada a recursos e relações econômicas
+Estratificação social|organização de desigualdades em posições sociais
+Mobilidade social|mudança de posição na estrutura social
+Desigualdade social|distribuição desigual de recursos, direitos e oportunidades
+Pobreza|privação de recursos e condições considerados necessários num contexto
+Exclusão social|restrição persistente de acesso a direitos e participação
+Capital econômico|recursos financeiros e patrimoniais disponíveis
+Capital cultural|conhecimentos e disposições valorizados em determinado contexto
+Capital social|recursos associados a redes e relações sociais
+Divisão social do trabalho|distribuição de atividades entre pessoas e grupos
+Trabalho assalariado|atividade remunerada por salário numa relação de emprego
+Trabalho informal|atividade sem determinadas proteções e registros formais
+Precarização|deterioração de condições e proteção do trabalho
+Desemprego|ausência de ocupação entre pessoas que procuram trabalho segundo critério definido
+Alienação do trabalho|estranhamento em relação ao produto e ao processo de sua atividade
+Mais-valia em Marx|valor produzido além do equivalente ao salário apropriado pelo capital
+Solidariedade mecânica em Durkheim|coesão baseada em semelhanças e forte consciência coletiva
+Solidariedade orgânica em Durkheim|coesão baseada em interdependência de funções diferenciadas
+Fato social em Durkheim|maneira coletiva de agir com exterioridade e poder de coerção
+Anomia|enfraquecimento ou desajuste de referências normativas
+Ação social em Weber|conduta orientada pelo sentido atribuído em relação a outras pessoas
+Tipo ideal em Weber|modelo analítico que destaca traços de um fenômeno
+Dominação tradicional|legitimidade fundada em costumes estabelecidos
+Dominação carismática|legitimidade atribuída a qualidades extraordinárias de uma liderança
+Dominação legal-racional|legitimidade fundada em regras impessoais e cargos
+Burocracia|organização baseada em funções, normas e procedimentos formais
+Poder|capacidade de influenciar condutas e resultados numa relação
+Estado|organização política que exerce autoridade sobre território e população
+Governo|grupo e estrutura que dirigem o Estado num período
+Cidadania|participação social e acesso a direitos e deveres
+Direitos civis|protegem liberdades e igualdade jurídica
+Direitos políticos|permitem participação no poder e nas decisões políticas
+Direitos sociais|relacionam-se a condições de vida e proteção social
+Movimento social|ação coletiva em torno de demandas e transformações
+Sindicato|organização de trabalhadores por interesses e direitos coletivos
+Sociedade civil|organizações e relações coletivas além da administração estatal
+Participação política|envolvimento em decisões e ações de interesse público
+Esfera pública|espaços de debate e formação de opiniões coletivas
+Controle social democrático|acompanhamento público das ações e políticas institucionais
+Gênero|construções sociais relacionadas a identidades e expectativas de gênero
+Interseccionalidade|analisa interação de diferentes eixos de desigualdade
+Patriarcado|organização de poder que privilegia homens em relações sociais
+Segregação urbana|distribuição desigual de grupos e acessos no espaço da cidade
+Gentrificação|valorização urbana acompanhada de possível deslocamento de moradores
+Globalização|intensificação de conexões e interdependências entre sociedades
+Sociedade de consumo|organização social que atribui centralidade a práticas de consumo
+Indústria cultural|produção de bens culturais sob padronização e lógica de mercado
+Mídia de massa|meios capazes de alcançar grandes públicos
+Algoritmo de recomendação|procedimento que seleciona conteúdos a partir de dados e critérios
+Bolha informacional|restrição de contato com perspectivas diferentes em redes de informação
+`);
+add('programacao',`
+Algoritmo|sequência finita de passos para resolver uma tarefa
+Variável|nome associado a valor que pode mudar durante a execução
+Constante|nome associado a valor que deve permanecer fixo no contexto
+Tipo de dado|categoria que determina valores e operações possíveis
+Inteiro|tipo numérico que representa valores sem parte fracionária
+Booleano|tipo que representa verdadeiro ou falso
+String|sequência de caracteres usada como texto
+Lista|coleção organizada de elementos
+Índice|referência à posição de um elemento numa sequência
+Matriz de dados|estrutura que organiza elementos em mais de uma dimensão
+Registro|estrutura que reúne campos relacionados
+Objeto|estrutura que combina estado e, conforme o modelo, comportamento
+Atribuição|operação que associa valor a uma variável
+Expressão|combinação que é avaliada para produzir um valor
+Operador aritmético|realiza operação numérica como soma ou multiplicação
+Operador relacional|compara valores e produz resultado lógico
+Operador lógico E|é verdadeiro quando ambas as condições são verdadeiras
+Operador lógico OU|é verdadeiro quando ao menos uma condição é verdadeira
+Negação lógica|inverte o valor de verdade de uma condição
+Condicional|escolhe um caminho de execução conforme uma condição
+Seleção múltipla|escolhe entre vários casos possíveis
+Laço de repetição|executa um bloco várias vezes segundo uma regra
+Contador|variável que acompanha quantidade de ocorrências
+Acumulador|variável que reúne resultados parciais
+Condição de parada|critério que encerra uma repetição ou processo
+Laço infinito|repetição que não atinge condição de encerramento
+Função|bloco reutilizável que pode receber dados e produzir resultado
+Parâmetro|nome usado na definição de função para receber uma entrada
+Argumento de chamada|valor fornecido ao chamar uma função
+Retorno|resultado enviado por uma função ao ponto de chamada
+Escopo|região em que um nome está acessível
+Recursão|definição ou chamada que envolve o próprio procedimento
+Caso base|situação que encerra chamadas recursivas
+Pilha de chamadas|organização de contextos ativos de execução de funções
+Entrada de dados|recebimento de informação a ser processada
+Saída de dados|apresentação ou envio de resultado do processamento
+Validação de entrada|confere se dados atendem regras antes do uso
+Tratamento de erro|define resposta a condição inesperada de execução
+Erro de sintaxe|viola regras formais da linguagem
+Erro lógico|produz comportamento incorreto apesar de poder executar
+Depuração|investiga e corrige causas de comportamento indesejado
+Teste unitário|verifica uma unidade isolada de comportamento
+Teste de integração|verifica interação entre componentes
+Caso de teste|define condições, entradas e resultado esperado
+Regressão|falha introduzida em comportamento que antes funcionava
+Refatoração|melhoria da estrutura interna preservando comportamento esperado
+Modularização|divide sistema em partes com responsabilidades definidas
+Abstração|destaca aspectos relevantes e esconde detalhes desnecessários
+Encapsulamento|controla acesso ao estado e à implementação de um componente
+Herança|modela especialização a partir de uma estrutura anterior
+Polimorfismo|permite comportamentos diferentes por uma interface comum
+Interface|contrato de interação entre componentes
+API|conjunto definido de operações para interação com um sistema
+Requisição|mensagem que solicita operação ou recurso
+Resposta de serviço|mensagem devolvida após processar uma solicitação
+JSON|formato textual de representação de dados estruturados
+HTML|linguagem de marcação da estrutura de páginas web
+CSS|linguagem que define apresentação visual de documentos web
+JavaScript|linguagem usada para comportamento programável em páginas e outros ambientes
+DOM|representação estruturada de um documento manipulável por programa
+Evento|ocorrência que pode disparar processamento
+Assincronia|permite que operações concluam sem bloquear necessariamente o fluxo principal
+Banco de dados|sistema organizado de armazenamento e consulta de informações
+Chave primária|identificador único de registro numa tabela
+Chave estrangeira|campo que referencia identificação em outra tabela
+Consulta SQL|instrução para recuperar ou manipular dados relacionais
+Controle de versão|registra histórico de mudanças em arquivos
+Commit|registro de conjunto de mudanças num repositório
+Branch|linha de desenvolvimento num histórico de versões
+Merge|integra alterações de linhas de desenvolvimento
+Busca binária|reduz pela metade o intervalo de busca numa sequência ordenada
+Complexidade algorítmica|descreve crescimento de recursos exigidos em função da entrada
+`);
+add('tecnologia',`
+Hardware|componentes físicos de um sistema computacional
+Software|programas e instruções que orientam funcionamento computacional
+Sistema operacional|gerencia recursos e oferece serviços aos programas
+Processador|executa instruções e operações de processamento
+Memória RAM|armazena temporariamente dados usados durante a execução
+Armazenamento persistente|mantém dados após interrupção da energia
+Periférico de entrada|permite fornecer dados ao sistema
+Periférico de saída|permite apresentar resultados do sistema
+Arquivo|unidade organizada de dados armazenados
+Pasta|estrutura usada para organizar arquivos e outras pastas
+Extensão de arquivo|sufixo que costuma indicar formato de arquivo
+Formato aberto|possui especificação acessível para implementação e interoperabilidade
+Backup|cópia usada para recuperação de dados
+Restauração|recuperação de dados ou estado a partir de cópia disponível
+Sincronização|atualiza correspondência entre conjuntos de dados
+Armazenamento em nuvem|mantém dados em infraestrutura acessível por rede
+Disponibilidade digital|possibilidade de acessar serviço quando necessário
+Integridade de dados|preservação de exatidão e consistência dos dados
+Confidencialidade|restrição de acesso à informação a pessoas autorizadas
+Autenticação|verifica identidade declarada por um usuário
+Autorização|define o que identidade reconhecida pode acessar ou fazer
+Senha forte|credencial difícil de adivinhar e que evita padrões previsíveis
+Gerenciador de senhas|armazena e organiza credenciais com proteção apropriada
+Autenticação multifator|combina fatores distintos para confirmar identidade
+Phishing|fraude que imita comunicação confiável para obter dados
+Malware|software criado para causar ação indesejada ou prejudicial
+Ransomware|malware que pode bloquear dados e exigir pagamento
+Atualização de segurança|corrige vulnerabilidades conhecidas em software
+Criptografia|transforma dados para limitar leitura sem informação de decodificação
+Conexão HTTPS|usa comunicação web protegida por camada criptográfica
+Rede local|conecta dispositivos numa área limitada
+Internet|rede global que interliga redes computacionais
+Navegador|programa usado para acessar e apresentar recursos web
+Endereço IP|identifica interface ou nó segundo protocolo de rede
+DNS|relaciona nomes de domínio a informações de endereçamento
+Roteador|encaminha dados entre redes
+Largura de banda|capacidade de transmissão num intervalo
+Latência|tempo de atraso entre solicitação e resposta ou transmissão
+Wi-Fi|tecnologia de rede local sem fio
+Bluetooth|tecnologia de comunicação sem fio para conexões de curto alcance
+Dados pessoais|informações relacionadas a pessoa identificada ou identificável
+Minimização de dados|limita coleta ao necessário para uma finalidade
+Consentimento informado digital|escolha esclarecida sobre uso de dados numa situação pertinente
+Privacidade digital|controle e proteção sobre exposição de informações pessoais
+Pegada digital|rastros associados às atividades realizadas em ambientes digitais
+Cidadania digital|participação responsável e crítica em ambientes digitais
+Cyberbullying|intimidação ou humilhação praticada por meios digitais
+Etiqueta digital|práticas de convivência respeitosa na comunicação online
+Direito autoral|proteção atribuída a criações intelectuais nos limites legais
+Licença de uso|condições que autorizam utilização de um recurso
+Creative Commons|família de licenças para compartilhamento com condições especificadas
+Software livre|software com liberdades de uso, estudo, modificação e distribuição
+Código aberto|disponibiliza código sob condições que permitem inspeção e outros usos
+Acessibilidade digital|reduz barreiras para pessoas com diferentes necessidades
+Texto alternativo|descrição textual que representa conteúdo relevante de imagem
+Legenda acessível|representa fala e informações sonoras relevantes em texto
+Contraste de interface|diferença visual que facilita distinguir elementos
+Design responsivo|adapta apresentação a diferentes dimensões de tela
+Experiência do usuário|percepções e efeitos do uso de produto ou serviço
+Usabilidade|facilidade de realizar objetivos de uso no contexto
+Protótipo|representação preliminar usada para explorar ou testar solução
+Inteligência artificial|conjunto de técnicas computacionais para tarefas associadas a capacidades cognitivas
+Aprendizado de máquina|ajusta modelos a partir de dados
+Dados de treinamento|exemplos usados para ajustar comportamento de um modelo
+Viés algorítmico|padrão de distorção associado a dados ou decisões do sistema
+Alucinação de modelo|saída plausível que não tem sustentação factual adequada
+Verificação humana|análise por pessoa de resultado antes de tomar decisão
+Automação|execução de tarefas por regras ou sistemas com menor intervenção direta
+Internet das coisas|integra objetos conectados que coletam ou trocam dados
+Sensor|dispositivo que detecta uma grandeza ou condição
+Atuador|dispositivo que produz ação física a partir de comando
+Lixo eletrônico|resíduo de equipamentos e componentes eletroeletrônicos
+`);
+add('experimentais',`
+Pergunta de pesquisa|questão delimitada que orienta uma investigação
+Hipótese|explicação provisória que pode ser examinada
+Previsão experimental|resultado esperado se uma hipótese estiver adequada
+Variável independente|fator que o pesquisador altera ou compara
+Variável dependente|resultado observado em resposta às condições investigadas
+Variável controlada|condição mantida comparável entre grupos
+Grupo de controle|referência para avaliar efeito da condição testada
+Grupo experimental|recebe condição específica examinada no estudo
+Controle positivo|condição com efeito conhecido usada para conferir resposta do sistema
+Controle negativo|condição sem efeito esperado usada como referência
+Replicação experimental|repetição independente para avaliar consistência do resultado
+Repetição de medida|nova leitura feita sob condições equivalentes
+Amostra|subconjunto de unidades escolhido para estudo
+População do estudo|conjunto ao qual a pergunta de investigação se refere
+Amostragem aleatória|seleção com mecanismo de acaso definido
+Viés de amostragem|distorção causada pela forma de selecionar unidades
+Tamanho amostral|número de unidades observadas no estudo
+Observação sistemática|registro organizado segundo critérios previamente definidos
+Dado qualitativo|registro de característica ou categoria
+Dado quantitativo|registro numérico de quantidade ou medida
+Unidade de medida|referência padronizada para expressar uma grandeza
+Calibração|comparação do instrumento com referência conhecida
+Resolução do instrumento|menor variação que o instrumento permite distinguir
+Precisão de medida|proximidade entre resultados de medidas repetidas
+Exatidão de medida|proximidade do resultado a valor de referência
+Incerteza de medida|intervalo ou dispersão que expressa limitação do resultado
+Erro sistemático|desvio persistente ligado ao método ou instrumento
+Erro aleatório|variação imprevisível entre medidas
+Algarismos significativos|dígitos compatíveis com a precisão de uma medida
+Média aritmética|soma dos valores dividida pela quantidade de valores
+Mediana|valor central dos dados ordenados
+Moda|valor ou categoria de maior frequência
+Amplitude de dados|diferença entre maior e menor valor observados
+Tabela de resultados|organiza registros por linhas e colunas
+Gráfico de barras|compara valores entre categorias
+Gráfico de linhas|destaca variações ao longo de sequência ou tempo
+Gráfico de dispersão|representa pares de valores para investigar associação
+Eixo de gráfico|referência que identifica grandeza e escala representadas
+Correlação|associação entre variações de características observadas
+Relação causal|efeito atribuível a uma condição com sustentação apropriada
+Reprodutibilidade|possibilidade de obter resultados compatíveis com métodos e condições descritos
+Protocolo experimental|descreve procedimentos necessários para realizar o estudo
+Caderno de laboratório|registra condições, procedimentos e resultados da investigação
+Relatório científico|comunica pergunta, método, resultados e interpretação
+Discussão de resultados|interpreta dados considerando hipótese e limitações
+Conclusão científica|responde à pergunta com alcance compatível com evidências
+Limitação do estudo|condição que restringe interpretação ou generalização
+Revisão por pares|avaliação de trabalho por pesquisadores da área
+Referência bibliográfica|permite identificar e localizar fonte consultada
+Ética de pesquisa|orienta respeito a participantes, ambiente e integridade científica
+Integridade científica|exige honestidade em coleta, análise e comunicação
+Fabricação de dados|invenção de resultados que não foram obtidos
+Falsificação de dados|alteração indevida de registros ou procedimentos
+Registro de resultado negativo|documenta ausência do efeito previsto sem ocultá-la
+Consentimento de participante|escolha esclarecida de participação quando aplicável
+Equipamento de proteção individual|recurso usado para reduzir exposição individual a riscos
+Proteção coletiva|medida que reduz riscos no ambiente para várias pessoas
+Identificação de reagente|rotulagem que permite reconhecer conteúdo e riscos
+Descarte segregado|separação de resíduos conforme características e orientação
+Ficha de segurança|documento com informações de perigo e manejo de produto
+Proveta|instrumento graduado usado para medir volume de líquido
+Pipeta|instrumento usado para transferir volume de líquido
+Bureta|instrumento graduado usado para dispensar volume controlado
+Balança|instrumento usado para medir massa
+Termômetro|instrumento usado para medir temperatura
+Cronômetro|instrumento usado para medir intervalos de tempo
+Microscópio|instrumento que amplia observação de estruturas pequenas
+Lâmina de microscopia|suporte plano onde se prepara amostra para observação
+Filtração|separa componentes com barreira porosa
+Decantação|explora separação por densidade após repouso
+Titulação|determina quantidade por reação com solução de referência
+Diluição experimental|reduz concentração com adição controlada de solvente
+`);
+add('empreendedorismo',`
+Oportunidade de negócio|necessidade que pode ser atendida por iniciativa viável
+Proposta de valor|benefício central oferecido a determinado público
+Segmento de clientes|grupo com características e necessidades relevantes em comum
+Persona|representação de perfil baseada em pesquisa do público
+Pesquisa de mercado|coleta informações sobre clientes, oferta e contexto
+Entrevista com cliente|investiga experiências e necessidades por conversa orientada
+Validação|busca evidências para confirmar ou rever uma hipótese de negócio
+Produto mínimo viável|versão suficiente para testar hipótese principal com usuários
+Protótipo|representação preliminar da solução antes da versão definitiva
+Modelo de negócio|explica criação, entrega e captura de valor
+Plano de negócios|organiza informações e análise para orientar uma iniciativa
+Canal de distribuição|caminho pelo qual a oferta chega ao cliente
+Relacionamento com clientes|formas de interação e suporte ao público atendido
+Fonte de receita|modo pelo qual a iniciativa obtém entradas financeiras
+Estrutura de custos|conjunto de gastos necessários ao funcionamento
+Recurso-chave|recurso indispensável à proposta de valor
+Atividade-chave|ação central para produzir e entregar valor
+Parceria-chave|cooperação relevante para o funcionamento do negócio
+Diferencial competitivo|característica que distingue uma oferta de alternativas
+Concorrente direto|oferta solução semelhante para necessidade do mesmo público
+Concorrente indireto|atende necessidade semelhante por solução diferente
+Análise SWOT|organiza forças, fraquezas, oportunidades e ameaças
+Força interna|capacidade favorável existente na organização
+Fraqueza interna|limitação da própria organização
+Oportunidade externa|condição favorável no ambiente de atuação
+Ameaça externa|condição do ambiente que pode prejudicar a iniciativa
+Posicionamento|lugar pretendido da oferta na percepção do público
+Marca|conjunto de sinais e associações que identifica uma oferta
+Identidade visual|sistema de elementos gráficos que representa a marca
+Marketing|gestão de relações de valor entre organização e públicos
+Preço|valor monetário solicitado por uma oferta
+Promoção|comunicação usada para divulgar e estimular interesse
+Produto|bem, serviço ou solução oferecido ao público
+Praça no marketing|organização de acesso e distribuição da oferta
+Venda|processo de troca em que oferta é adquirida pelo cliente
+Pós-venda|ações de acompanhamento após a compra
+Fidelização|construção de relação continuada com clientes
+Satisfação do cliente|avaliação da experiência em relação a expectativas
+Reclamação|manifestação de problema percebido pelo cliente
+Atendimento|interação destinada a orientar e apoiar o público
+Negociação|construção de acordo entre interesses envolvidos
+Fluxo de caixa|registro de entradas e saídas de dinheiro no tempo
+Capital de giro|recursos necessários para sustentar operações correntes
+Investimento inicial|recursos destinados a iniciar uma atividade
+Custo fixo|não varia diretamente com volume de produção numa faixa relevante
+Custo variável|varia em relação ao volume de produção ou vendas
+Custo unitário|gasto médio atribuído a uma unidade produzida
+Margem de contribuição|receita de venda menos custos e despesas variáveis relacionados
+Ponto de equilíbrio|nível em que receita cobre custos e despesas considerados
+Lucro|resultado positivo após dedução de custos e despesas
+Faturamento|valor total de vendas num período
+Lucratividade|relação entre lucro e receita
+Rentabilidade|relação entre retorno e capital investido
+Precificação|definição de preço considerando custos, valor e contexto
+Estoque|conjunto de itens armazenados para uso ou venda
+Fornecedor|pessoa ou organização que entrega insumos ou serviços
+Prazo de entrega|tempo acordado para disponibilizar a oferta
+Qualidade|grau de atendimento a requisitos e necessidades
+Produtividade|relação entre resultado produzido e recursos utilizados
+Inovação incremental|melhoria progressiva de produto ou processo existente
+Inovação radical|mudança relevante em solução ou forma de atuação
+Empreendedorismo social|iniciativa que prioriza enfrentar problema social
+Empreendedorismo sustentável|considera viabilidade econômica e impactos sociais e ambientais
+Economia circular|busca preservar valor de materiais e reduzir descarte
+Risco de negócio|possibilidade de condição afetar resultado da iniciativa
+Plano de contingência|ações previstas para responder a cenário adverso
+Indicador de desempenho|medida usada para acompanhar resultado de uma atividade
+Escalabilidade|capacidade de ampliar oferta sem aumento proporcional de todos os custos
+Pitch|apresentação breve da proposta e de sua relevância
+Networking|construção de relações que podem apoiar iniciativas
+Equipe empreendedora|grupo que reúne capacidades para conduzir a iniciativa
+Ética nos negócios|orienta decisões responsáveis nas relações da atividade econômica
+`);
+add('lideranca',`
+Liderança|influência orientada a objetivos e relações de um grupo
+Liderança democrática|inclui participação do grupo nas decisões
+Liderança autocrática|concentra decisões na figura da liderança
+Liderança situacional|ajusta forma de orientar às necessidades da situação
+Liderança servidora|prioriza desenvolvimento e necessidades da equipe
+Liderança compartilhada|distribui influência e responsabilidades entre integrantes
+Autoridade formal|deriva de cargo ou atribuição institucional
+Influência|capacidade de afetar perspectivas e decisões
+Delegação|atribui responsabilidade com condições e acompanhamento
+Confiança|expectativa de comportamento consistente e responsável
+Credibilidade|reconhecimento de competência e coerência
+Coerência|compatibilidade entre discurso e ação
+Transparência|comunicação clara sobre critérios e informações pertinentes
+Responsabilização|prestação de contas por compromissos e resultados
+Visão compartilhada|compreensão coletiva de futuro desejado
+Objetivo coletivo|resultado que orienta o trabalho do grupo
+Papel na equipe|função ou contribuição esperada de um integrante
+Responsabilidade definida|atribuição explícita de quem realiza uma atividade
+Interdependência|necessidade de articular contribuições de diferentes pessoas
+Cooperação|ações de apoio mútuo para alcançar objetivos
+Coordenação|articulação de tarefas, prazos e recursos
+Motivação intrínseca|envolvimento associado a interesse e sentido da própria atividade
+Motivação extrínseca|envolvimento associado a recompensas ou condições externas
+Reconhecimento|valorização específica de contribuição ou esforço
+Segurança psicológica|condição que permite expressar dúvidas e erros sem humilhação
+Inclusão de vozes|cria condições para diferentes integrantes participarem
+Escuta ativa|atenção ao interlocutor com verificação de compreensão
+Empatia|esforço para compreender perspectiva e experiência alheias
+Comunicação assertiva|expressão clara de necessidades com respeito
+Feedback descritivo|apresenta comportamento observado e seu efeito
+Feedback específico|indica aspecto concreto em vez de julgamento genérico
+Feedback de desenvolvimento|orienta possibilidades de melhoria
+Conflito de tarefa|desacordo sobre conteúdo ou modo de realizar o trabalho
+Conflito de relacionamento|tensão associada à interação pessoal
+Mediação|facilita diálogo sem impor unilateralmente solução
+Negociação integrativa|busca alternativas que atendam interesses de diferentes partes
+Consenso|acordo que todos podem apoiar mesmo sem preferência idêntica
+Votação|decisão por expressão e contagem de preferências
+Critério de decisão|referência explícita para comparar alternativas
+Brainstorming|gera possibilidades antes de avaliação e seleção
+Facilitação|organiza participação e processo de trabalho de um grupo
+Pauta de reunião|lista de assuntos e objetivos a tratar
+Ata|registro de decisões e encaminhamentos de reunião
+Encaminhamento|ação definida com responsável e prazo
+Gestão de tempo|organiza duração e prioridades das atividades
+Cronograma|distribui etapas e prazos num período
+Marco de projeto|evento de referência para acompanhar avanço
+Risco de projeto|condição incerta que pode afetar objetivos
+Plano de ação|organiza o que fazer, por quem e em que condições
+Monitoramento|acompanha execução e resultados ao longo do processo
+Avaliação|julga resultados usando critérios estabelecidos
+Replanejamento|revê ações diante de resultados ou novas condições
+Oratória|prática de comunicação oral dirigida a um público
+Público-alvo|grupo ao qual a apresentação se dirige
+Objetivo da fala|resultado comunicativo pretendido com a apresentação
+Roteiro de apresentação|organização das partes e ideias da fala
+Abertura da fala|estabelece contato e apresenta direção da exposição
+Conclusão da fala|retoma ideia central e encerra a exposição
+Tese oral|posição central defendida na apresentação
+Argumentação oral|apresentação de razões e evidências em apoio à posição
+Dicção|clareza de articulação dos sons da fala
+Projeção de voz|uso da voz para alcançar o público de modo adequado
+Entonação|variação melódica que participa do sentido da fala
+Pausa expressiva|silêncio intencional que organiza e destaca informação
+Ritmo de fala|velocidade e organização temporal da exposição
+Contato visual|distribuição da atenção visual em direção ao público
+Gesto comunicativo|movimento corporal relacionado ao sentido da fala
+Postura de apresentação|organização corporal compatível com situação comunicativa
+Recurso visual|elemento que apoia compreensão sem substituir a exposição
+Ensaio|prática prévia para ajustar duração e clareza da fala
+Resposta a perguntas|interação que exige escuta e esclarecimento pertinente
+Narrativa de exemplo|caso organizado para tornar uma ideia compreensível
+`);
+add('midias-arte',`
+Imagem raster|representação formada por pixels
+Imagem vetorial|representação formada por descrições geométricas
+Pixel|unidade elementar de uma imagem digital matricial
+Resolução espacial|quantidade de elementos que detalham uma imagem
+Proporção de imagem|relação entre largura e altura
+Compressão sem perdas|reduz tamanho mantendo possibilidade de recuperar os dados originais
+Compressão com perdas|reduz tamanho descartando parte da informação
+Transparência digital|permite que partes de uma imagem revelem conteúdo abaixo
+Canal alfa|representa informação de transparência
+Camada de edição|separa elementos para composição e ajuste
+Máscara digital|controla quais áreas de uma camada aparecem
+Recorte|remove ou seleciona parte da imagem
+Redimensionamento|altera dimensões de uma imagem
+Interpolação de imagem|estima valores de pixels ao modificar escala
+Balanço de branco|ajusta reprodução de cores em relação à iluminação
+Exposição fotográfica|quantidade de luz registrada na captura
+Abertura do diafragma|controle de passagem de luz que também afeta profundidade de campo
+Velocidade do obturador|tempo de exposição que influencia registro do movimento
+Sensibilidade ISO|ajuste de resposta do sistema de captura à luz
+Profundidade de campo|faixa de distâncias percebidas com nitidez aceitável
+Foco|ajuste que define plano de maior nitidez
+Composição fotográfica|organização dos elementos dentro da imagem
+Regra dos terços|referência que divide o quadro em nove áreas
+Linha-guia|elemento visual que conduz atenção pela composição
+Espaço negativo|área em torno dos elementos principais da imagem
+Fotografia documental|registro visual relacionado a acontecimentos e contextos reais
+Fotomontagem|combinação de imagens para construir nova composição
+Manipulação enganosa|edição que produz interpretação falsa sem informar a alteração relevante
+Plano geral|enquadramento que apresenta personagem ou ação em espaço amplo
+Plano médio|enquadramento que aproxima personagem mantendo parte do corpo e contexto
+Primeiro plano|enquadramento que destaca rosto ou detalhe próximo
+Plano detalhe|enquadramento que destaca pequena parte de objeto ou ação
+Ângulo alto|câmera posicionada acima do objeto com visão descendente
+Ângulo baixo|câmera posicionada abaixo do objeto com visão ascendente
+Movimento de câmera|deslocamento ou rotação da câmera durante a captura
+Travelling|deslocamento da câmera no espaço
+Panorâmica|rotação da câmera mantendo sua posição de base
+Zoom|mudança de distância focal ou aproximação digital do enquadramento
+Roteiro audiovisual|descrição organizada de ações, imagens e sons previstos
+Storyboard|sequência desenhada que planeja cenas
+Decupagem|divisão do roteiro em escolhas de planos e recursos de filmagem
+Montagem|organização de imagens e sons para construir uma sequência
+Corte|transição direta entre dois planos
+Continuidade audiovisual|coerência de relações espaciais e temporais entre planos
+Elipse audiovisual|omissão de trecho de tempo que o público pode inferir
+Transição visual|recurso que liga trechos de imagem
+Trilha sonora|conjunto de sons e músicas de uma produção
+Som diegético|som pertencente ao universo da cena
+Som não diegético|som que não pertence ao universo percebido pelas personagens
+Foley|produção de efeitos sonoros sincronizados a ações visuais
+Narração em off|voz que apresenta informação sem aparecer em cena
+Mixagem|combinação e ajuste de diferentes faixas sonoras
+Ruído digital de imagem|variações indesejadas que degradam detalhe visual
+Taxa de quadros|quantidade de imagens exibidas por segundo
+Animação quadro a quadro|criação de movimento pela produção sucessiva de imagens
+Stop motion|animação feita fotografando objetos após pequenas mudanças de posição
+Keyframe|quadro de referência que define estado numa animação
+Interpolação de animação|calcula estados intermediários entre quadros de referência
+Tipografia|organização e desenho do uso de caracteres
+Hierarquia visual|diferença de destaque que orienta ordem de leitura
+Layout|distribuição de elementos numa composição
+Grid gráfico|estrutura de alinhamento usada para organizar o layout
+Paleta cromática|conjunto de cores selecionado para um projeto
+Identidade visual|sistema de elementos que identifica uma marca ou proposta
+Remix|recombinação de materiais para produzir novas relações de sentido
+Arte generativa|produção por regras ou sistemas que participam da criação
+Interatividade artística|participação do público que influencia experiência ou resultado
+Curadoria digital|seleção e contextualização de conteúdos num ambiente digital
+Crédito de autoria|identificação de responsáveis e fontes de uma criação
+Licença de reutilização|condições de uso permitido de um material
+Legenda acessível|texto que representa fala e informações sonoras relevantes
+Audiodescrição|descrição verbal de informações visuais relevantes
+`);
+add('religioso',`
+Diversidade religiosa|coexistência de diferentes crenças, práticas e tradições
+Liberdade de consciência|possibilidade de formar convicções sem imposição de crença
+Liberdade de crença|possibilidade de adotar ou mudar convicção religiosa
+Liberdade de não crer|possibilidade de não professar religião
+Estado laico|não adota uma religião como critério obrigatório de cidadania
+Ensino não confessional|estuda fenômeno religioso sem exigir adesão a uma fé
+Proselitismo|tentativa de converter outras pessoas a determinada crença
+Intolerância religiosa|desrespeito ou discriminação motivados por crença ou prática religiosa
+Racismo religioso|discriminação religiosa associada à inferiorização racial de tradições
+Diálogo inter-religioso|encontro respeitoso entre pessoas de diferentes tradições
+Diálogo intercultural|troca entre referências culturais distintas
+Respeito ao diferente|reconhecimento de dignidade sem exigir concordância de crenças
+Alteridade|reconhecimento do outro como sujeito com perspectiva própria
+Empatia|busca compreender experiência de outra pessoa
+Pluralismo|reconhece legitimidade de convívio entre posições diferentes
+Sincretismo|combinação histórica de referências de diferentes tradições
+Tradição oral|transmissão de saberes por fala e memória compartilhadas
+Tradição escrita|transmissão de saberes por registros textuais
+Memória coletiva|referências do passado compartilhadas por um grupo
+Ancestralidade|vínculos e referências associados a gerações anteriores
+Identidade comunitária|sentidos de pertencimento construídos num coletivo
+Patrimônio material religioso|bens físicos relacionados a práticas religiosas
+Patrimônio imaterial religioso|saberes e práticas religiosos transmitidos socialmente
+Espaço sagrado|lugar ao qual uma tradição atribui significado especial
+Tempo sagrado|período distinguido por significado religioso numa tradição
+Rito|ação simbólica realizada segundo referências de uma tradição
+Ritual|sequência organizada de ações com sentido simbólico
+Rito de passagem|marca mudança de condição ou etapa de vida
+Celebração comunitária|reúne pessoas para expressar referências compartilhadas
+Calendário religioso|organiza datas e períodos relevantes para uma tradição
+Símbolo religioso|elemento que remete a sentidos partilhados numa tradição
+Narrativa sagrada|relato que expressa referências fundamentais de uma tradição
+Mito|narrativa simbólica de sentido cultural que não equivale simplesmente a mentira
+Cosmogonia|narrativa ou explicação sobre origem do mundo
+Cosmologia|visão organizada sobre estrutura e ordem do universo
+Escatologia|reflexões de uma tradição sobre destinos finais da vida ou do mundo
+Transcendência|referência ao que ultrapassa experiência imediata ou plano cotidiano
+Imanência|referência ao que se manifesta no próprio mundo ou experiência
+Monoteísmo|crença em uma única divindade
+Politeísmo|crença em múltiplas divindades
+Não teísmo|posição que não toma uma divindade como fundamento necessário
+Ateísmo|posição de não crença em divindades
+Agnosticismo|posição sobre desconhecimento ou limite de conhecimento de divindades
+Espiritualidade|busca de sentido e conexão que pode ou não vincular-se a religião
+Religiosidade|modo de vivenciar referências e práticas religiosas
+Ética|reflexão sobre critérios de ação e convivência
+Solidariedade|apoio a outras pessoas e às necessidades coletivas
+Compaixão|atenção ao sofrimento de outros e disposição de cuidado
+Justiça|reflexão e prática de tratamento digno e distribuição adequada
+Reciprocidade|relação de consideração e resposta entre participantes
+Hospitalidade|acolhimento de quem chega a um grupo ou lugar
+Cuidado|atenção responsável a pessoas, seres vivos ou ambientes
+Responsabilidade|assunção de consequências e compromissos das ações
+Cooperação|ação articulada para alcançar objetivo comum
+Reconciliação|reconstrução de relações após conflito
+Mediação|facilitação de diálogo entre partes em desacordo
+Preconceito|juízo prévio que impede compreender uma pessoa ou tradição
+Estereótipo|imagem simplificada atribuída a integrantes de um grupo
+Discriminação|tratamento que restringe direitos por pertencimento ou convicção
+Generalização indevida|atribui a toda tradição algo observado em casos limitados
+Pesquisa respeitosa|investiga práticas sem ridicularizar ou exigir participação religiosa
+Fonte de estudo|registro ou testemunho usado para compreender uma tradição
+Contextualização histórica|situa uma prática em tempo, lugar e relações sociais
+Comparação cultural|examina semelhanças e diferenças sem hierarquia automática
+Diversidade interna|reconhece diferenças dentro de uma mesma tradição
+Representatividade|considera participação de diferentes vozes numa apresentação
+Música ritual|produção sonora associada a prática simbólica comunitária
+Arte religiosa|expressão artística relacionada a referências de uma tradição
+Indumentária religiosa|roupa ou adereço associado a identidade ou prática religiosa
+Alimentação ritual|prática alimentar com significado numa tradição
+Peregrinação|deslocamento a lugar considerado significativo numa tradição
+Proteção de locais de culto|respeito à integridade dos espaços de prática religiosa
+`);
+add('robotica-base',`
+Robô|sistema que executa ações físicas por controle programável
+Microcontrolador|circuito integrado com processamento e recursos de controle
+Placa de desenvolvimento|suporte com componentes para experimentar sistemas eletrônicos
+Entrada analógica|representa valor que varia numa faixa contínua
+Entrada digital|representa estados discretos de sinal
+Saída digital|comando que assume níveis lógicos definidos
+PWM|controle por variação da proporção de tempo de um pulso
+Sensor ultrassônico|estima distância por emissão e recepção de ondas sonoras
+Sensor de luz|detecta intensidade luminosa
+Sensor de temperatura|detecta condição térmica para produzir uma leitura
+Sensor de contato|detecta acionamento por toque ou encontro mecânico
+Encoder|registra variação de posição ou rotação
+Motor de corrente contínua|converte energia elétrica em rotação por alimentação contínua
+Servomotor|atua com controle de posição ou movimento conforme seu sistema
+Motor de passo|realiza deslocamentos angulares em passos controlados
+Ponte H|circuito que pode inverter sentido de corrente num motor
+Engrenagem|transmite movimento entre peças dentadas
+Relação de transmissão|compara velocidades ou rotações entre elementos acoplados
+Torque|efeito de uma força que tende a produzir rotação
+Chassi|estrutura que suporta componentes de um robô
+Centro de massa|ponto de referência da distribuição de massa do sistema
+Grau de liberdade|movimento independente permitido numa estrutura
+Realimentação|usa resultado medido para ajustar o controle
+Controle em malha aberta|executa comando sem usar medição do resultado para correção
+Controle em malha fechada|corrige atuação a partir de informação medida do resultado
+Protoboard|base de conexões temporárias para montagem de circuitos
+Resistor|componente que oferece resistência elétrica
+LED|diodo que emite luz sob condições de funcionamento adequadas
+Diodo|componente que conduz preferencialmente em um sentido
+Capacitor|componente que armazena energia em campo elétrico
+Transistor|componente usado para controle ou amplificação de sinais
+Polaridade|distinção de terminais ou orientação elétrica numa ligação
+Terra de referência|referência comum de potencial elétrico do circuito
+Curto-circuito|ligação de resistência muito baixa entre pontos que não deveriam ser unidos
+Circuito aberto|interrupção do caminho de corrente
+Bateria|fonte que fornece energia elétrica por processos eletroquímicos
+`);
+add('administracao-base',`
+Planejamento administrativo|define objetivos e caminhos de atuação da organização
+Organização administrativa|distribui recursos e responsabilidades para executar atividades
+Direção administrativa|orienta pessoas na realização das atividades
+Controle administrativo|acompanha resultados e compara execução a objetivos
+Organograma|representa relações formais entre unidades e cargos
+Estrutura funcional|agrupa atividades por especialidade ou função
+Estrutura matricial|combina linhas de responsabilidade por função e por projeto
+Centralização de decisão|concentra escolhas em níveis específicos da organização
+Descentralização de decisão|distribui poder de escolha entre unidades ou níveis
+Processo administrativo|conjunto articulado de atividades que produz um resultado
+Procedimento|modo definido de executar uma atividade
+Eficiência|relaciona resultados aos recursos utilizados
+Eficácia|avalia alcance dos objetivos estabelecidos
+Efetividade|considera efeitos relevantes produzidos na realidade
+Missão organizacional|expressa propósito de existência da organização
+Visão organizacional|expressa situação futura desejada pela organização
+Valores organizacionais|princípios que orientam condutas e decisões institucionais
+Cultura organizacional|referências e práticas compartilhadas no ambiente da organização
+Clima organizacional|percepções de pessoas sobre condições de trabalho
+Recrutamento|atrai pessoas potencialmente adequadas a uma oportunidade
+Seleção de pessoas|compara candidatos segundo critérios da oportunidade
+Treinamento|desenvolve capacidades necessárias a determinadas atividades
+Avaliação de desempenho|analisa contribuições profissionais segundo critérios explícitos
+Compliance|práticas de conformidade com regras e compromissos aplicáveis
+`);
+add('agronegocio-base',`
+Agronegócio|articula atividades de produção, insumos, processamento e distribuição agropecuária
+Agricultura|produção de plantas para diferentes usos
+Pecuária|criação de animais para produtos e serviços
+Agroindústria|transformação de matérias-primas agropecuárias em produtos
+Cadeia agroalimentar|liga etapas de produção ao consumo de alimentos
+Agricultura familiar|produção organizada com participação central do trabalho familiar
+Agricultura de precisão|usa dados e técnicas para manejo localizado da produção
+Rotação de culturas|alterna espécies cultivadas numa mesma área ao longo do tempo
+Consórcio de culturas|cultiva diferentes espécies na mesma área de modo combinado
+Plantio direto|mantém cobertura do solo e reduz revolvimento na implantação da cultura
+Adubação|fornece nutrientes conforme necessidade do sistema produtivo
+Compostagem|transforma resíduos orgânicos por decomposição controlada
+Irrigação|fornece água à produção por sistema planejado
+Drenagem agrícola|remove excesso de água do solo conforme necessidade
+Manejo integrado de pragas|combina monitoramento e estratégias de controle com critérios
+Controle biológico|usa organismos ou processos biológicos no controle de populações
+Semente|estrutura de propagação que contém embrião vegetal
+Muda|planta jovem preparada para implantação
+Colheita|retira produto da área de produção no momento definido
+Pós-colheita|operações de conservação e preparo após retirada do produto
+Rastreabilidade agropecuária|registra origem e percurso de produto na cadeia
+Sazonalidade agrícola|variação da oferta ligada a épocas de produção
+Cooperativa agropecuária|organização de produtores para objetivos econômicos compartilhados
+Certificação de produção|verifica atendimento a requisitos definidos de processo ou produto
+`);
+add('ambiente-base',`
+Impacto ambiental|alteração das condições ambientais associada a uma atividade
+Aspecto ambiental|elemento de uma atividade que pode interagir com o ambiente
+Gestão ambiental|organiza ações para controlar efeitos sobre o ambiente
+Monitoramento ambiental|acompanha indicadores e condições ao longo do tempo
+Diagnóstico ambiental|caracteriza condições e problemas de uma área
+Poluição do ar|presença de agentes que degradam condições atmosféricas
+Poluição da água|alteração que compromete características e usos de água
+Contaminação do solo|presença de substâncias prejudiciais nas condições consideradas
+Resíduo sólido|material descartado de atividade humana nas condições definidas
+Rejeito|resíduo sem alternativa viável de tratamento ou recuperação considerada
+Redução de resíduos|evita ou diminui geração de materiais descartados
+Reutilização|usa novamente material sem transformá-lo em nova matéria-prima
+Reciclagem|transforma resíduos para reinserção como material de produção
+Coleta seletiva|separa e recolhe resíduos conforme categorias definidas
+Logística reversa|organiza retorno de produtos ou materiais após o uso
+Aterro sanitário|disposição planejada de rejeitos com controles de engenharia
+Efluente|fluxo líquido ou gasoso resultante de processo e destinado a saída
+Tratamento de efluentes|reduz componentes indesejados antes de destinação
+Saneamento básico|conjunto de serviços como água, esgoto, resíduos e drenagem
+Recuperação de área degradada|busca restabelecer funções ou condições de ambiente alterado
+Unidade de conservação|área protegida com objetivos e regras de conservação
+Corredor ecológico|conexão que favorece circulação entre áreas de habitat
+Educação ambiental|promove compreensão e ação responsável nas relações com o ambiente
+Avaliação de ciclo de vida|analisa impactos de etapas da existência de um produto
+`);
+add('dados-base',`
+Ciência de dados|integra métodos para extrair conhecimento de dados
+Conjunto de dados|coleção organizada de registros para análise
+Observação|unidade individual registrada numa base
+Atributo|característica registrada para uma observação
+Dados estruturados|seguem esquema definido de campos e organização
+Dados não estruturados|não seguem necessariamente esquema tabular fixo
+Dado ausente|valor que não foi registrado ou não está disponível
+Duplicata de registro|repetição de unidade que pode distorcer análise
+Outlier|observação distante do padrão predominante
+Limpeza de dados|identifica e trata problemas de qualidade na base
+Transformação de dados|altera representação para atender necessidade de análise
+Agregação|resume registros segundo grupos ou funções
+Normalização de escala|ajusta valores para referência comparável conforme método
+Visualização de dados|representa informações por recursos gráficos
+Distribuição de frequência|organiza número de ocorrências de valores ou categorias
+Desvio padrão|mede dispersão em relação à média
+Probabilidade|medida de possibilidade de evento num modelo definido
+Evento independente|não tem probabilidade alterada pela ocorrência do outro evento
+Probabilidade condicional|considera ocorrência de evento sob condição especificada
+Classificação|atribui categoria a uma observação usando um modelo
+Regressão preditiva|estima valor numérico a partir de atributos
+Agrupamento|organiza observações por semelhança sem rótulos prévios obrigatórios
+Sobreajuste|modelo aprende particularidades de treino e generaliza mal
+Conjunto de teste|dados reservados para avaliar desempenho fora do ajuste
+`);
+add('sistemas-base',`
+Requisito funcional|comportamento que o sistema deve oferecer
+Requisito não funcional|condição de qualidade ou restrição do sistema
+Caso de uso|descrição de interação para alcançar objetivo de um ator
+Regra de negócio|condição da atividade que orienta comportamento do sistema
+Diagrama de classes|representa estruturas e relações num modelo orientado a objetos
+Diagrama de sequência|representa ordem de interações entre participantes
+Modelo entidade-relacionamento|representa entidades, atributos e vínculos de dados
+Cardinalidade|indica quantidade de participações possíveis numa relação
+Normalização de banco de dados|organiza relações para reduzir redundâncias e anomalias
+Transação|conjunto de operações tratado como unidade consistente
+Atomicidade|propriedade de executar uma transação completamente ou não aplicar seu efeito parcial
+Consistência transacional|preserva regras do banco após uma transação válida
+Isolamento|controla interferência entre transações concorrentes
+Durabilidade|preserva resultado confirmado de uma transação
+Frontend|parte da aplicação voltada à interação com usuário
+Backend|parte da aplicação que processa regras e serviços de apoio
+Arquitetura cliente-servidor|separa solicitante de recursos e prestador de serviços
+Cache|cópia temporária usada para reduzir acesso repetido a recurso
+Log de aplicação|registro de eventos para acompanhamento e diagnóstico
+Deploy|disponibilização de uma versão num ambiente de execução
+Ambiente de homologação|local de validação antes de disponibilização final
+Integração contínua|integra mudanças com verificações frequentes e automatizadas
+Controle de acesso|limita operações e recursos conforme permissões
+Manutenção evolutiva|adiciona ou adapta funcionalidades de um sistema
+`);
+add('eletronica-base',`
+Sinal elétrico|variação de grandeza elétrica que representa informação
+Sinal analógico|pode assumir valores numa faixa contínua
+Sinal digital|representa informação por níveis discretos
+Multímetro|instrumento que mede diferentes grandezas elétricas
+Osciloscópio|instrumento que apresenta variação temporal de sinais
+Fonte de alimentação|fornece energia com condições elétricas definidas
+Retificação|converte sinal alternado em sinal de um sentido predominante
+Filtro eletrônico|seleciona ou atenua componentes de um sinal
+Regulador de tensão|mantém tensão de saída dentro de condições previstas
+Amplificador|aumenta característica de sinal usando energia da alimentação
+Ganho|razão entre características de saída e entrada de um sistema
+Impedância|oposição complexa à corrente alternada
+Reatância|parcela de oposição associada a armazenamento de energia em circuito alternado
+Indutor|componente que armazena energia em campo magnético
+Transformador|transfere energia por acoplamento magnético entre circuitos
+Circuito integrado|conjunto de componentes produzido numa mesma estrutura semicondutora
+Porta lógica|circuito que realiza operação booleana
+Tabela-verdade|lista saídas para combinações possíveis de entradas lógicas
+Flip-flop|circuito que armazena um estado lógico
+Conversor analógico-digital|representa sinal analógico por valores digitais
+Conversor digital-analógico|produz sinal analógico a partir de representação digital
+Placa de circuito impresso|suporte com trilhas para conexão de componentes
+Soldagem eletrônica|forma ligação física e elétrica usando material de união
+Descarga eletrostática|transferência súbita de carga que pode danificar componentes
+`);
+add('enfermagem-base',`
+Anatomia|estuda estruturas do organismo
+Fisiologia|estuda funcionamento do organismo
+Homeostase|manutenção regulada de condições internas do organismo
+Tecido epitelial|reveste superfícies e participa da formação de glândulas
+Tecido conjuntivo|atua em sustentação, preenchimento e diferentes funções de integração
+Tecido muscular|especializado em produção de força por contração
+Tecido nervoso|especializado em comunicação e processamento de sinais
+Artéria|vaso que conduz sangue para fora do coração
+Veia|vaso que conduz sangue em direção ao coração
+Capilar|vaso de pequeno calibre onde ocorrem trocas com tecidos
+Hemácia|célula sanguínea especializada no transporte de gases
+Leucócito|célula sanguínea associada à defesa do organismo
+Plaqueta|fragmento celular que participa da hemostasia
+Plasma sanguíneo|parte líquida do sangue que transporta diferentes substâncias
+Alvéolo pulmonar|estrutura relacionada às trocas gasosas no pulmão
+Néfron|unidade funcional do rim
+Paciente|pessoa atendida em contexto de cuidado em saúde
+Equipe multiprofissional|articula diferentes formações para atender necessidades de saúde
+Comunicação em saúde|troca clara de informações entre pessoas envolvidas no cuidado
+Registro de atendimento|documenta informações relevantes do cuidado prestado
+Sigilo profissional|protege informações obtidas no exercício da atividade
+Identificação do paciente|confere correspondência entre pessoa e registro do atendimento
+Humanização do cuidado|considera dignidade, autonomia e contexto da pessoa atendida
+Biossegurança|conjunto de ações para reduzir riscos de exposição biológica
+`);
+add('farmacia-base',`
+Medicamento|produto com finalidade terapêutica, preventiva ou diagnóstica nas condições definidas
+Princípio ativo|componente responsável pela ação farmacológica pretendida
+Excipiente|componente que participa da formulação sem ser o princípio ativo
+Forma farmacêutica|apresentação física em que a formulação é disponibilizada
+Comprimido|forma sólida obtida por compressão de material
+Cápsula|forma em que conteúdo é envolvido por invólucro apropriado
+Solução farmacêutica|formulação líquida com componentes dissolvidos
+Suspensão farmacêutica|formulação com partículas sólidas dispersas em líquido
+Emulsão farmacêutica|formulação com fase líquida dispersa em outra pouco miscível
+Pomada|forma semissólida com base adequada à aplicação externa
+Gel|forma semissólida estruturada por rede que retém líquido
+Lote de produto|conjunto produzido sob condições e identificação definidas
+Prazo de validade|período previsto de manutenção das características sob condições especificadas
+Estabilidade de produto|capacidade de manter características ao longo do tempo e condições previstas
+Controle de qualidade|verifica atendimento a requisitos e especificações
+Rastreabilidade|permite reconstruir origem e percurso por registros
+Matéria-prima|material utilizado na elaboração de um produto
+Formulação|composição e organização dos componentes de um produto
+Manipulação|preparo de formulação segundo condições e procedimentos definidos
+Boas práticas|procedimentos que buscam qualidade e redução de riscos
+Armazenamento de produtos|organização de condições que preservam identificação e características
+Dispensação|entrega de medicamentos com orientações e condições profissionais pertinentes
+Farmacovigilância|acompanhamento de segurança e problemas associados a medicamentos
+Bula|documento que apresenta informações sobre um medicamento
+`);
+add('hospedagem-base',`
+Hospedagem|serviço de acolhimento temporário com condições definidas
+Meio de hospedagem|estabelecimento que oferece alojamento e serviços relacionados
+Reserva|registro prévio de intenção e condições de uma estadia
+Check-in|procedimento de entrada e registro do hóspede
+Check-out|procedimento de encerramento da estadia e conferência de pendências
+Recepção hoteleira|área que acolhe, informa e articula atendimento ao hóspede
+Governança hoteleira|organiza limpeza, conservação e preparo de unidades e áreas
+Unidade habitacional|espaço de alojamento destinado ao hóspede
+Diária|valor ou período de referência da estadia conforme condições acordadas
+Taxa de ocupação|relação entre unidades ocupadas e disponíveis no período
+Rooming list|lista de distribuição de hóspedes por unidades numa reserva coletiva
+No-show|não comparecimento a uma reserva sem realização da estadia
+Overbooking|confirmação de reservas acima da capacidade disponível
+Concierge|serviço de apoio com informações e facilitação de necessidades da estadia
+Enxoval hoteleiro|conjunto de itens têxteis usados nas unidades e serviços
+Achados e perdidos|procedimento de registro e guarda de objetos deixados
+Manutenção preventiva|intervenção planejada para reduzir falhas futuras
+Manutenção corretiva|intervenção destinada a corrigir falha já identificada
+Hospitalidade|práticas de acolhimento e consideração das necessidades de visitantes
+Experiência do hóspede|percepções construídas durante contatos e serviços da estadia
+Acessibilidade na hospedagem|condições que reduzem barreiras ao uso de espaços e serviços
+Gestão de reclamações|registro e tratamento de problemas relatados por hóspedes
+Sustentabilidade hoteleira|considera impactos ambientais e sociais da operação
+Canal de reservas|meio pelo qual a estadia é solicitada e contratada
+`);
+add('logistica-base',`
+Logística|organiza fluxos e armazenagem de materiais e informações
+Cadeia de suprimentos|rede de etapas e participantes que abastece e entrega uma oferta
+Suprimento|obtenção de recursos necessários às operações
+Compras|processo de aquisição segundo requisitos e condições
+Recebimento|confere entrada de materiais e documentação associada
+Armazenagem|organiza guarda, localização e preservação de materiais
+Endereçamento de estoque|identifica local de guarda de cada item
+Inventário|contagem e conferência de itens existentes
+Separação de pedidos|retira itens necessários para atender uma solicitação
+Expedição|organiza saída de materiais para entrega
+Embalagem logística|protege e facilita identificação e movimentação de produtos
+Paletização|organiza cargas sobre plataformas para movimentação
+Unitização de carga|agrupa volumes para tratar como unidade de movimentação
+FIFO|prioriza saída de itens que entraram primeiro
+FEFO|prioriza saída de itens com vencimento mais próximo
+Estoque de segurança|reserva para absorver variações de demanda ou abastecimento
+Ponto de pedido|nível de estoque que indica momento de solicitar reposição
+Lead time|intervalo entre início de uma solicitação e seu atendimento
+Roteirização|define percursos para entregas ou coletas
+Modal de transporte|categoria de meio utilizado para movimentar carga
+Transporte intermodal|combina modais em etapas organizadas da movimentação
+Cross-docking|transfere carga recebida para expedição com pouca permanência em estoque
+Rastreabilidade logística|acompanha origem e percurso de itens por registros
+Logística reversa|organiza fluxo de retorno após distribuição ou uso
+`);
+add('vendas-base',`
+Prospecção|identifica e busca contato com potenciais clientes
+Lead comercial|contato com possibilidade de interesse numa oferta
+Qualificação de cliente|avalia adequação entre necessidade e oferta disponível
+Funil de vendas|organiza etapas da aproximação até a concretização da compra
+Abordagem comercial|inicia interação com o cliente de modo pertinente
+Sondagem de necessidade|investiga problema, contexto e interesse do cliente
+Venda consultiva|orienta proposta pela compreensão da necessidade do cliente
+Apresentação de solução|relaciona características da oferta aos benefícios relevantes
+Característica de produto|atributo observável ou definido da oferta
+Benefício ao cliente|efeito de valor da oferta sobre sua necessidade
+Objeção de compra|dúvida ou restrição que dificulta decisão do cliente
+Tratamento de objeção|esclarece dúvida sem pressionar ou distorcer informação
+Proposta comercial|registra oferta, condições e escopo apresentados ao cliente
+Fechamento de venda|formaliza acordo de compra em condições compreendidas
+Pós-venda|acompanha experiência após concretização da compra
+CRM|organiza informações e interações de relacionamento com clientes
+Carteira de clientes|conjunto de clientes acompanhados pela atividade comercial
+Taxa de conversão|proporção de oportunidades que alcança etapa ou resultado definido
+Ticket médio|valor médio por venda no período
+Meta de vendas|resultado comercial pretendido com prazo e critério
+Forecast de vendas|estimativa de resultados comerciais futuros
+Venda adicional|oferta complementar pertinente ao que o cliente adquire
+Oferta de versão superior|apresenta alternativa de maior valor ou capacidade pertinente
+Ética comercial|evita promessa enganosa e respeita decisão informada do cliente
+`);
+function combine(id,parts){const seen=new Set();sets[id]=parts.reduce((out,p)=>out.concat(sets[p[0]].slice(p[1],p[2])),[]).filter(x=>{if(seen.has(x.id))return false;seen.add(x.id);return true})}
+combine('robotica',[['robotica-base',0,36],['programacao',0,24],['fisica',9,21]]);
+combine('eletiva',[['projeto-vida',0,12],['empreendedorismo',0,12],['arte',26,38],['tecnologia',42,54],['geografia',59,71],['experimentais',0,12]]);
+combine('atualidades',[['geografia',48,72],['sociologia',44,72],['redacao',25,37],['tecnologia',60,72]]);
+combine('esporte-musica-arte',[['educacao-fisica',0,24],['arte',48,72],['midias-arte',0,24]]);
+combine('tecnico-administracao',[['administracao-base',0,24],['empreendedorismo',0,48]]);
+combine('tecnico-agronegocio',[['agronegocio-base',0,24],['biologia',48,72],['geografia',24,48]]);
+combine('tecnico-meio-ambiente',[['ambiente-base',0,24],['geografia',24,48],['biologia',48,72]]);
+combine('tecnico-ciencia-dados',[['dados-base',0,24],['experimentais',0,36],['programacao',0,12]]);
+combine('tecnico-desenvolvimento-sistemas',[['sistemas-base',0,24],['programacao',0,48]]);
+combine('tecnico-eletronica',[['eletronica-base',0,24],['robotica-base',0,24],['fisica',48,72]]);
+combine('tecnico-enfermagem',[['enfermagem-base',0,24],['biologia',0,24],['experimentais',48,72]]);
+combine('tecnico-farmacia',[['farmacia-base',0,24],['quimica',24,48],['experimentais',48,72]]);
+combine('tecnico-hospedagem',[['hospedagem-base',0,24],['empreendedorismo',24,48],['lideranca',24,48]]);
+combine('tecnico-logistica',[['logistica-base',0,24],['empreendedorismo',40,64],['administracao-base',0,24]]);
+combine('tecnico-vendas',[['vendas-base',0,24],['empreendedorismo',24,50],['lideranca',24,48]]);
+window.PEIContent=sets;
+})();
+
+/* 36 grupos com dois objetivos diferentes: 72 problemas por ciclo e dificuldade. */
+(function(){'use strict';
+function make(cycle,level){const rank=['facil','medio','dificil'].indexOf(level)+(cycle==='finais'?0:1),n=rank+2,list=[];const put=(id,q,value)=>{const v=Math.round(value*10000)/10000;const a=[v,v+Math.max(1,n),v-Math.max(1,n),v+Math.max(2,n*2+1)].map(x=>String(Math.round(x*10000)/10000).replace('.',','));list.push({id:'matematica:'+id,q,a,c:0})};
+// Cada grupo exige duas decisões diferentes; não gera lotes trocando apenas números.
+put('compra-total',`Uma papelaria vende ${n+1} cadernos a R$ ${n*3} cada e uma pasta a R$ 7. Qual é o total em reais?`,(n+1)*n*3+7);
+put('compra-troco',`Uma compra custa R$ ${n*12+7} e é paga com R$ ${n*20+20}. Qual é o troco em reais?`,n*8+13);
+put('estoque-restante',`Um estoque tinha ${n*25} peças, recebeu ${n*10} e enviou ${n*8+3}. Quantas peças restaram?`,n*27-3);
+put('estoque-faltante',`Uma escola precisa de ${n*30} livros e tem ${n*18+2}. Quantos faltam?`,n*12-2);
+put('equipes-quociente',`Há ${n*12} estudantes distribuídos igualmente em ${n} equipes. Quantos ficam em cada equipe?`,12);
+put('equipes-resto',`São distribuídas ${n*7+2} fichas em grupos de ${n+1}. Quantas fichas sobram após formar o máximo de grupos completos?`,(n*7+2)%(n+1));
+put('fracao-parte',`Uma biblioteca tem ${n*60} livros; um terço são de literatura. Quantos são de literatura?`,n*20);
+put('fracao-complemento',`Uma turma concluiu três quintos de ${n*25} exercícios. Quantos ainda faltam?`,n*10);
+put('decimal-soma',`Duas fitas medem ${n},25 m e 1,75 m. Qual é o comprimento total em metros?`,n+2);
+put('decimal-produto',`Cada unidade de uma receita usa 0,25 kg de farinha. Quanto usam ${n*4} unidades, em quilogramas?`,n);
+put('unidade-centimetro',`Um cabo mede ${n},5 metros. Qual é seu comprimento em centímetros?`,(n+.5)*100);
+put('unidade-litro',`Um reservatório contém ${n*1000+500} mL. Quantos litros isso representa?`,n+.5);
+put('tempo-duracao',`Uma atividade começa às 8h${n*5}min e termina às 10h${n*5+10}min. Qual é a duração em minutos?`,130);
+put('tempo-horas',`Um curso tem ${n*60+30} minutos. Qual é essa duração em horas decimais?`,n+.5);
+put('retangulo-perimetro',`Um retângulo tem lados ${n+3} m e ${n+5} m. Qual é seu perímetro em metros?`,4*n+16);
+put('retangulo-area',`Um piso retangular mede ${n+2} m por ${n+6} m. Qual é sua área em metros quadrados?`,(n+2)*(n+6));
+put('quadrado-lado',`Um quadrado tem perímetro ${4*(n+4)} cm. Qual é o lado em centímetros?`,n+4);
+put('quadrado-diagonal-area',rank<2?`Um quadrado tem lado ${n+5} cm. Qual é sua área em centímetros quadrados?`:`Um quadrado tem diagonal ${2*(n+5)} cm. Qual é sua área em centímetros quadrados?`,rank<2?(n+5)*(n+5):2*(n+5)*(n+5));
+put('triangulo-area',`Um triângulo tem base ${n*4} cm e altura ${n+3} cm. Qual é sua área em centímetros quadrados?`,n*2*(n+3));
+put('triangulo-angulo',`Dois ângulos internos de um triângulo medem ${n*10}° e ${n*5+20}°. Quanto mede o terceiro, em graus?`,160-n*15);
+put('circulo-comprimento',`Um círculo tem raio ${n} cm. Usando π = 3, qual é o comprimento da circunferência, em centímetros?`,n*6);
+put('circulo-area',`Um disco tem raio ${n+1} cm. Usando π = 3, qual é sua área em centímetros quadrados?`,3*(n+1)*(n+1));
+put('paralelepipedo-volume',`Uma caixa mede ${n} cm × ${n+1} cm × ${n+2} cm. Qual é o volume em centímetros cúbicos?`,n*(n+1)*(n+2));
+put('cubo-aresta',`Um cubo tem volume ${(n+2)*(n+2)*(n+2)} cm³. Qual é a aresta em centímetros?`,n+2);
+put('media-valores',`As notas de três atividades são ${n+1}, ${n+2} e ${n+3}. Qual é a média aritmética?`,n+2);
+put('media-faltante',`A média de três números é ${n+4}. Dois deles são ${n+1} e ${n+3}. Qual é o terceiro?`,n+8);
+put('mediana',`Qual é a mediana dos valores ${n+8}, ${n+1}, ${n+5}, ${n+2} e ${n+3}?`,n+3);
+put('moda',`Qual é a moda dos valores ${n}, ${n+1}, ${n+1}, ${n+3} e ${n+4}?`,n+1);
+put('amplitude',`As temperaturas registradas foram ${n+12}, ${n+15}, ${n+9} e ${n+17} °C. Qual é a amplitude em graus Celsius?`,8);
+put('frequencia',`Entre ${n*10} participantes, ${n*4} escolheram música. Qual é essa frequência percentual?`,40);
+put('desconto',`Um produto de R$ ${n*50} recebe desconto de 20%. Qual é o preço final em reais?`,n*40);
+put('aumento',`Uma mensalidade de R$ ${n*100} aumenta 15%. Qual é o novo valor em reais?`,n*115);
+put('porcentagem-inversa',`Após desconto de 25%, um item custa R$ ${n*30}. Qual era o preço original em reais?`,n*40);
+put('porcentagem-sucessiva',`Um item de R$ ${n*100} aumenta 10% e depois recebe desconto de 10%. Qual é o preço final em reais?`,n*99);
+put('taxa-direta',`Uma máquina produz ${n*24} peças em ${n*2} horas a ritmo constante. Quantas peças produz por hora?`,12);
+put('proporcao-inversa',`Quatro máquinas iguais terminam um trabalho em ${n*6} horas. Oito máquinas iguais levam quantas horas?`,n*3);
+put('escala-real',`Num mapa de escala 1:10000, uma distância mede ${n} cm. Qual é a distância real em metros?`,n*100);
+put('escala-desenho',`Em escala 1:100, uma parede real mede ${n+2} metros. Quantos centímetros deve medir no desenho?`,n+2);
+put('equacao-linear',rank<2?`Resolva x + ${n+3} = ${n*4+3}. Qual é x?`:`Resolva ${n}x + ${n+3} = ${n*(n+4)+n+3}. Qual é x?`,rank<2?n*3:n+4);
+put('equacao-lados',`Resolva ${n+2}x − 4 = ${n}x + ${n*2}. Qual é x?`,n+2);
+put('expressao-parenteses',`Calcule (${n+2} + 4) × 3 − ${n}. Qual é o resultado?`,2*n+18);
+put('expressao-potencia',`Calcule ${n}² + 2 × ${n} − 1. Qual é o resultado?`,n*n+2*n-1);
+put('sequencia-proximo',`Na sequência ${n}, ${n+3}, ${n+6}, ${n+9}, qual é o próximo termo?`,n+12);
+put('sequencia-posicao',`Uma sequência começa em ${n} e aumenta 4 por termo. Qual é o décimo termo?`,n+36);
+put('divisibilidade',`Qual é o resto da divisão de ${n*9+5} por 9?`,5);
+put('divisores',`O número ${rank<2?12:36} possui quantos divisores positivos?`,rank<2?6:9);
+put('mdc',`Qual é o máximo divisor comum de ${n*6} e ${n*9}?`,n*3);
+put('mmc',`Qual é o mínimo múltiplo comum de ${n*4} e ${n*6}?`,n*12);
+put('probabilidade-favoravel',`Uma urna tem ${n} bolas azuis e ${n*3} vermelhas. Qual é a chance percentual de retirar uma azul?`,25);
+put('probabilidade-complementar',`A chance de chover indicada num modelo é ${n*10}%. Qual é a chance percentual complementar de não chover nesse modelo?`,100-n*10);
+put('contagem-produto',`Há ${n+2} camisetas e ${n+3} calças. Quantas combinações com uma camiseta e uma calça são possíveis?`,(n+2)*(n+3));
+put('contagem-ordem',`Há ${n+3} pessoas candidatas a dois cargos diferentes. Sem acumular cargos, quantas escolhas ordenadas são possíveis?`,(n+3)*(n+2));
+put('juros-simples',`Um capital de R$ ${n*100} rende juros simples de 5% ao mês por 2 meses. Qual é apenas o valor dos juros em reais?`,n*10);
+put('juros-montante',`R$ ${n*100} rendem juros compostos de 10% por período durante 2 períodos. Qual é o montante em reais?`,n*121);
+put('velocidade',`Um veículo percorre ${n*90} km em ${n*3} horas. Qual é a rapidez média em km/h?`,30);
+put('trajeto-tempo',`Uma viagem de ${n*120} km ocorre à rapidez constante de 60 km/h. Quantas horas dura?`,n*2);
+put('inteiros-temperatura',`A temperatura passa de −${n+3} °C para ${n+2} °C. Qual foi o aumento em graus Celsius?`,2*n+5);
+put('inteiros-saldo',`Um saldo de −R$ ${n*20} recebe crédito de R$ ${n*35}. Qual é o novo saldo em reais?`,n*15);
+put('funcao-valor',rank<2?`Uma tarifa é R$ 5 mais R$ ${n} por unidade. Quanto custa usar 4 unidades, em reais?`:`Se f(x) = ${n}x² − 3, qual é f(2)?`,rank<2?5+n*4:n*4-3);
+put('funcao-zero',`Se f(x) = ${n+1}x − ${(n+1)*(n+2)}, qual é o valor de x que torna f(x) igual a zero?`,n+2);
+put('geometria-pitagoras',rank<2?`Um retângulo tem área ${n*(n+3)} cm² e base ${n} cm. Qual é a altura em centímetros?`:`Um triângulo retângulo tem catetos ${n*3} e ${n*4} cm. Qual é a hipotenusa em centímetros?`,rank<2?n+3:n*5);
+put('geometria-semelhanca',`Dois triângulos semelhantes têm razão de lados 2. O menor tem área ${n*6} cm². Qual é a área do maior em centímetros quadrados?`,n*24);
+put('raiz-quadrada',`Qual é a raiz quadrada positiva de ${(n+7)*(n+7)}?`,n+7);
+put('potencia-fracao',rank<2?`Uma folha é dividida em 8 partes iguais e 3 são pintadas. Quantas partes ficam sem pintura?`:`Calcule 2³ × 2². Qual é o resultado?`,rank<2?5:32);
+put('poligono-diagonais',rank<2?`Um hexágono regular tem lado ${n+2} cm. Qual é o perímetro em centímetros?`:`Um polígono de ${n+3} lados possui quantas diagonais?`,rank<2?6*(n+2):(n+3)*n/2);
+put('poligono-angulos',`Qual é a soma dos ângulos internos de um polígono de ${n+3} lados, em graus?`,(n+1)*180);
+put('sistema-soma',rank<2?`Uma caixa contém ${n} lápis azuis e o dobro dessa quantidade de pretos. Quantos lápis há no total?`:`Se x + y = ${2*n+7} e x − y = 3, qual é x?`,rank<2?n*3:n+5);
+put('sistema-custo',`Dois ingressos inteiros e um de R$ ${n*5} custam R$ ${n*25}. Quanto custa um ingresso inteiro em reais?`,n*10);
+put('quadratica-raiz',rank<3?`O produto de dois números consecutivos é ${(n+1)*(n+2)}. Qual é o menor número positivo?`:`As raízes de x² − ${2*n+3}x + ${(n+1)*(n+2)} = 0 são positivas. Qual é a menor raiz?`,n+1);
+put('quadratica-vertice',rank<3?`Um jardim quadrado tem área ${(n+3)*(n+3)} m². Quantos metros de cerca delimitam todo o jardim?`:`A função f(x) = x² − ${2*n}x + 1 tem mínimo em qual valor de x?`,rank<3?4*(n+3):n);
+put('progressao-soma',rank<2?`Somando os inteiros de 1 a ${n+4}, qual é o resultado?`:`Uma PA tem primeiro termo ${n}, razão 2 e 10 termos. Qual é a soma?`,rank<2?(n+4)*(n+5)/2:10*(n+9));
+put('progressao-geometrica',rank<2?`Uma coleção começa com ${n} itens e triplica. Quantos itens tem após essa mudança?`:`Uma PG começa em ${n} e tem razão 2. Qual é seu quinto termo?`,rank<2?n*3:n*16);
+if(list.length!==72)throw Error('Quantidade matemática inválida: '+list.length);return list}
+window.PEIMath={make};
+})();
+
+/* Torta na Cara: 40 questões por disciplina e dificuldade; 10 corretas por alternativa. */
+(function(){'use strict';
+const content=window.PEIContent;
+const names={portugues:'Língua Portuguesa',redacao:'Redação e Leitura',ingles:'Língua Inglesa',arte:'Arte','educacao-fisica':'Educação Física',matematica:'Matemática',ciencias:'Ciências',historia:'História',geografia:'Geografia',financeira:'Educação Financeira','projeto-vida':'Projeto de Vida',tecnologia:'Tecnologia e Inovação',robotica:'Robótica',experimentais:'Práticas Experimentais',eletiva:'Eletiva',religioso:'Ensino Religioso',biologia:'Biologia',fisica:'Física',quimica:'Química',filosofia:'Filosofia',sociologia:'Sociologia',programacao:'Programação',empreendedorismo:'Empreendedorismo',atualidades:'Atualidades',lideranca:'Liderança e Oratória','midias-arte':'Arte e Mídias Digitais','oe-matematica':'Orientação de Estudos — Matemática','oe-portugues':'Orientação de Estudos — Língua Portuguesa','esporte-musica-arte':'Esporte-Música-Arte','aprofundamento-biologia':'Aprofundamento em Biologia','aprofundamento-quimica':'Aprofundamento em Química','aprofundamento-filosofia':'Aprofundamento em Filosofia','aprofundamento-geografia':'Aprofundamento em Geografia','aprofundamento-sociologia':'Aprofundamento em Sociologia','tecnico-administracao':'Técnico — Administração','tecnico-agronegocio':'Técnico — Agronegócio','tecnico-meio-ambiente':'Técnico — Meio Ambiente','tecnico-ciencia-dados':'Técnico — Ciência de Dados','tecnico-desenvolvimento-sistemas':'Técnico — Desenvolvimento de Sistemas','tecnico-eletronica':'Técnico — Eletrônica','tecnico-enfermagem':'Técnico — Enfermagem','tecnico-farmacia':'Técnico — Farmácia','tecnico-hospedagem':'Técnico — Hospedagem','tecnico-logistica':'Técnico — Logística','tecnico-vendas':'Técnico — Vendas'};
+const common=['portugues','redacao','ingles','arte','educacao-fisica','matematica','historia','geografia','financeira','projeto-vida','oe-matematica','oe-portugues','eletiva'];
+const general=[...common,'biologia','fisica','quimica','filosofia','sociologia','robotica','experimentais','esporte-musica-arte'];
+const technical=Object.keys(names).filter(id=>id.startsWith('tecnico-'));
+const cycles={finais:{name:'Anos finais',detail:'6º ao 9º ano',subjects:[...common,'ciencias','tecnologia','robotica','experimentais','esporte-musica-arte','religioso']},medio:{name:'Ensino médio',detail:'1ª à 3ª série',subjects:[...general,'programacao','empreendedorismo','atualidades','lideranca','midias-arte','aprofundamento-biologia','aprofundamento-quimica','aprofundamento-filosofia','aprofundamento-geografia','aprofundamento-sociologia']},tecnico:{name:'Ensino médio técnico · PEI',detail:'Formação geral e profissionalizante',subjects:[...general,...technical]}};
+function note(id){return id.startsWith('tecnico-')?'Banco integrado do curso · oferta conforme a escola': ['robotica','experimentais','esporte-musica-arte'].includes(id)?'PEI 9 horas':id==='religioso'?'9º ano · matrícula facultativa':id.startsWith('aprofundamento-')||['programacao','empreendedorismo','atualidades','lideranca','midias-arte'].includes(id)?'Conforme itinerário':id==='eletiva'?'Temas integradores':id.startsWith('oe-')?'Recomposição de aprendizagens':''}
+function normalize(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function random(seed){let x=2166136261;for(let i=0;i<seed.length;i++){x^=seed.charCodeAt(i);x=Math.imul(x,16777619)}return ()=>{x+=0x6D2B79F5;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+function shuffle(a,rng){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function source(id){return {'oe-portugues':'portugues','oe-matematica':'matematica'}[id]||id.replace('aprofundamento-','')}
+function distinctCards(id){const seen=new Set();return (content[id]||[]).filter(x=>{const key=normalize(x.term);if(seen.has(key))return false;seen.add(key);return true})}
+function options(item,count,position,rng){const right=item.a[item.c],wrong=shuffle(item.a.filter((_,i)=>i!==item.c),rng).slice(0,count-1);wrong.splice(position,0,right);return {q:item.q,a:wrong,c:position,tema:item.tema}}
+function balanced(items,count,seed){if(items.length%count)throw Error('Quantidade incompatível com alternativas');const rng=random(seed),positions=shuffle(items.map((_,i)=>i%count),rng);return shuffle(items.map((q,i)=>options(q,count,positions[i],rng)),rng)}
+function cardQuestion(cards,index,level,cycle){
+const x=cards[index],y=cards[(index+19)%cards.length],z=cards[(index+37)%cards.length],w=cards[(index+53)%cards.length];
+const key='conceito:'+normalize(x.term),defs=[x.meaning,y.meaning,z.meaning,w.meaning],terms=[x.term,y.term,z.term,w.term];
+if(level==='facil'){
+ const prompts=[`Qual descrição caracteriza especificamente o conceito “${x.term}”?`,`No estudo de “${x.term}”, qual ficha apresenta a definição adequada?`,`Como se caracteriza “${x.term}”?`,`Qual anotação explica corretamente “${x.term}”?`];
+ return {id:key,q:prompts[index%4],a:defs,c:0};
+}
+if(level==='medio'){
+ const prompts=[`Uma ficha traz a descrição: “${x.meaning}”. Qual é o conceito descrito?`,`Um estudante precisa nomear esta descrição: “${x.meaning}”. Qual termo deve escolher?`,`Num exercício de classificação, aparece: “${x.meaning}”. A qual conceito essa descrição corresponde?`,`Ao revisar uma explicação, a turma registra: “${x.meaning}”. Qual é o nome específico dessa ideia?`];
+ return {id:key,q:prompts[index%4],a:terms,c:0};
+}
+// Comparações exigem avaliar duas relações, não apenas reconhecer uma palavra.
+const truth=index%4,first=truth<2,second=truth===0||truth===2;
+const p1=first?x.meaning:z.meaning,p2=second?y.meaning:w.meaning;
+return {id:key,q:`Avalie as fichas: I. ${x.term}: ${p1}. II. ${y.term}: ${p2}. Qual avaliação está correta?`,a:['I e II corretas','Apenas I correta','Apenas II correta','I e II incorretas'],c:truth};
+}
+function single(cycle,id,level){
+ const base=source(id),seed=cycle+':'+base+':'+level;let items;
+ if(base==='matematica')items=shuffle(window.PEIMath.make(cycle,level),random(seed));
+ else {const all=distinctCards(base);if(all.length<72)throw Error('Conteúdo insuficiente para '+names[id]+': '+all.length);const cards=shuffle(all,random(seed)).slice(0,72);items=cards.map((_,i)=>cardQuestion(cards,i,level,cycle));}
+ return {block1:[],block2:items.slice(0,40).map(q=>({...q,tema:names[id]}))};
+}
+function bank(cycle,id,level){
+ if(!cycles[cycle]||!['facil','medio','dificil'].includes(level)||id!=='todas'&&!cycles[cycle].subjects.includes(id))throw Error('Escolha ciclo, matéria e dificuldade válidos.');
+ if(id==='todas'){const subjects=cycles[cycle].subjects.filter(x=>!x.startsWith('oe-')&&!x.startsWith('aprofundamento-'));return {block1:[],block2:subjects.flatMap(s=>bank(cycle,s,level).block2)};}
+ const raw=single(cycle,id,level).block2;
+ if(raw.length!==40||new Set(raw.map(q=>normalize(q.q))).size!==40)throw Error('Esta disciplina precisa de 40 questões distintas.');
+ const block2=balanced(raw,4,cycle+':'+id+':'+level+':torta');
+ if(block2.some(q=>q.a.length!==4||new Set(q.a.map(x=>String(x).trim().toLocaleLowerCase('pt-BR'))).size!==4))throw Error('Alternativas repetidas nesta disciplina: '+cycle+' / '+id+' / '+level+'');
+ return {block1:[],block2};
+}
+delete cycles.tecnico;window.PEIBanks={cycles,names,note,bank,version:'torta-40-10-10-10-10',normalize};
+})();
+</script><script>(()=>{'use strict';
+document.getElementById('back').href=window.TORTA_APP_URL;const $=id=>document.getElementById(id);let editorDirty=false,selectionDirty=false,busy=false,ready=!TortaBanco.cloud;
+const message=(text,error=false)=>{$('status').textContent=text;$('status').classList.toggle('error',error);};
+function selected(){const b=PEIBanks.bank($('cycle').value,$('subject').value,$('level').value);return b.block2.map(q=>({pergunta:q.q,alternativas:q.a.slice(),correta:q.c,tema:q.tema||PEIBanks.names[$('subject').value]}));}
+function parse(){const bank=[],errors=[],seen=new Set();$('questions').value.split(/\r?\n/).forEach((line,i)=>{if(!line.trim())return;const p=line.split('|').map(v=>v.trim());if((p.length!==6&&p.length!==7)||p.slice(0,5).some(v=>!v)||! /^[1-4]$/.test(p[5])){errors.push('Linha '+(i+1)+': use pergunta, quatro alternativas e correta de 1 a 4, separados por |.');return;}const key=PEIBanks.normalize(p[6]||'Personalizadas')+'::'+PEIBanks.normalize(p[0]);if(seen.has(key)){errors.push('Linha '+(i+1)+': pergunta repetida.');return;}seen.add(key);if(new Set(p.slice(1,5).map(x=>x.trim().toLocaleLowerCase('pt-BR'))).size!==4){errors.push('Linha '+(i+1)+': as quatro alternativas precisam ser diferentes.');return;}bank.push({pergunta:p[0],alternativas:p.slice(1,5),correta:Number(p[5])-1,tema:p[6]||'Personalizadas'});});if(!bank.length)errors.push('Cole 40 questões para salvar.');const groups=new Map();for(const q of bank){if(!groups.has(q.tema))groups.set(q.tema,[]);groups.get(q.tema).push(q);}for(const [tema,items]of groups)if(items.length!==40)errors.push(tema+': '+items.length+' questões; são necessárias 40.');return{bank,errors};}
+function live(){const {bank,errors}=parse(),counts=[0,0,0,0];bank.forEach(q=>counts[q.correta]++);$('count').textContent=bank.length+' questões · Corretas por alternativa: '+counts.join(' / ');$('errors').textContent=errors.join('\n');$('save').disabled=busy||!ready||errors.length>0;$('save-ready').disabled=busy||!ready;}
+function lock(value){document.querySelectorAll('button,select,textarea,input').forEach(e=>e.disabled=value);if(!value)live();}
+function fill(bank,edited=false){$('questions').value=bank.map(q=>[q.pergunta,...q.alternativas,q.correta+1,q.tema].join(' | ')).join('\n');editorDirty=edited;live();}
+function replaceAllowed(){return !editorDirty||confirm('Substituir as questões personalizadas que ainda não foram salvas?');}
+function preview(){try{const bank=selected();$('preview').textContent=bank.length+' questões · '+($('subject').value==='todas'?'40 por disciplina, com 10 corretas em cada alternativa.':'Corretas: 10 / 10 / 10 / 10.');}catch(e){$('preview').textContent=e.message;}}
+function subjects(){const select=$('subject'),previous=select.value;select.replaceChildren();for(const id of [...PEIBanks.cycles[$('cycle').value].subjects,'todas']){const o=document.createElement('option');o.value=id;o.textContent=id==='todas'?'Todas as matérias':PEIBanks.names[id];select.append(o);}if([...select.options].some(o=>o.value===previous))select.value=previous;preview();}
+function balance(bank){const grouped=new Map();for(const q of bank){if(!grouped.has(q.tema))grouped.set(q.tema,[]);grouped.get(q.tema).push(q);}const out=[];for(const items of grouped.values()){if(items.length!==40)throw Error('Cada disciplina precisa de 40 questões.');const positions=Array.from({length:40},(_,i)=>i%4);for(let i=39;i>0;i--){const j=Math.floor(Math.random()*(i+1));[positions[i],positions[j]]=[positions[j],positions[i]];}items.forEach((q,i)=>{const right=q.alternativas[q.correta],wrong=q.alternativas.filter((_,j)=>j!==q.correta);wrong.splice(positions[i],0,right);out.push({...q,alternativas:wrong,correta:positions[i]});});}return out;}
+async function saveBank(bank,kind){if(busy||!ready)return;try{busy=true;lock(true);await TortaBanco.salvar(bank);fill(bank);if(kind==='ready')selectionDirty=false;message('✓ Salvo: '+bank.length+' questões. Cada disciplina tem 40 questões e 10 corretas por alternativa. Inicie uma nova partida.');}catch(e){message('Não foi salvo: '+e.message,true);}finally{busy=false;lock(false);}}
+$('cycle').onchange=()=>{subjects();selectionDirty=true;message('Seleção alterada. Clique em Salvar para usar este banco.');};$('subject').onchange=$('level').onchange=()=>{preview();selectionDirty=true;message('Seleção alterada. Clique em Salvar para usar este banco.');};
+$('custom').onclick=()=>{const open=$('editor').hidden;$('editor').hidden=!open;$('custom').setAttribute('aria-expanded',String(open));if(open){$('editor').scrollIntoView({behavior:'smooth',block:'start'});$('questions').focus({preventScroll:true});}};
+$('save-ready').onclick=async()=>{if(busy||!ready||!replaceAllowed())return;try{await saveBank(selected(),'ready');}catch(e){message(e.message,true);}};
+$('questions').oninput=()=>{editorDirty=true;live();message('Questões personalizadas ainda não salvas. Ao salvar, as alternativas serão ajustadas para 10 / 10 / 10 / 10.');};
+$('save').onclick=async()=>{if(busy||!ready)return;const{bank,errors}=parse();if(errors.length){live();message('Corrija as questões indicadas antes de salvar.',true);return;}await saveBank(balance(bank),'custom');};
+$('restore').onclick=()=>{if(!replaceAllowed())return;try{fill(selected(),true);message('Restauradas as 40 questões por disciplina da seleção acima. Clique em Salvar para gravar.');}catch(e){message(e.message,true);}};
+$('clear').onclick=()=>{if(replaceAllowed()){fill([],true);message('Edição apagada. O banco do jogo permanece salvo até você salvar novas questões.');}};
+const prompt=`Você vai gerar questões para o jogo escolar Show Torta na Cara. Antes de gerar, pergunte SOMENTE: "Qual é o nível (ano/série e dificuldade) e o tema?" Aguarde a resposta. Depois produza EXATAMENTE 40 questões distintas para uma disciplina, adequadas ao nível e tema informados, em português brasileiro, com fatos corretos, enunciados claros, quatro alternativas diferentes e apenas uma resposta correta. A posição correta deve ser 1 em exatamente 10 questões, 2 em 10, 3 em 10 e 4 em 10 (10/10/10/10), em ordem variada. Retorne apenas as 40 linhas, sem título, numeração, explicações, tabelas Markdown ou bloco de código. Use exatamente este formato, com uma questão por linha:
+Pergunta | Alternativa 1 | Alternativa 2 | Alternativa 3 | Alternativa 4 | Correta | Tema
+Correta deve ser um número de 1 a 4. Use o mesmo nome de disciplina no campo Tema das 40 linhas. Não use o caractere | dentro dos campos nem quebras de linha dentro de uma questão. Revise todas as respostas, a quantidade de questões e a distribuição 10/10/10/10 antes de entregar.`;
+$('copy-prompt').onclick=async()=>{try{await navigator.clipboard.writeText(prompt);$('prompt-fallback').hidden=true;message('Prompt de 40 questões copiado. Cole em uma IA e informe o nível e o tema.');}catch(e){const field=$('prompt-fallback');field.hidden=false;field.value=prompt;field.focus();field.select();message('Prompt selecionado. Use Ctrl+C ou a opção Copiar do aparelho.');}};
+$('back').onclick=e=>{if(busy){e.preventDefault();return;}if((editorDirty||selectionDirty)&&!confirm('Voltar ao jogo sem salvar as alterações?')){e.preventDefault();return;}if(window.TORTA_APP_URL){e.preventDefault();window.top.location.href=window.TORTA_APP_URL;}};
+window.addEventListener('beforeunload',e=>{if(editorDirty||selectionDirty||busy){e.preventDefault();e.returnValue='';}});
+subjects();fill(TortaBanco.carregar());message('Escolha ciclo, matéria e dificuldade. Salvar aplica 40 questões por disciplina.');
+if(TortaBanco.cloud){busy=true;lock(true);message('Carregando perguntas da planilha…');TortaBanco.carregarNuvem().then(bank=>{ready=true;fill(bank);message('Planilha conectada. Escolha ou edite as perguntas e toque Salvar.');}).catch(e=>{ready=false;message('Falha ao carregar: '+e.message+'. Recarregue para tentar novamente.',true);}).finally(()=>{busy=false;lock(false);});document.querySelector('.help').textContent='As perguntas salvas na planilha ficam disponíveis a todos. Cada disciplina e dificuldade tem 40 questões, com 10 corretas por alternativa.';}
+})();</script></body></html>
