@@ -12,4 +12,59 @@
   };
  }});}
  window.google=window.google||{};google.script={run:chain(null,null,null),host:{close:function(){},setHeight:function(){},setWidth:function(){}}};
+
+ if (game === 'torta-na-cara') {
+  document.addEventListener('DOMContentLoaded', function () {
+   const turn = document.getElementById('answer-turn');
+   const player = document.getElementById('answer-player');
+   if (!turn || !player) return;
+
+   turn.querySelector('span').textContent = 'É a vez de responder';
+   const notice = document.createElement('div');
+   notice.id = 'torta-turn-notice';
+   notice.hidden = true;
+   notice.setAttribute('aria-hidden', 'true');
+
+   const label = document.createElement('span');
+   label.textContent = 'É a vez de responder';
+   const name = document.createElement('strong');
+   notice.append(label, name);
+   document.body.append(notice);
+
+   const style = document.createElement('style');
+   style.textContent = `
+    #torta-turn-notice:not([hidden]) {
+     display: grid;
+     gap: .35rem;
+     position: fixed;
+     z-index: 10000;
+     top: 24dvh;
+     left: 50%;
+     transform: translateX(-50%);
+     width: min(88vw, 38rem);
+     box-sizing: border-box;
+     padding: clamp(.8rem, 3vw, 1.6rem);
+     border: 4px solid #f8b52d;
+     border-radius: 1rem;
+     box-shadow: 0 8px 32px #182b4866;
+     background: #fff1a8;
+     color: #182b48;
+     text-align: center;
+     pointer-events: none;
+    }
+    #torta-turn-notice span { font-size: clamp(1rem, 3vw, 1.4rem); font-weight: 800; }
+    #torta-turn-notice strong { font-size: clamp(1.8rem, 7vw, 3.6rem); line-height: 1.1; overflow-wrap: anywhere; }
+   `;
+   document.head.append(style);
+
+   let dismiss;
+   new MutationObserver(function () {
+    clearTimeout(dismiss);
+    notice.hidden = turn.hidden;
+    if (turn.hidden) return;
+    name.textContent = player.textContent;
+    dismiss = setTimeout(function () { notice.hidden = true; }, 1400);
+   }).observe(turn, { attributes: true, attributeFilter: ['hidden'] });
+  }, { once: true });
+ }
 })();
