@@ -1362,14 +1362,13 @@ a#manageBtn{
 <style id="orbSixSevenStyles">
 .orbSixSevenFx{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
 .orbDanceStage{position:absolute;isolation:isolate}
-.orbDanceSprite{position:absolute;inset:0;background-size:200% 100%;background-repeat:no-repeat;background-position:0 0;animation:orbArmsSixSeven .7s steps(1,end) infinite;z-index:2}
-@keyframes orbArmsSixSeven{0%,100%{background-position:0% 0%}50%{background-position:100% 0%}}
+.orbDanceSprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:50% 80%;animation:orbArmsSixSeven .7s ease-in-out infinite;z-index:2}
+@keyframes orbArmsSixSeven{0%,100%{transform:translateY(-2%) rotate(-4deg)}50%{transform:translateY(0) rotate(4deg)}}
 .orbDanceAura{position:absolute;inset:4% -8% -3%;border-radius:50%;background:radial-gradient(ellipse,transparent 22%,var(--orb-color) 48%,#ffe35d99 62%,transparent 72%);opacity:.7;animation:orbAuraCharge .65s ease-in-out infinite alternate;z-index:1}
 @keyframes orbAuraCharge{from{transform:scale(.84);opacity:.45}to{transform:scale(1.06);opacity:.85}}
 .orbDanceTitle{position:absolute;right:3%;top:7%;max-width:49%;color:#fff6a0;font:900 clamp(22px,4vw,48px)/1 Arial;text-align:center;text-shadow:0 3px #35165c,0 0 15px var(--orb-color);transform:rotate(-5deg)}
 .orbDanceTitle small{display:block;font-size:clamp(12px,1.6vw,20px);margin-top:8px;color:#fff}
-.orbPerforming .vsBadge{opacity:0}.orbFallback{animation:none}.orbFallback img{width:100%;height:100%;object-fit:contain}
-@media(prefers-reduced-motion:reduce){.orbDanceAura{animation:none}.orbDanceSprite{animation-duration:1.4s}}
+.orbPerforming .vsBadge{opacity:0}@media(prefers-reduced-motion:reduce){.orbDanceAura,.orbDanceSprite{animation:none}}
 </style>
 
 <style id="playerModeStyles">
@@ -1961,17 +1960,28 @@ function orbSpriteUrl(actor){return driveAssetV68([heroAssetPrefix(actor)+'_orb_
 function preloadOrbSprites(){[0,1].forEach(i=>{const url=orbSpriteUrl(i);if(url)loadFinalImage(url,'pose do orbe').catch(()=>{});});}
 async function playOrbSixSeven(actor){
   const scene=document.getElementById('fightScene'),hero=document.getElementById('sceneHero');
-  const url=orbSpriteUrl(actor);
-  if(url)await loadFinalImage(url,'pose do orbe');
+  const epoch=flowEpoch,url=orbSpriteUrl(actor);
+  const pose=url?await Promise.race([
+    loadFinalImage(url,'pose do orbe').catch(()=>null),
+    waitGame(700).then(()=>null)
+  ]):null;
+  if(epoch!==flowEpoch)return;
   const fx=document.createElement('div');fx.className='orbSixSevenFx';
   fx.style.setProperty('--orb-color',P[actor].g==='F'?'#ff6acb':'#55cfff');
-  fx.innerHTML='<div class="orbDanceStage"><div class="orbDanceAura"></div><div class="orbDanceSprite" role="img" aria-label="Personagem fazendo six seven"></div></div><div class="orbDanceTitle">SIX SEVEN!<small>🔮 FARMANDO AURA...</small></div>';
+  fx.innerHTML='<div class="orbDanceStage"><div class="orbDanceAura"></div><img class="orbDanceSprite" alt="Marcela fazendo Six Seven"></div><div class="orbDanceTitle">SIX SEVEN!<small>🔮 FARMANDO AURA...</small></div>';
   const dance=fx.querySelector('.orbDanceStage'),sprite=fx.querySelector('.orbDanceSprite');
-  if(url)sprite.style.backgroundImage='url('+JSON.stringify(url)+')';
-  else{sprite.classList.add('orbFallback');const img=document.createElement('img');img.src=hero.src;sprite.appendChild(img);}
+  sprite.src=pose?.src||hero.src;
   tintPlayer(sprite,actor);
-  const position=()=>{const size=Math.min(hero.clientWidth,hero.clientHeight);dance.style.width=dance.style.height=size+'px';dance.style.left=(hero.offsetLeft+(hero.clientWidth-size)/2)+'px';dance.style.top=(hero.offsetTop+hero.clientHeight-size)+'px';};
-  position();const observer=new ResizeObserver(position);observer.observe(scene);
+  const position=()=>{
+    dance.style.width=hero.clientWidth+'px';
+    dance.style.height=hero.clientHeight+'px';
+    dance.style.left=hero.offsetLeft+'px';
+    dance.style.top=hero.offsetTop+'px';
+  };
+  position();
+  const observer=new ResizeObserver(position);
+  observer.observe(scene);
+  observer.observe(hero);
   const visibility=hero.style.visibility;scene.appendChild(fx);hero.style.visibility='hidden';scene.classList.add('orbPerforming');
   try{await paintGame();await waitGame(2800);}
   finally{observer.disconnect();fx.remove();hero.style.visibility=visibility;scene.classList.remove('orbPerforming');}
