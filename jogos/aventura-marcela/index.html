@@ -1362,13 +1362,15 @@ a#manageBtn{
 <style id="orbSixSevenStyles">
 .orbSixSevenFx{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
 .orbDanceStage{position:absolute;isolation:isolate}
-.orbDanceSprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:50% 80%;animation:orbArmsSixSeven .7s ease-in-out infinite;z-index:2}
-@keyframes orbArmsSixSeven{0%,100%{transform:translateY(-2%) rotate(-4deg)}50%{transform:translateY(0) rotate(4deg)}}
+.orbDanceSprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:2}
+.orbDanceFrames{position:absolute;left:50%;bottom:0;transform:translateX(-50%);overflow:hidden;z-index:2}
+.orbDanceFrames .orbDanceSprite{width:200%;max-width:none;object-fit:fill;animation:orbArmsSixSeven .64s steps(1,end) infinite}
+@keyframes orbArmsSixSeven{0%,100%{transform:translateX(0)}50%{transform:translateX(-50%)}}
 .orbDanceAura{position:absolute;inset:4% -8% -3%;border-radius:50%;background:radial-gradient(ellipse,transparent 22%,var(--orb-color) 48%,#ffe35d99 62%,transparent 72%);opacity:.7;animation:orbAuraCharge .65s ease-in-out infinite alternate;z-index:1}
 @keyframes orbAuraCharge{from{transform:scale(.84);opacity:.45}to{transform:scale(1.06);opacity:.85}}
 .orbDanceTitle{position:absolute;right:3%;top:7%;max-width:49%;color:#fff6a0;font:900 clamp(22px,4vw,48px)/1 Arial;text-align:center;text-shadow:0 3px #35165c,0 0 15px var(--orb-color);transform:rotate(-5deg)}
 .orbDanceTitle small{display:block;font-size:clamp(12px,1.6vw,20px);margin-top:8px;color:#fff}
-.orbPerforming .vsBadge{opacity:0}@media(prefers-reduced-motion:reduce){.orbDanceAura,.orbDanceSprite{animation:none}}
+.orbPerforming .vsBadge{opacity:0}@media(prefers-reduced-motion:reduce){.orbDanceAura,.orbDanceFrames .orbDanceSprite{animation:none}}
 </style>
 
 <style id="playerModeStyles">
@@ -1956,20 +1958,27 @@ async function showBoss(){
   bossContest.target=bossTargetFor(current);bossLives=bossContest.lives[bossContest.target];
   return showBattleScene(true);
 }
-function orbSpriteUrl(actor){return driveAssetV68([heroAssetPrefix(actor)+'_orb_sixseven.webp',heroAssetPrefix(actor)+'_orb_sixseven.png']);}
-function preloadOrbSprites(){[0,1].forEach(i=>{const url=orbSpriteUrl(i);if(url)loadFinalImage(url,'pose do orbe').catch(()=>{});});}
+const orbSpriteUrl='./assets/marcela-orb-six-seven.png';
+function preloadOrbSprites(){loadFinalImage(orbSpriteUrl,'poses do orbe').catch(()=>{});}
 async function playOrbSixSeven(actor){
   const scene=document.getElementById('fightScene'),hero=document.getElementById('sceneHero');
-  const epoch=flowEpoch,url=orbSpriteUrl(actor);
-  const pose=url?await Promise.race([
-    loadFinalImage(url,'pose do orbe').catch(()=>null),
+  const epoch=flowEpoch;
+  const pose=await Promise.race([
+    loadFinalImage(orbSpriteUrl,'poses do orbe').catch(()=>null),
     waitGame(700).then(()=>null)
-  ]):null;
+  ]);
   if(epoch!==flowEpoch)return;
   const fx=document.createElement('div');fx.className='orbSixSevenFx';
   fx.style.setProperty('--orb-color',P[actor].g==='F'?'#ff6acb':'#55cfff');
   fx.innerHTML='<div class="orbDanceStage"><div class="orbDanceAura"></div><img class="orbDanceSprite" alt="Marcela fazendo Six Seven"></div><div class="orbDanceTitle">SIX SEVEN!<small>🔮 FARMANDO AURA...</small></div>';
   const dance=fx.querySelector('.orbDanceStage'),sprite=fx.querySelector('.orbDanceSprite');
+  let frames;
+  if(pose){
+    frames=document.createElement('div');
+    frames.className='orbDanceFrames';
+    dance.appendChild(frames);
+    frames.appendChild(sprite);
+  }
   sprite.src=pose?.src||hero.src;
   tintPlayer(sprite,actor);
   const position=()=>{
@@ -1977,6 +1986,10 @@ async function playOrbSixSeven(actor){
     dance.style.height=hero.clientHeight+'px';
     dance.style.left=hero.offsetLeft+'px';
     dance.style.top=hero.offsetTop+'px';
+    if(frames){
+      const size=Math.min(hero.clientHeight,hero.clientWidth/.62);
+      frames.style.width=frames.style.height=size+'px';
+    }
   };
   position();
   const observer=new ResizeObserver(position);
