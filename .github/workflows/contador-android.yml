@@ -1,0 +1,43 @@
+name: APK do Contador
+on:
+  push:
+    paths:
+      - 'apps/contador-android/**'
+      - '.github/workflows/contador-android.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar e assinar o APK
+        working-directory: apps/contador-android
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME"
+          build_tools="$(find "$sdk/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          platform="$(find "$sdk/platforms" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          mkdir -p build/classes build/dex
+          javac --release 8 -cp "$platform/android.jar" -d build/classes MainActivity.java
+          jar cf build/classes.jar -C build/classes .
+          "$build_tools/d8" --min-api 23 --lib "$platform/android.jar" --output build/dex build/classes.jar
+          "$build_tools/aapt2" link --manifest AndroidManifest.xml -I "$platform/android.jar" -o build/unsigned.apk
+          (cd build/dex && zip -X ../unsigned.apk classes.dex)
+          "$build_tools/zipalign" -f 4 build/unsigned.apk build/aligned.apk
+          keytool -genkeypair -keystore build/contador.p12 -storepass android -keypass android -alias contador -dname "CN=Contador" -keyalg RSA -keysize 2048 -validity 3650
+          "$build_tools/apksigner" sign --ks build/contador.p12 --ks-pass pass:android --out build/Contador.apk build/aligned.apk
+          "$build_tools/apksigner" verify --verbose build/Contador.apk
+          "$build_tools/aapt" dump badging build/Contador.apk | grep "launchable-activity: name='io.github.rafaeltakahashipixel.contador.MainActivity'"
+      - name: Publicar o arquivo APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="contador-android-${GITHUB_RUN_ID}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" apps/contador-android/build/Contador.apk --clobber
+          else
+            gh release create "$tag" apps/contador-android/build/Contador.apk --target "$GITHUB_SHA" --title "Contador para Android" --notes "APK do contador com botões +1 e Zerar."
+          fi
