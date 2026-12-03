@@ -23,7 +23,8 @@ jobs:
           javac --release 8 -cp "$platform/android.jar" -d build/classes MainActivity.java
           jar cf build/classes.jar -C build/classes .
           "$build_tools/d8" --min-api 23 --lib "$platform/android.jar" --output build/dex build/classes.jar
-          "$build_tools/aapt2" link --manifest AndroidManifest.xml -I "$platform/android.jar" -o build/unsigned.apk
+          "$build_tools/aapt2" compile --dir res -o build/resources.zip
+          "$build_tools/aapt2" link --manifest AndroidManifest.xml -I "$platform/android.jar" build/resources.zip -o build/unsigned.apk
           (cd build/dex && zip -X ../unsigned.apk classes.dex)
           "$build_tools/zipalign" -f 4 build/unsigned.apk build/aligned.apk
           keytool -genkeypair -keystore build/contador.p12 -storepass android -keypass android -alias contador -dname "CN=Contador" -keyalg RSA -keysize 2048 -validity 3650
