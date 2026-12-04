@@ -131,7 +131,7 @@
 @media(max-width:600px){#game>.stage.gentleEnding>.teacher.wakeClose{left:66%;width:72%;height:104%;bottom:-21%}}
 @media(prefers-reduced-motion:reduce){.stage.resting.deskRestReady .deskRestView,.stage.dream .teacher.transformingProfessor{animation:none}}
 </style><style>
-#game>.stage>.board{left:22%;right:22%;top:19%;height:30%;padding:0}
+#game>.stage>.board{left:22%;right:22%;top:16%;height:26%;padding:0}
 #game>.stage>.board h1{font:700 clamp(17px,3.3cqw,48px)/1.05 'Segoe Print',cursive,sans-serif;letter-spacing:.055em}
 #game>.stage.writingPauta>.teacher{left:26%;height:52%;max-width:37%;bottom:20%}
 #game>.stage.writingPauta>.board h1{animation:chalkLetters 2.3s steps(12,end) both}
@@ -145,8 +145,22 @@
 .dreamChalk span:nth-child(2){color:#a9edee;transform:translateX(6%) rotate(4deg)}
 .dreamChalk span:nth-child(3){color:#ffc0bb;transform:rotate(-4deg)}
 @media(prefers-reduced-motion:reduce){#game>.stage.writingPauta>.board h1{animation:none}}
+</style><style>
+#game>.stage.dream>.teacher.dreamLaugh{animation:smallGuffaw .52s ease-in-out infinite;transform-origin:50% 88%}
+#game>.stage.dream>.teacher.power2.dreamLaugh{animation:bigGuffaw .43s ease-in-out infinite}
+#game>.stage.dream>.teacher.power3.dreamLaugh{animation:bigGuffaw .32s ease-in-out infinite}
+#game>.stage.dream>.teacher.giantProfessor.dreamLaugh{animation:bigGuffaw .25s ease-in-out infinite}
+@keyframes smallGuffaw{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-1.5%) rotate(-2deg)}}
+@keyframes bigGuffaw{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.065,.915) rotate(2deg)}}
+#gameOver.show{justify-content:flex-end;align-items:center;background:linear-gradient(90deg,transparent 24%,#102820a0 56%,#102820e8 100%),url('./arte/professor-game-over.png') 34% center/cover #102820}
+#gameOver .lossCard{width:min(49%,580px);padding:clamp(10px,2.3cqw,30px);background:#172e2aea;border-color:#ffcf77;color:#fff4de;text-align:center}
+#gameOver .lossCard h2{font-size:clamp(20px,5.2cqw,67px);line-height:.95;text-shadow:0 4px #563022}
+#gameOver .lossTaunt{font-size:clamp(11px,1.9cqw,24px);margin:clamp(8px,1.4cqw,18px) 0}
+#gameOver .lossCard button{font-size:clamp(10px,1.5cqw,18px);padding:clamp(7px,1.3cqw,14px)}
+@media(max-width:600px){#gameOver .lossCard{width:54%}#gameOver.show{background-position:30% center}}
+@media(prefers-reduced-motion:reduce){#game>.stage.dream>.teacher.dreamLaugh{animation:none}}
 </style></head><body><div class="app"><div class="shell"><div class="top"><div class="brand">SÓ MAIS UMA AULA…</div><div class="tabs"><button class="btn green" onclick="showGame()">▶ JOGO</button><button class="btn" onclick="showManager()">⚙ ADICIONAR PERGUNTAS</button></div></div>
-<section id="game" class="panel"><div id="stage" class="stage initial"><img id="scene" class="scene" src="./arte/sala-primeira-carteira.png"><div class="board">
+<section id="game" class="panel"><div id="stage" class="stage initial"><img id="scene" class="scene" src="./arte/sala-carteiras-laterais.png"><div class="board">
   <h1 id="boardText"></h1>
   <div class="dreamChalk dreamChalkLeft">
     <span><b>MATEMÁTICA</b><br>2 + 2 = ♡ ?</span>
@@ -158,13 +172,13 @@
     <span><b>GEOGRAFIA</b><br>↓ NORTE ↑ ?</span>
     <span><b>ARTE</b><br>☆ △ ♪ ≋</span>
   </div>
-</div><div class="hud"><div id="phase" class="phase">SÓ MAIS UMA AULA…</div><div id="playerLives" class="playerLives" aria-label="Vidas do jogador"><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span></div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div><div id="startOverlay" class="startOverlay"><div class="startCard"><h2>SÓ MAIS UMA AULA…</h2><p>Quando estiver pronto, entre na aula...</p><button id="startButton" class="startButton" onclick="startGame()">▶ COMEÇAR</button></div></div><div id="gameOver" class="gameOver" role="status" aria-live="polite"><div class="gameOverCard reportCard">
-<div class="reportDocumentHead" aria-hidden="true"><div class="reportSchoolSeal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6C9 4 5 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v13"/></svg></div><div class="reportBlankHeading"><i></i><i></i></div></div>
-<div class="reportIdentityLines" aria-hidden="true"></div>
-<table class="reportGradeGrid"><thead><tr><th>MATÉRIA</th><th>NOTA</th></tr></thead><tbody><tr><td>Matemática</td><td>2,0</td></tr><tr><td>Português</td><td>3,0</td></tr><tr><td>Ciências</td><td>2,5</td></tr><tr><td>História</td><td>4,0</td></tr></tbody></table>
-<div class="reportStamp" aria-label="Resultado: reprovado">REPROVADO</div>
-<div class="reportSignatureLine" aria-hidden="true"></div>
-</div><p class="reportLossMessage">Você perdeu a luta e reprovou.</p><button class="reportReplay" onclick="restartToStart()">JOGAR NOVAMENTE</button></div><div id="eventNotice" class="eventNotice"></div><div id="cinemaText" class="cinemaText"></div><div id="winOverlay" class="winOverlay"><div class="winWord">WIN</div></div><div id="darkMoment" class="darkMoment"></div><div id="eyelids" class="eyelids"></div><div id="flash" class="flash"></div></div><div class="toolbar"><span class="note">Durante a luta você tem 3 vidas. Cada erro remove 1 coração.</span></div></section>
+</div><div class="hud"><div id="phase" class="phase">SÓ MAIS UMA AULA…</div><div id="playerLives" class="playerLives" aria-label="Vidas do jogador"><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span></div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div><div id="startOverlay" class="startOverlay"><div class="startCard"><h2>SÓ MAIS UMA AULA…</h2><p>Quando estiver pronto, entre na aula...</p><button id="startButton" class="startButton" onclick="startGame()">▶ COMEÇAR</button></div></div><div id="gameOver" class="gameOver" role="dialog" aria-modal="true" aria-labelledby="lossTitle">
+  <div class="gameOverCard lossCard">
+    <h2 id="lossTitle">GAME OVER</h2>
+    <p class="lossTaunt" id="lossTaunt"></p>
+    <button type="button" onclick="restartToStart()">JOGAR NOVAMENTE</button>
+  </div>
+</div><div id="eventNotice" class="eventNotice"></div><div id="cinemaText" class="cinemaText"></div><div id="winOverlay" class="winOverlay"><div class="winWord">WIN</div></div><div id="darkMoment" class="darkMoment"></div><div id="eyelids" class="eyelids"></div><div id="flash" class="flash"></div></div><div class="toolbar"><span class="note">Durante a luta você tem 3 vidas. Cada erro remove 1 coração.</span></div></section>
 <section id="manager" class="panel manager hidden"><h2>🎮 Gerenciador — Banco de Perguntas</h2><p class="note">Um único banco em lote, dividido por fase. O jogo sorteia perguntas sem repetir durante a partida.</p><div class="peiChoices" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:14px 0"><label>Ciclo<select id="peiCycle"><option value="iniciais">Anos iniciais</option><option value="finais" selected>Anos finais</option><option value="medio">Ensino médio</option><option value="tecnico">Ensino médio profissionalizante</option></select></label><label>Matéria<select id="peiSubject"></select></label><label>Dificuldade<select id="peiLevel"><option value="muito-facil">Muito fácil</option><option value="facil" selected>Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select></label><button id="loadPEIBank" class="btn green" type="button">CARREGAR 100 QUESTÕES</button></div><div class="managerBox"><div class="toolbar"><button class="btn" onclick="copyPromptScript()">📋 COPIAR SCRIPT PARA O CHATGPT</button><button class="btn green" onclick="applyManagerBatch()">💾 SALVAR BANCO</button><button class="btn secondary" onclick="downloadBackup()">⬇ BACKUP</button><button class="btn danger" onclick="restoreDefaults()">↩ RESTAURAR ORIGINAL</button></div><p class="note"><b>[FASE 1]</b> = 2 alternativas (corretas 50% / 50%) · <b>[FASE 2]</b> = 3 alternativas (33% / 33% / 33%) · <b>[FASE 3]</b> = 4 alternativas (25% em cada posição) · <b>[PERGUNTA FINAL]</b> = banco separado, 4 alternativas (25% em cada posição).</p><div class="managerStats"><span class="managerPill" id="st1"></span><span class="managerPill" id="st2"></span><span class="managerPill" id="st3"></span><span class="managerPill" id="stf"></span></div><textarea id="managerBatch" class="managerBatch" oninput="managerLive()"></textarea><p id="managerStatus" class="note"></p></div></section></div></div>
 <div id="modal" class="modal hidden"><div class="modalBox"><h2>Alteração em lote</h2><p class="note">Edite o JSON abaixo. Ao aplicar, ele substitui o banco atual. O campo <b>correct</b> começa em 0 (primeira alternativa).</p><textarea id="batch"></textarea><div class="toolbar"><button class="btn green" onclick="applyBatch()">APLICAR LOTE</button><button class="btn secondary" onclick="document.getElementById('modal').classList.add('hidden')">CANCELAR</button></div></div></div><div id="toast" class="toast"></div>
 <script>
@@ -216,7 +230,7 @@ async function showEvent(message,sub='',kind=''){
 async function showCinema(message,sub='',ms=2900){cinemaText.innerHTML=`<div>${message}${sub?`<small>${sub}</small>`:''}</div>`;cinemaText.classList.remove('show');void cinemaText.offsetWidth;cinemaText.classList.add('show');await sleep(ms);cinemaText.classList.remove('show');await sleep(250)}
 const dreamArt={
   room:'./arte/sonho.png',
-  classroom:'./arte/sala-primeira-carteira.png',
+  classroom:'./arte/sala-carteiras-laterais.png',
   rest:'./arte/bracos-carteira.png',
   guard:'./arte/professor-br-guarda.png',
   left:'./arte/professor-br-impacto-esquerda.png',
@@ -226,7 +240,9 @@ const dreamArt={
   vai:'./arte/professor-br-vai.png',
   jamal:'./arte/professor-br-jamal.png',
   six:'./arte/professor-br-six.png',
-  monster:'./arte/professor-transformacao-final.png'
+  monster:'./arte/professor-gigante-guarda.png',
+  monsterLaugh:'./arte/professor-gigante-risada.png',
+  loss:'./arte/professor-game-over.png'
 };
 const transformations=[
   {guard:dreamArt.guard,left:dreamArt.left,right:dreamArt.right,laugh:dreamArt.laugh},
@@ -273,19 +289,10 @@ async function arriveAndRest(){
   hands.style.display='none';
   boardText.textContent='';
   await scene.animate([{transform:'translateX(-3%) scale(1.07)'},{transform:'translateX(1%) scale(1.05)',offset:.55},{transform:'none'}],{duration:1150,easing:'ease-out'}).finished;
+  await say('VOCÊ','Cheguei... vou me deitar na carteira só um pouquinho.',2200);
   hands.src='/jogostaka/assets/f6303f719f35aab242c5.webp';
   hands.style.display='';
   await hands.animate([{transform:'translateY(10%)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:'ease-out'}).finished;
-  setTeacher('PROF-02.png');
-  stage.classList.add('writingPauta');
-  boardText.textContent='PAUTA DO DIA';
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const writing=teacher.animate([{left:'26%'},{left:'54%'}],{duration:reduced?1:2300,easing:'linear',fill:'forwards'});
-  await writing.finished;
-  teacher.style.display='none';
-  stage.classList.remove('writingPauta');
-  writing.cancel();
-  await say('VOCÊ','Cheguei... vou apoiar a cabeça na carteira só um pouquinho.',2000);
   const restReady=await Promise.race([dreamImages.rest.decode().then(()=>true,()=>false),sleep(600).then(()=>false)]);
   if(restReady){restView.src=dreamArt.rest;stage.classList.add('deskRestReady');}
   stage.classList.add('resting');
@@ -294,7 +301,22 @@ async function arriveAndRest(){
   await sleep(1250);
   stage.classList.remove('resting','deskRestReady');
   hands.style.display='none';
+  setTeacher('PROF-02.png');
+  eyelids.className='eyelids closed';
+  await sleep(260);
+  eyelids.classList.remove('closed');
+  await sleep(450);
+  stage.classList.add('writingPauta');
+  boardText.textContent='PAUTA DO DIA';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const writing=teacher.animate([{left:'26%'},{left:'54%'}],{duration:reduced?1:2300,easing:'linear',fill:'forwards'});
+  await writing.finished;
+  await sleep(250);
+  eyelids.classList.add('closed');
+  await sleep(650);
   teacher.style.display='none';
+  stage.classList.remove('writingPauta');
+  writing.cancel();
 }
 async function startGame(){
   if(!window.disciplinasProceed){if(state.running)return;return Disciplinas.choose(list=>{aplicarDisciplinas(list);window.disciplinasProceed=true;startGame().finally(()=>window.disciplinasProceed=false);});}
@@ -311,12 +333,8 @@ async function startGame(){
   useBattleScene();
   boardText.textContent='PAUTA DO DIA';boardText.className='dreamTitle';
   eyelids.className='eyelids closed';
-  await sleep(120);
-  eyelids.classList.remove('closed');
-  await sleep(1300);
-  eyelids.classList.add('closed');
-  await sleep(650);
   setTeacher('PROF-03.png');
+  await sleep(120);
   eyelids.classList.remove('closed');
   await sleep(650);
   playerLives.classList.add('show');updateLives();
@@ -371,17 +389,38 @@ function answer(i){
   if(i!==state.current.correct){
     Array.from(answers.children).forEach(b=>b.disabled=true);
     state.lives=Math.max(0,state.lives-1);updateLives();
-    const previousTeacher=teacher.src;
     setTeacher('PROF-RINDO-v3.png');
-    stage.classList.add('shake');setTimeout(()=>stage.classList.remove('shake'),500);
-    if(state.lives<=0){setTimeout(showGameOver,850);return}
-    // Errou, mas ainda tem vidas: troca a pergunta para evitar decorar a resposta.
-    setTimeout(()=>{teacher.src=previousTeacher;teacher.classList.remove('dreamLaugh');hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';nextQuestion()},1050);
+    const phaseLevel=state.phase==='final'?3:Number(state.phase)-1;
+    const laughs=['He, he!','Ha-ha-ha!','HA-HA-HA!','HÁÁÁ-HA-HA!'];
+    const lastLife=state.lives===0;
+    const delay=lastLife?1200:1100+phaseLevel*180;
+    const reacting=say('PROFESSOR',lastLife?'Ahá! Essa rodada foi minha!':laughs[phaseLevel],delay);
+    stage.classList.add('shake');setTimeout(()=>stage.classList.remove('shake'),460);
+    if(lastLife){question.classList.add('hidden');reacting.then(showGameOver);return}
+    reacting.then(()=>{
+      setTeacher(state.phase==='2'?'PROF-08.png':state.phase==='3'||state.phase==='final'?'PROF-15.png':'PROF-03.png');
+      hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';
+      nextQuestion();
+    });
     return;
   }
   Array.from(answers.children).forEach(b=>b.disabled=true);hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';hands.style.display='';let dmg=state.phase==='1'?50:state.phase==='2'?25:state.phase==='3'?20:100;state.hp=Math.max(0,state.hp-dmg);setHP();state.index++;const reaction=hitFile();setTeacher(state.phase==='2'?'PROF-08.png':state.phase==='3'||state.phase==='final'?'PROF-15.png':'PROF-03.png');punchProfessor(reaction);if(state.hp<=0)setTimeout(phaseComplete,state.phase==='final'?2100:1500);else{setTimeout(()=>{hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';nextQuestion()},1400)}
 }
-function showGameOver(){clearPunch();state.running=false;question.classList.add('hidden');darkMoment.classList.add('on');hands.src='/jogostaka/assets/ed23adf5e91a32e054b8.webp';setTeacher(state.phase==='3'||state.phase==='final'?'PROF-15.png':'PROF-03.png');gameOver.classList.remove('show');void gameOver.offsetWidth;gameOver.classList.add('show');phase.textContent='VOCÊ PERDEU';}
+function showGameOver(){
+  clearPunch();
+  state.running=false;
+  hideDialogues();
+  question.classList.add('hidden');
+  teacher.style.display='none';
+  hands.style.display='none';
+  darkMoment.classList.add('on');
+  document.getElementById('lossTaunt').textContent=state.phase==='final'
+    ? 'Chegou tão longe! Na próxima, eu é que vou suar.'
+    : 'Errou a conta, mas acertou meu ponto fraco: a risada! Vai de novo?';
+  gameOver.classList.add('show');
+  phase.textContent='VOCÊ PERDEU';
+  gameOver.querySelector('button').focus();
+}
 function updateLives(){document.querySelectorAll('#playerLives .heart').forEach((h,i)=>h.classList.toggle('lost',i>=state.lives))}
 function restartToStart(){stage.classList.remove('gentleEnding');stage.classList.add('initial');hideDialogues();stage.classList.remove('story','resting','deskRestReady','waking','clear');teacher.classList.remove('gentle','writing','wakeClose','transformingProfessor','giantProfessor');eyelids.className='eyelids';clearPunch();state.running=false;winOverlay.className='winOverlay';gameOver.classList.remove('show');darkMoment.classList.remove('on');question.classList.add('hidden');playerLives.classList.remove('show');useNormalScene();boardText.textContent='';boardText.className='';setTeacher('PROF-01.png');hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';hands.style.display='';phase.textContent='SÓ MAIS UMA AULA…';hp.style.width='100%';startOverlay.classList.remove('hidden');}
 function hitFile(){if(state.phase==='1')return state.hp===50?'PROF-04.png':'PROF-05.png';if(state.phase==='2')return ['PROF-12.png','PROF-11.png','PROF-10.png','PROF-09.png'][state.hp/25]||'PROF-12.png';if(state.phase==='3')return state.hp===80?'PROF-16.png':state.hp===60?'PROF-17.png':state.hp===40?'PROF-18.png':state.hp===20?'PROF-19.png':'PROF-20.png';return 'PROF-22.png'}
@@ -558,15 +597,15 @@ function setTeacher(file){
   const level=laughing?phaseLevel:number>=15?2:number>=8?1:0;
   const art=transformations[level];
   const giant=(number===24||state.phase==='final')&&!awake[number]&&number!==22;
-  teacher.src=awake[number]||(giant?dreamArt.monster:number===22?dreamArt.final:art[laughing?'laugh':side||'guard']);
+  teacher.src=awake[number]||(giant?(laughing?dreamArt.monsterLaugh:dreamArt.monster):number===22?dreamArt.final:art[laughing?'laugh':side||'guard']);
   teacher.classList.toggle('giantProfessor',giant);
   teacher.classList.remove('transformingProfessor');
   teacher.style.display='';
   teacher.dataset.hitSide=side||'';
   teacher.classList.toggle('wake',number===23);
-  teacher.classList.toggle('power2',number>=8&&number<=14);
-  teacher.classList.toggle('power3',number>=15&&number<=22);
-  teacher.classList.toggle('dreamLaugh',laughing&&!giant);
+  teacher.classList.toggle('power2',level===1);
+  teacher.classList.toggle('power3',level===2);
+  teacher.classList.toggle('dreamLaugh',laughing);
   teacher.classList.remove('hitReaction');
   if(side){void teacher.offsetWidth;teacher.classList.add('hitReaction');}
 }
