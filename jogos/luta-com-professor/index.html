@@ -106,8 +106,8 @@
 .stage.resting .hands{transform:none;transition:none}
 .stage.dream .scene{transform:none;filter:none;transition:none}
 .stage.dream .teacher{height:55%;max-width:36%;bottom:16%;filter:drop-shadow(0 4px 0 #211d254d)}
-.stage.dream .teacher.power2{filter:drop-shadow(0 0 7px #5ce9ef)}
-.stage.dream .teacher.power3{filter:drop-shadow(0 0 9px #f3a1ff)}
+#game>.stage.dream>.teacher.power2{filter:drop-shadow(0 0 7px #5ce9ef)}
+#game>.stage.dream>.teacher.power3{filter:drop-shadow(0 0 9px #f3a1ff)}
 .stage.dream .teacher.dreamLaugh{transform-origin:center 90%;animation:dreamGuffaw .44s ease-in-out infinite}
 @keyframes dreamGuffaw{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.04,.94)}}
 .dreamImpact{position:absolute;pointer-events:none;z-index:9;color:#fff09a;text-shadow:2px 2px #34222b,-2px -2px #34222b;font:900 clamp(24px,6cqw,70px)/1 Arial;animation:dreamImpactPop .35s ease-out both}
@@ -122,13 +122,13 @@
 .stage.resting.deskRestReady .hands{opacity:0;transition:opacity .42s ease}
 .stage.resting.deskRestReady .deskRestView{object-fit:fill;transform-origin:50% 100%;transform:scale(.78,.48);animation:armsOnDesk .68s ease-out both}
 @keyframes armsOnDesk{from{opacity:0;transform:translateY(2%) scale(.78,.48)}to{opacity:1;transform:scale(.78,.48)}}
-.stage.dream .teacher.power2{height:61%;max-width:45%;bottom:15%}
-.stage.dream .teacher.power3{height:69%;max-width:57%;bottom:13%}
-.stage.dream .teacher.giantProfessor{width:106%;max-width:none;height:97%;bottom:2%;object-fit:fill;filter:drop-shadow(0 5px 9px #251d3273)}
+#game>.stage.dream>.teacher.power2{height:61%;max-width:45%;bottom:15%}
+#game>.stage.dream>.teacher.power3{height:69%;max-width:57%;bottom:13%}
+#game>.stage.dream>.teacher.giantProfessor{width:106%;max-width:none;height:97%;bottom:2%;object-fit:fill;filter:drop-shadow(0 5px 9px #251d3273)}
 .stage.dream .teacher.transformingProfessor{transform-origin:50% 92%;animation:professorGrows .7s cubic-bezier(.21,.71,.45,1)}
 @keyframes professorGrows{0%{transform:translateX(-50%) scale(.69,.73)}65%{transform:translateX(-50%) scale(1.06,1.025)}100%{transform:translateX(-50%) scale(1)}}
-.stage.gentleEnding .teacher.wakeClose{height:108%;width:63%;max-width:none;bottom:-23%;left:62%;object-fit:contain}
-@media(max-width:600px){.stage.gentleEnding .teacher.wakeClose{left:66%;width:72%;height:104%;bottom:-21%}}
+#game>.stage.gentleEnding>.teacher.wakeClose{height:108%;width:63%;max-width:none;bottom:-23%;left:62%;object-fit:contain}
+@media(max-width:600px){#game>.stage.gentleEnding>.teacher.wakeClose{left:66%;width:72%;height:104%;bottom:-21%}}
 @media(prefers-reduced-motion:reduce){.stage.resting.deskRestReady .deskRestView,.stage.dream .teacher.transformingProfessor{animation:none}}
 </style></head><body><div class="app"><div class="shell"><div class="top"><div class="brand">SÓ MAIS UMA AULA…</div><div class="tabs"><button class="btn green" onclick="showGame()">▶ JOGO</button><button class="btn" onclick="showManager()">⚙ ADICIONAR PERGUNTAS</button></div></div>
 <section id="game" class="panel"><div id="stage" class="stage initial"><img id="scene" class="scene" src="/jogostaka/assets/12ca21c36538a60f6bbc.webp"><div class="board"><h1 id="boardText"></h1></div><div class="hud"><div id="phase" class="phase">SÓ MAIS UMA AULA…</div><div id="playerLives" class="playerLives" aria-label="Vidas do jogador"><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span></div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div><div id="startOverlay" class="startOverlay"><div class="startCard"><h2>SÓ MAIS UMA AULA…</h2><p>Quando estiver pronto, entre na aula...</p><button id="startButton" class="startButton" onclick="startGame()">▶ COMEÇAR</button></div></div><div id="gameOver" class="gameOver" role="status" aria-live="polite"><div class="gameOverCard reportCard">
