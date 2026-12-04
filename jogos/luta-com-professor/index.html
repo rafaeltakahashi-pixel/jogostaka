@@ -130,8 +130,35 @@
 #game>.stage.gentleEnding>.teacher.wakeClose{height:108%;width:63%;max-width:none;bottom:-23%;left:62%;object-fit:contain}
 @media(max-width:600px){#game>.stage.gentleEnding>.teacher.wakeClose{left:66%;width:72%;height:104%;bottom:-21%}}
 @media(prefers-reduced-motion:reduce){.stage.resting.deskRestReady .deskRestView,.stage.dream .teacher.transformingProfessor{animation:none}}
+</style><style>
+#game>.stage>.board{left:22%;right:22%;top:19%;height:30%;padding:0}
+#game>.stage>.board h1{font:700 clamp(17px,3.3cqw,48px)/1.05 'Segoe Print',cursive,sans-serif;letter-spacing:.055em}
+#game>.stage.writingPauta>.teacher{left:26%;height:52%;max-width:37%;bottom:20%}
+#game>.stage.writingPauta>.board h1{animation:chalkLetters 2.3s steps(12,end) both}
+@keyframes chalkLetters{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#game>.stage.dream>.board{left:24%;right:24%;top:16%;height:36%;align-items:flex-start}
+#game>.stage.dream>.board h1.dreamTitle{font:950 clamp(18px,3.3cqw,49px)/1.05 Georgia,serif;letter-spacing:.03em;color:#ffe690;transform:rotate(-4deg);text-shadow:1px 2px #24332e}
+.dreamChalk{display:none}
+.stage.dream .dreamChalk{display:flex;flex-direction:column;position:absolute;top:31%;gap:.47em;width:36%;font:700 clamp(5px,1.16cqw,15px)/1.1 'Segoe Print',cursive,sans-serif;text-align:left;color:#ffebcb}
+.dreamChalkLeft{left:0;transform:rotate(-6deg)}
+.dreamChalkRight{right:0;transform:rotate(5deg)}
+.dreamChalk span:nth-child(2){color:#a9edee;transform:translateX(6%) rotate(4deg)}
+.dreamChalk span:nth-child(3){color:#ffc0bb;transform:rotate(-4deg)}
+@media(prefers-reduced-motion:reduce){#game>.stage.writingPauta>.board h1{animation:none}}
 </style></head><body><div class="app"><div class="shell"><div class="top"><div class="brand">SÓ MAIS UMA AULA…</div><div class="tabs"><button class="btn green" onclick="showGame()">▶ JOGO</button><button class="btn" onclick="showManager()">⚙ ADICIONAR PERGUNTAS</button></div></div>
-<section id="game" class="panel"><div id="stage" class="stage initial"><img id="scene" class="scene" src="/jogostaka/assets/12ca21c36538a60f6bbc.webp"><div class="board"><h1 id="boardText"></h1></div><div class="hud"><div id="phase" class="phase">SÓ MAIS UMA AULA…</div><div id="playerLives" class="playerLives" aria-label="Vidas do jogador"><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span></div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div><div id="startOverlay" class="startOverlay"><div class="startCard"><h2>SÓ MAIS UMA AULA…</h2><p>Quando estiver pronto, entre na aula...</p><button id="startButton" class="startButton" onclick="startGame()">▶ COMEÇAR</button></div></div><div id="gameOver" class="gameOver" role="status" aria-live="polite"><div class="gameOverCard reportCard">
+<section id="game" class="panel"><div id="stage" class="stage initial"><img id="scene" class="scene" src="./arte/sala-primeira-carteira.png"><div class="board">
+  <h1 id="boardText"></h1>
+  <div class="dreamChalk dreamChalkLeft">
+    <span><b>MATEMÁTICA</b><br>2 + 2 = ♡ ?</span>
+    <span><b>CIÊNCIAS</b><br>H₂O + ☾ = ☁</span>
+    <span><b>HISTÓRIA</b><br>1789 → 3026 a.C.?!</span>
+  </div>
+  <div class="dreamChalk dreamChalkRight">
+    <span><b>PORTUGUÊS</b><br>Socorro, a vírgula fugiu!</span>
+    <span><b>GEOGRAFIA</b><br>↓ NORTE ↑ ?</span>
+    <span><b>ARTE</b><br>☆ △ ♪ ≋</span>
+  </div>
+</div><div class="hud"><div id="phase" class="phase">SÓ MAIS UMA AULA…</div><div id="playerLives" class="playerLives" aria-label="Vidas do jogador"><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span></div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div><div id="startOverlay" class="startOverlay"><div class="startCard"><h2>SÓ MAIS UMA AULA…</h2><p>Quando estiver pronto, entre na aula...</p><button id="startButton" class="startButton" onclick="startGame()">▶ COMEÇAR</button></div></div><div id="gameOver" class="gameOver" role="status" aria-live="polite"><div class="gameOverCard reportCard">
 <div class="reportDocumentHead" aria-hidden="true"><div class="reportSchoolSeal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6C9 4 5 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v13"/></svg></div><div class="reportBlankHeading"><i></i><i></i></div></div>
 <div class="reportIdentityLines" aria-hidden="true"></div>
 <table class="reportGradeGrid"><thead><tr><th>MATÉRIA</th><th>NOTA</th></tr></thead><tbody><tr><td>Matemática</td><td>2,0</td></tr><tr><td>Português</td><td>3,0</td></tr><tr><td>Ciências</td><td>2,5</td></tr><tr><td>História</td><td>4,0</td></tr></tbody></table>
@@ -189,6 +216,7 @@ async function showEvent(message,sub='',kind=''){
 async function showCinema(message,sub='',ms=2900){cinemaText.innerHTML=`<div>${message}${sub?`<small>${sub}</small>`:''}</div>`;cinemaText.classList.remove('show');void cinemaText.offsetWidth;cinemaText.classList.add('show');await sleep(ms);cinemaText.classList.remove('show');await sleep(250)}
 const dreamArt={
   room:'./arte/sonho.png',
+  classroom:'./arte/sala-primeira-carteira.png',
   rest:'./arte/bracos-carteira.png',
   guard:'./arte/professor-br-guarda.png',
   left:'./arte/professor-br-impacto-esquerda.png',
@@ -220,8 +248,8 @@ restView.alt='';
 stage.appendChild(restView);
 function useNormalScene(){
   stage.classList.remove('dream');
-  scene.onerror=null;
-  scene.src='/jogostaka/assets/12ca21c36538a60f6bbc.webp';
+  scene.onerror=()=>{scene.onerror=null;scene.src='/jogostaka/assets/12ca21c36538a60f6bbc.webp'};
+  scene.src=dreamArt.classroom;
 }
 function useBattleScene(){
   stage.classList.add('dream');
@@ -248,6 +276,15 @@ async function arriveAndRest(){
   hands.src='/jogostaka/assets/f6303f719f35aab242c5.webp';
   hands.style.display='';
   await hands.animate([{transform:'translateY(10%)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:'ease-out'}).finished;
+  setTeacher('PROF-02.png');
+  stage.classList.add('writingPauta');
+  boardText.textContent='PAUTA DO DIA';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const writing=teacher.animate([{left:'26%'},{left:'54%'}],{duration:reduced?1:2300,easing:'linear',fill:'forwards'});
+  await writing.finished;
+  teacher.style.display='none';
+  stage.classList.remove('writingPauta');
+  writing.cancel();
   await say('VOCÊ','Cheguei... vou apoiar a cabeça na carteira só um pouquinho.',2000);
   const restReady=await Promise.race([dreamImages.rest.decode().then(()=>true,()=>false),sleep(600).then(()=>false)]);
   if(restReady){restView.src=dreamArt.rest;stage.classList.add('deskRestReady');}
@@ -272,14 +309,13 @@ async function startGame(){
   try{ap.currentTime=0;ap.volume=0.9;ap.play().catch(()=>{});}catch(e){}
   await Promise.race([dreamImages.room.decode().catch(()=>{}),sleep(1100)]);
   useBattleScene();
-  boardText.textContent='SÓ MAIS UMA AULA…';boardText.className='dreamTitle';
+  boardText.textContent='PAUTA DO DIA';boardText.className='dreamTitle';
   eyelids.className='eyelids closed';
   await sleep(120);
   eyelids.classList.remove('closed');
   await sleep(1300);
   eyelids.classList.add('closed');
   await sleep(650);
-  boardText.textContent='';boardText.className='';
   setTeacher('PROF-03.png');
   eyelids.classList.remove('closed');
   await sleep(650);
@@ -430,7 +466,7 @@ async function wakeUp(){
   const calmImage=new Image();calmImage.src='./arte/professor-br-desfecho.png';
   await sleep(650);eyelids.className='eyelids slow closed';await sleep(1300);
   await Promise.race([Promise.all([wakingImage.decode().catch(()=>{}),calmImage.decode().catch(()=>{})]),sleep(1200)]);
-  useNormalScene();boardText.textContent='MATEMÁTICA';boardText.className='';boardText.style.visibility='';
+  useNormalScene();boardText.textContent='PAUTA DO DIA';boardText.className='';boardText.style.visibility='';
   teacher.classList.remove('wake','power2','power3','hitReaction','writing','laughAgain');
   teacher.classList.remove('giantProfessor','transformingProfessor','dreamLaugh');
   teacher.classList.add('gentle','wakeClose');teacher.style.visibility='';teacher.style.display='';teacher.src=wakingImage.src;
