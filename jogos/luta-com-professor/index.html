@@ -117,6 +117,19 @@
 .stage.dream .danceFinalSprite.danceSixSeven{transform-origin:50% 95%;animation:sixSevenBounce .37s ease-in-out infinite}
 @keyframes sixSevenBounce{0%,100%{transform:scale(1.015,.98)}50%{transform:translateY(-1.6%) scale(.98,1.045)}}
 @media(prefers-reduced-motion:reduce){.stage.dream .danceFinalSprite.danceSixSeven{animation:none}}
+</style><style>
+.stage.resting .scene{transform-origin:50% 100%;transform:translateY(-3%) scale(1.16);filter:blur(.65px)}
+.stage.resting.deskRestReady .hands{opacity:0;transition:opacity .42s ease}
+.stage.resting.deskRestReady .deskRestView{object-fit:fill;transform-origin:50% 100%;transform:scale(.78,.48);animation:armsOnDesk .68s ease-out both}
+@keyframes armsOnDesk{from{opacity:0;transform:translateY(2%) scale(.78,.48)}to{opacity:1;transform:scale(.78,.48)}}
+.stage.dream .teacher.power2{height:61%;max-width:45%;bottom:15%}
+.stage.dream .teacher.power3{height:69%;max-width:57%;bottom:13%}
+.stage.dream .teacher.giantProfessor{width:106%;max-width:none;height:97%;bottom:2%;object-fit:fill;filter:drop-shadow(0 5px 9px #251d3273)}
+.stage.dream .teacher.transformingProfessor{transform-origin:50% 92%;animation:professorGrows .7s cubic-bezier(.21,.71,.45,1)}
+@keyframes professorGrows{0%{transform:translateX(-50%) scale(.69,.73)}65%{transform:translateX(-50%) scale(1.06,1.025)}100%{transform:translateX(-50%) scale(1)}}
+.stage.gentleEnding .teacher.wakeClose{height:108%;width:63%;max-width:none;bottom:-23%;left:62%;object-fit:contain}
+@media(max-width:600px){.stage.gentleEnding .teacher.wakeClose{left:66%;width:72%;height:104%;bottom:-21%}}
+@media(prefers-reduced-motion:reduce){.stage.resting.deskRestReady .deskRestView,.stage.dream .teacher.transformingProfessor{animation:none}}
 </style></head><body><div class="app"><div class="shell"><div class="top"><div class="brand">SÓ MAIS UMA AULA…</div><div class="tabs"><button class="btn green" onclick="showGame()">▶ JOGO</button><button class="btn" onclick="showManager()">⚙ ADICIONAR PERGUNTAS</button></div></div>
 <section id="game" class="panel"><div id="stage" class="stage initial"><img id="scene" class="scene" src="/jogostaka/assets/12ca21c36538a60f6bbc.webp"><div class="board"><h1 id="boardText"></h1></div><div class="hud"><div id="phase" class="phase">SÓ MAIS UMA AULA…</div><div id="playerLives" class="playerLives" aria-label="Vidas do jogador"><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span></div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div><div id="startOverlay" class="startOverlay"><div class="startCard"><h2>SÓ MAIS UMA AULA…</h2><p>Quando estiver pronto, entre na aula...</p><button id="startButton" class="startButton" onclick="startGame()">▶ COMEÇAR</button></div></div><div id="gameOver" class="gameOver" role="status" aria-live="polite"><div class="gameOverCard reportCard">
 <div class="reportDocumentHead" aria-hidden="true"><div class="reportSchoolSeal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6C9 4 5 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v13"/></svg></div><div class="reportBlankHeading"><i></i><i></i></div></div>
@@ -176,7 +189,7 @@ async function showEvent(message,sub='',kind=''){
 async function showCinema(message,sub='',ms=2900){cinemaText.innerHTML=`<div>${message}${sub?`<small>${sub}</small>`:''}</div>`;cinemaText.classList.remove('show');void cinemaText.offsetWidth;cinemaText.classList.add('show');await sleep(ms);cinemaText.classList.remove('show');await sleep(250)}
 const dreamArt={
   room:'./arte/sonho.png',
-  rest:'./arte/carteira.png',
+  rest:'./arte/bracos-carteira.png',
   guard:'./arte/professor-br-guarda.png',
   left:'./arte/professor-br-impacto-esquerda.png',
   right:'./arte/professor-br-impacto-direita.png',
@@ -184,8 +197,18 @@ const dreamArt={
   final:'./arte/professor-br-final.png',
   vai:'./arte/professor-br-vai.png',
   jamal:'./arte/professor-br-jamal.png',
-  six:'./arte/professor-br-six.png'
+  six:'./arte/professor-br-six.png',
+  monster:'./arte/professor-transformacao-final.png'
 };
+const transformations=[
+  {guard:dreamArt.guard,left:dreamArt.left,right:dreamArt.right,laugh:dreamArt.laugh},
+  {guard:'./arte/professor-medio-guarda.png',left:'./arte/professor-medio-impacto-esquerda.png',right:'./arte/professor-medio-impacto-direita.png',laugh:'./arte/professor-medio-risada.png'},
+  {guard:'./arte/professor-forte-guarda.png',left:'./arte/professor-forte-impacto-esquerda.png',right:'./arte/professor-forte-impacto-direita.png',laugh:'./arte/professor-forte-risada.png'}
+];
+for(const transformation of transformations.slice(1))for(const url of Object.values(transformation)){
+  const image=new Image();
+  image.src=url;
+}
 const dreamImages=Object.fromEntries(Object.entries(dreamArt).map(([key,src])=>{
   const image=new Image();
   image.src=src;
@@ -221,11 +244,7 @@ async function arriveAndRest(){
   teacher.style.display='none';
   hands.style.display='none';
   boardText.textContent='';
-  await scene.animate([{transform:'scale(1.07)'},{transform:'none'}],{duration:950,easing:'ease-out'}).finished;
-  setTeacher('PROF-02.png');
-  teacher.classList.add('writing');
-  for(const letter of 'MATEMÁTICA'){boardText.textContent+=letter;await sleep(105)}
-  teacher.classList.remove('writing');
+  await scene.animate([{transform:'translateX(-3%) scale(1.07)'},{transform:'translateX(1%) scale(1.05)',offset:.55},{transform:'none'}],{duration:1150,easing:'ease-out'}).finished;
   hands.src='/jogostaka/assets/f6303f719f35aab242c5.webp';
   hands.style.display='';
   await hands.animate([{transform:'translateY(10%)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:'ease-out'}).finished;
@@ -273,7 +292,7 @@ async function startGame(){
   await showEvent('A LUTA COMEÇOU!','RESPONDA CERTO PARA DIMINUIR A VIDA DO PROFESSOR.');
   question.classList.remove('hidden');nextQuestion();
 }
-function nextQuestion(){let arr=phaseQs(state.phase);if(!arr.length){alert('Não há perguntas cadastradas nesta fase.');return}state.used=state.used||[];let available=arr.filter(q=>!state.used.includes(q.id));if(!available.length){state.used=[];available=arr.slice()}let q=available[Math.floor(Math.random()*available.length)];state.used.push(q.id);state.current=q;qtext.textContent=normalizeMath(q.text);answers.innerHTML='';answers.style.gridTemplateColumns=q.answers.length>=4?'repeat(2,1fr)':q.answers.length===3?'repeat(3,1fr)':'repeat(2,1fr)';q.answers.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=normalizeMath(a);b.onclick=()=>answer(i);answers.appendChild(b)});phase.textContent=label(state.phase)}
+function nextQuestion(){let arr=phaseQs(state.phase);if(!arr.length){alert('Não há perguntas cadastradas nesta fase.');return}state.used=state.used||[];let available=arr.filter(q=>!state.used.includes(q.id));if(!available.length){state.used=[];available=arr.slice()}let q=available[Math.floor(Math.random()*available.length)];state.used.push(q.id);state.current=q;qtext.textContent=normalizeMath(q.text);answers.innerHTML='';answers.style.gridTemplateColumns=q.answers.length>=4?'repeat(2,1fr)':q.answers.length===3?'repeat(3,1fr)':'repeat(2,1fr)';q.answers.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=normalizeMath(a);b.onclick=()=>answer(i);answers.appendChild(b)});phase.textContent=state.phase==='final'?'PERGUNTA FINAL':'FASE '+state.phase}
 // One fist from the existing transparent asset, aimed at the professor's torso.
 const hitSides={'PROF-04.png':'right','PROF-05.png':'left','PROF-09.png':'right','PROF-10.png':'left','PROF-11.png':'right','PROF-12.png':'left','PROF-16.png':'left','PROF-17.png':'right','PROF-18.png':'left','PROF-19.png':'right','PROF-20.png':'left','PROF-22.png':'right'};
 let activePunch=null,punchImpactFrame=null;
@@ -288,7 +307,7 @@ function punchProfessor(pose){
   const pictureWidth=Math.min(box.width,box.height*ratio);
   const pictureHeight=pictureWidth/ratio;
   const x=box.left-stageBox.left-stage.clientLeft+box.width/2;
-  const y=box.top-stageBox.top-stage.clientTop+(box.height-pictureHeight)/2+pictureHeight*.24;
+  const y=box.top-stageBox.top-stage.clientTop+(box.height-pictureHeight)/2+pictureHeight*(teacher.classList.contains('giantProfessor')?.42:.24);
   const width=stage.clientWidth*.62,height=width*941/1672;
   const fistX=side==='left'?.30:.735,fistY=side==='left'?.47:.43;
   const node=document.createElement('div');node.className='punchArm';node.dataset.side=side;
@@ -328,7 +347,7 @@ function answer(i){
 }
 function showGameOver(){clearPunch();state.running=false;question.classList.add('hidden');darkMoment.classList.add('on');hands.src='/jogostaka/assets/ed23adf5e91a32e054b8.webp';setTeacher(state.phase==='3'||state.phase==='final'?'PROF-15.png':'PROF-03.png');gameOver.classList.remove('show');void gameOver.offsetWidth;gameOver.classList.add('show');phase.textContent='VOCÊ PERDEU';}
 function updateLives(){document.querySelectorAll('#playerLives .heart').forEach((h,i)=>h.classList.toggle('lost',i>=state.lives))}
-function restartToStart(){stage.classList.remove('gentleEnding');stage.classList.add('initial');hideDialogues();stage.classList.remove('story','resting','deskRestReady','waking','clear');teacher.classList.remove('gentle','writing');eyelids.className='eyelids';clearPunch();state.running=false;winOverlay.className='winOverlay';gameOver.classList.remove('show');darkMoment.classList.remove('on');question.classList.add('hidden');playerLives.classList.remove('show');useNormalScene();boardText.textContent='';boardText.className='';setTeacher('PROF-01.png');hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';hands.style.display='';phase.textContent='SÓ MAIS UMA AULA…';hp.style.width='100%';startOverlay.classList.remove('hidden');}
+function restartToStart(){stage.classList.remove('gentleEnding');stage.classList.add('initial');hideDialogues();stage.classList.remove('story','resting','deskRestReady','waking','clear');teacher.classList.remove('gentle','writing','wakeClose','transformingProfessor','giantProfessor');eyelids.className='eyelids';clearPunch();state.running=false;winOverlay.className='winOverlay';gameOver.classList.remove('show');darkMoment.classList.remove('on');question.classList.add('hidden');playerLives.classList.remove('show');useNormalScene();boardText.textContent='';boardText.className='';setTeacher('PROF-01.png');hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';hands.style.display='';phase.textContent='SÓ MAIS UMA AULA…';hp.style.width='100%';startOverlay.classList.remove('hidden');}
 function hitFile(){if(state.phase==='1')return state.hp===50?'PROF-04.png':'PROF-05.png';if(state.phase==='2')return ['PROF-12.png','PROF-11.png','PROF-10.png','PROF-09.png'][state.hp/25]||'PROF-12.png';if(state.phase==='3')return state.hp===80?'PROF-16.png':state.hp===60?'PROF-17.png':state.hp===40?'PROF-18.png':state.hp===20?'PROF-19.png':'PROF-20.png';return 'PROF-22.png'}
 async function fakeVictory(defeatedFile, twistAction, longer=false){
   // Sequência deliberadamente linear: não há timers concorrentes capazes de prender a fase.
@@ -390,6 +409,7 @@ async function phaseComplete(){
       await showCinema('OH, NÃO...','MAIS UMA PERGUNTA!',2400);
       await sleep(500);
       state.phase='final';state.hp=100;state.index=0;state.used=[];setHP();
+      revealProfessorTransformation('PROF-24.png');
       phase.textContent='A PERGUNTA FINAL';
       await showCinema('A PERGUNTA FINAL','',2300);
       question.classList.remove('hidden');question.classList.remove('cinematicReveal');void question.offsetWidth;question.classList.add('cinematicReveal');
@@ -412,7 +432,8 @@ async function wakeUp(){
   await Promise.race([Promise.all([wakingImage.decode().catch(()=>{}),calmImage.decode().catch(()=>{})]),sleep(1200)]);
   useNormalScene();boardText.textContent='MATEMÁTICA';boardText.className='';boardText.style.visibility='';
   teacher.classList.remove('wake','power2','power3','hitReaction','writing','laughAgain');
-  teacher.classList.add('gentle');teacher.style.visibility='';teacher.style.display='';teacher.src=wakingImage.src;
+  teacher.classList.remove('giantProfessor','transformingProfessor','dreamLaugh');
+  teacher.classList.add('gentle','wakeClose');teacher.style.visibility='';teacher.style.display='';teacher.src=wakingImage.src;
   stage.classList.add('waking');darkMoment.classList.remove('on');
   const audio=document.getElementById('audioDespertar');
   try{audio.currentTime=0;audio.volume=.45;audio.play().catch(()=>{});}catch(e){}
@@ -420,6 +441,7 @@ async function wakeUp(){
     eyelids.classList.remove('closed');
     await say('PROFESSOR','Ei... acorda, devagar. Está tudo bem.',4200);
     eyelids.classList.add('closed');await sleep(1200);
+    teacher.classList.remove('wakeClose');
     teacher.src=calmImage.src;eyelids.classList.remove('closed');await sleep(1400);
     hands.src='/jogostaka/assets/ed23adf5e91a32e054b8.webp';hands.style.display='';hands.style.visibility='';
     const rise=hands.animate([{transform:'translateY(16%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:1800,easing:'ease-in-out'});
@@ -480,7 +502,9 @@ async function playProfessorDance(kind){
   }finally{
     cancelAnimationFrame(animation);if(observer)observer.disconnect();
     audio.pause();audio.currentTime=0;sprite.remove();teacher.style.visibility=visibility;
-    setTeacher(kind==='six'?'PROF-21.png':'PROF-03.png');hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';hands.style.display='';
+    if(kind==='six')setTeacher('PROF-21.png');
+    else revealProfessorTransformation(kind==='vai'?'PROF-08.png':'PROF-15.png');
+    hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';hands.style.display='';
   }
   await sleep(700);
 }
@@ -494,16 +518,26 @@ function setTeacher(file){
     2:'./arte/professor-br-escrevendo.png',
     23:'./arte/professor-br-acordando.png'
   };
-  const pose=laughing?dreamArt.laugh:awake[number]||(number===22?dreamArt.final:side?dreamArt[side]:dreamArt.guard);
-  teacher.src=pose;
+  const phaseLevel=state.phase==='3'||state.phase==='final'?2:state.phase==='2'?1:0;
+  const level=laughing?phaseLevel:number>=15?2:number>=8?1:0;
+  const art=transformations[level];
+  const giant=(number===24||state.phase==='final')&&!awake[number]&&number!==22;
+  teacher.src=awake[number]||(giant?dreamArt.monster:number===22?dreamArt.final:art[laughing?'laugh':side||'guard']);
+  teacher.classList.toggle('giantProfessor',giant);
+  teacher.classList.remove('transformingProfessor');
   teacher.style.display='';
   teacher.dataset.hitSide=side||'';
   teacher.classList.toggle('wake',number===23);
   teacher.classList.toggle('power2',number>=8&&number<=14);
   teacher.classList.toggle('power3',number>=15&&number<=22);
-  teacher.classList.toggle('dreamLaugh',laughing);
+  teacher.classList.toggle('dreamLaugh',laughing&&!giant);
   teacher.classList.remove('hitReaction');
   if(side){void teacher.offsetWidth;teacher.classList.add('hitReaction');}
+}
+function revealProfessorTransformation(file){
+  setTeacher(file);
+  void teacher.offsetWidth;
+  teacher.classList.add('transformingProfessor');
 }
 
 
