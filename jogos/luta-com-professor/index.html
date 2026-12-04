@@ -168,6 +168,11 @@
 #gameOver .lossReportStamp{display:inline-block;max-width:100%;margin:.36em 0 .18em;padding:.08em .24em;border:.075em solid currentColor;border-radius:.1em;color:#a51020;font:950 clamp(15px,3.35cqw,47px)/1.05 Arial,sans-serif;letter-spacing:.025em;transform:rotate(-5deg)}
 #gameOver.show .lossReportStamp{animation:lossStampIn .38s .48s cubic-bezier(.15,.7,.3,1.3) both}
 @keyframes lossStampIn{from{opacity:0;transform:rotate(-9deg) scale(1.36)}to{opacity:1;transform:rotate(-5deg) scale(1)}}
+</style><style>
+#game>.stage>.playerLives{position:absolute;left:clamp(7px,2cqw,22px);bottom:clamp(5px,1.2cqw,14px);z-index:10;gap:clamp(3px,.45cqw,6px);padding:4px 8px}
+#game>.stage>.playerLives .livesLabel{margin-right:.25em;color:#fff;font:750 clamp(10px,1.3cqw,16px)/1 Arial,sans-serif}
+#game>.stage.story>.playerLives{visibility:hidden}
+#game>.stage:has(>.playerLives.show)>.question{bottom:clamp(37px,5.2cqw,60px)!important;max-height:calc(100% - clamp(75px,9cqw,104px))}
 </style></head><body><div class="app"><div class="shell"><div class="top"><div class="brand">SÓ MAIS UMA AULA…</div><div class="tabs"><button class="btn green" onclick="showGame()">▶ JOGO</button><button class="btn" onclick="showManager()">⚙ ADICIONAR PERGUNTAS</button></div></div>
 <section id="game" class="panel"><div id="stage" class="stage initial"><img id="scene" class="scene" src="./arte/sala-carteiras-laterais.png"><div class="board">
   <h1 id="boardText"></h1>
@@ -181,7 +186,10 @@
     <span><b>GEOGRAFIA</b><br>↓ NORTE ↑ ?</span>
     <span><b>ARTE</b><br>☆ △ ♪ ≋</span>
   </div>
-</div><div class="hud"><div id="phase" class="phase">SÓ MAIS UMA AULA…</div><div id="playerLives" class="playerLives" aria-label="Vidas do jogador"><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span></div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div><div id="startOverlay" class="startOverlay"><div class="startCard"><h2>SÓ MAIS UMA AULA…</h2><p>Quando estiver pronto, entre na aula...</p><button id="startButton" class="startButton" onclick="startGame()">▶ COMEÇAR</button></div></div><div id="gameOver" class="gameOver" role="dialog" aria-modal="true" aria-labelledby="lossTitle">
+</div><div class="hud"><div id="phase" class="phase">SÓ MAIS UMA AULA…</div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div><div id="playerLives" class="playerLives" role="status" aria-label="Minhas vidas: 3 de 3">
+  <span class="livesLabel" aria-hidden="true">Minhas vidas</span>
+  <span class="heart" aria-hidden="true">❤️</span><span class="heart" aria-hidden="true">❤️</span><span class="heart" aria-hidden="true">❤️</span>
+</div><div id="startOverlay" class="startOverlay"><div class="startCard"><h2>SÓ MAIS UMA AULA…</h2><p>Quando estiver pronto, entre na aula...</p><button id="startButton" class="startButton" onclick="startGame()">▶ COMEÇAR</button></div></div><div id="gameOver" class="gameOver" role="dialog" aria-modal="true" aria-labelledby="lossTitle">
   <div class="gameOverCard lossCard">
     <h2 id="lossTitle">GAME OVER</h2>
     <p class="lossTaunt">Errou a pergunta.</p>
@@ -439,7 +447,10 @@ function showGameOver(){
   phase.textContent='VOCÊ PERDEU';
   gameOver.querySelector('button').focus();
 }
-function updateLives(){document.querySelectorAll('#playerLives .heart').forEach((h,i)=>h.classList.toggle('lost',i>=state.lives))}
+function updateLives(){
+  playerLives.setAttribute('aria-label','Minhas vidas: '+state.lives+' de 3');
+  playerLives.querySelectorAll('.heart').forEach((heart,index)=>heart.classList.toggle('lost',index>=state.lives));
+}
 function restartToStart(){stage.classList.remove('gentleEnding');stage.classList.add('initial');hideDialogues();stage.classList.remove('story','resting','deskRestReady','waking','clear');teacher.classList.remove('gentle','writing','wakeClose','transformingProfessor','giantProfessor');eyelids.className='eyelids';clearPunch();state.running=false;winOverlay.className='winOverlay';gameOver.classList.remove('show');darkMoment.classList.remove('on');question.classList.add('hidden');playerLives.classList.remove('show');useNormalScene();boardText.textContent='';boardText.className='';setTeacher('PROF-01.png');hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';hands.style.display='';phase.textContent='SÓ MAIS UMA AULA…';hp.style.width='100%';startOverlay.classList.remove('hidden');}
 function hitFile(){if(state.phase==='1')return state.hp===50?'PROF-04.png':'PROF-05.png';if(state.phase==='2')return ['PROF-12.png','PROF-11.png','PROF-10.png','PROF-09.png'][state.hp/25]||'PROF-12.png';if(state.phase==='3')return state.hp===80?'PROF-16.png':state.hp===60?'PROF-17.png':state.hp===40?'PROF-18.png':state.hp===20?'PROF-19.png':'PROF-20.png';return 'PROF-22.png'}
 async function fakeVictory(defeatedFile, twistAction, longer=false){
