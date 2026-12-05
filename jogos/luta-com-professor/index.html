@@ -307,8 +307,8 @@ const dreamArt={
   right:'./arte/professor-br-impacto-direita.png',
   laugh:'./arte/professor-br-risada.png',
   final:'./arte/professor-br-final.png',
-  vai:'./arte/professor-vai-taca-quatro-poses.png',
-  jamal:'./arte/professor-jamal-quatro-poses.png',
+  vai:'./arte/professor-vai-taca-braco-de-tras.png',
+  jamal:'./arte/professor-jamal-passos-curtos.png',
   six:'./arte/professor-gigante-six-seven.png',
   monster:'./arte/professor-gigante-frente-da-sala.png',
   monsterLaugh:'./arte/professor-gigante-risada.png',
@@ -576,7 +576,7 @@ async function retreatProfessor(calmImage,steps){
     {left:'64%',bottom:'-3%',height:'92%',offset:0},
     {left:'63%',bottom:'2%',height:'86%',offset:.30},
     {left:'62%',bottom:'9%',height:'78%',offset:.62},
-    {left:'61%',bottom:'16%',height:'70%',offset:1}
+    {left:'61%',bottom:'19%',height:'70%',offset:1}
   ],{duration:reduceMotion?1:2000,easing:'ease-in-out',fill:'forwards'});
   let paint=null,lastFrame=-1;
   const walk=()=>{
@@ -639,18 +639,12 @@ async function wakeUp(){
 }
 const professorDances={
   vai:{audio:'audioDanca1',start:0,end:7.8,step:.26,pose:'PROF-08.png',height:.63,frames:[0,1,2,3],name:'Vai Taca Taca'},
-  jamal:{audio:'audioDanca3',start:1.212,end:20,step:.28,pose:'PROF-15.png',height:.70,frames:[0,1,2,3],name:'Passinho do Jamal'},
+  jamal:{audio:'audioDanca3',start:1.212,end:20,step:.29,pose:'PROF-15.png',height:.70,frames:[0,1,2,3],name:'Passinho do Jamal'},
   six:{audio:'audioDanca2',start:0,end:7.8,step:.105,pose:'PROF-24.png',height:.88,frames:[0,1,2,3],name:'Six Seven'}
 };
 function professorDanceFrame(kind,elapsed){
   const {step,frames}=professorDances[kind];
-  if(kind==='jamal'){
-    const beat=elapsed/step;
-    const pair=Math.floor(beat/4)%2;
-    const tap=beat%4;
-    return pair*2+(tap<3&&tap%1<.53?0:1);
-  }
-  if(kind==='vai')return frames[Math.floor(elapsed/step)%frames.length];
+  if(kind!=='six')return frames[Math.floor(elapsed/step)%frames.length];
   // Acelera os meios-gestos entre as palmas altas, com os pés no lugar.
   const ramp=Math.min(elapsed,3);
   const beat=elapsed/step+.8*ramp*ramp+4.8*(elapsed-ramp);
@@ -693,14 +687,6 @@ async function playProfessorDance(kind){
       const elapsed=playing&&!audio.paused?Math.max(0,audio.currentTime-config.start):(performance.now()-began)/1000;
       const frame=professorDanceFrame(kind,reduced?elapsed*.55:elapsed);
       if(danceReady)sprite.style.backgroundPosition=((frame%2)*100)+'% '+(Math.floor(frame/2)*100)+'%';
-      if(!reduced&&danceReady&&kind==='jamal'){
-        // Três batidas curtas, seguidas pela transferência de peso para o outro lado.
-        const beat=elapsed/config.step;
-        const direction=Math.floor(beat/4)%2===0?-1:1;
-        const stepAcross=Math.max(0,beat%4-3);
-        const travel=direction*12*Math.cos(stepAcross*Math.PI);
-        sprite.style.transform='translateX('+travel+'%)';
-      }
       animation=requestAnimationFrame(animate);
     };
     animate();
@@ -3129,7 +3115,18 @@ body{height:auto;min-height:100dvh}
   object-fit:contain;
 }
 #game>.stage.gentleEnding>.teacher.wakeClose{left:64%;bottom:-3%;height:92%}
-#game>.stage.gentleEnding>.teacher.wakeReturned{left:61%;bottom:16%;height:70%}
+#game>.stage.gentleEnding>.teacher.wakeReturned{left:61%;bottom:19%;height:70%}
+/* Reutiliza só o tampo do cenário na frente do professor e atrás das mãos. */
+#game>.stage.gentleEnding:has(>.scene[src="./arte/sala-carteiras-laterais.png"])::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:url('./arte/sala-carteiras-laterais.png') center/100% 100% no-repeat;
+  clip-path:polygon(10.1% 100%,14.9% 88.8%,16.6% 85.1%,18.5% 83.8%,20.4% 83.3%,
+    76.3% 82.8%,79.1% 83.2%,81.0% 84.6%,82.6% 87%,88.4% 100%);
+}
 #game>.stage.gentleEnding>.teacherDialogue{
   left:auto;
   right:43%;
