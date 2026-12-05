@@ -308,7 +308,9 @@ const dreamArt={
   laugh:'./arte/professor-br-risada.png',
   final:'./arte/professor-br-final.png',
   vai:'./arte/professor-vai-taca-braco-de-tras.png',
+  vaiSteps:'./arte/professor-vai-taca-poses-do-video.png',
   jamal:'./arte/professor-jamal-passos-curtos.png',
+  jamalSteps:'./arte/professor-jamal-poses-do-video.png',
   six:'./arte/professor-gigante-six-seven.png',
   monster:'./arte/professor-gigante-frente-da-sala.png',
   monsterLaugh:'./arte/professor-gigante-risada.png',
@@ -637,8 +639,18 @@ async function wakeUp(){
   dialogue.classList.remove('hidden');
 }
 const professorDances={
-  vai:{audio:'audioDanca1',start:0,end:7.8,step:.26,pose:'PROF-08.png',height:.63,frames:[0,1,2,3],name:'Vai Taca Taca'},
-  jamal:{audio:'audioDanca3',start:1.212,end:20,step:.29,pose:'PROF-15.png',height:.70,frames:[0,1,2,3],name:'Passinho do Jamal'},
+  // Um índice por quadro de referência, em ordem, com intervalos de 0,2 s.
+  vai:{
+    audio:'audioDanca1',start:0,end:6.8,step:.2,pose:'PROF-08.png',height:.63,name:'Vai Taca Taca',
+    // FitDance, quadros 0331–0347: apenas o dançarino central.
+    frames:[4,0,1,5,3,3,2,1,5,6,6,5,1,2,3,6,7],
+    lift:[0,0,0,1,3,3,5,1,1,1,1,1,1,4,3,4,0]
+  },
+  jamal:{
+    audio:'audioDanca3',start:1.212,end:18.612,step:.2,pose:'PROF-15.png',height:.70,name:'Passinho do Jamal',
+    // Tutorial do Jamal, quadros 0000–0028.
+    frames:[4,1,3,5,0,0,6,6,2,1,3,3,6,2,4,2,7,1,3,7,2,6,2,0,0,2,6,7,2]
+  },
   six:{audio:'audioDanca2',start:0,end:7.8,step:.105,pose:'PROF-24.png',height:.88,frames:[0,1,2,3],name:'Six Seven'}
 };
 function professorDanceFrame(kind,elapsed){
@@ -656,14 +668,20 @@ async function playProfessorDance(kind){
   clearPunch();
   question.classList.add('hidden');
   if(kind==='vai')setTeacher('PROF-03.png');
-  const danceReady=await Promise.race([dreamImages[kind].decode().then(()=>true,()=>false),sleep(1800).then(()=>false)]);
+  const extraSheet=kind+'Steps';
+  const [danceReady,stepsReady]=await Promise.all([kind,extraSheet].map(key=>{
+    const image=dreamImages[key];
+    return image?Promise.race([image.decode().then(()=>true,()=>false),sleep(1800).then(()=>false)]):false;
+  }));
   const sprite=document.createElement('div');
   sprite.className='danceFinalSprite danceTransition';
   sprite.setAttribute('role','img');
   sprite.setAttribute('aria-label','Professor dançando '+config.name);
-  const art=danceReady?dreamArt[kind]:kind==='vai'?transformations[0].guard:kind==='jamal'?transformations[2].guard:dreamArt.monster;
+  const openingSheet=stepsReady&&config.frames[0]>=4?extraSheet:kind;
+  const art=danceReady?dreamArt[openingSheet]:kind==='vai'?transformations[0].guard:kind==='jamal'?transformations[2].guard:dreamArt.monster;
   sprite.style.backgroundImage='url('+art+')';
   sprite.style.backgroundSize=danceReady?'200% 200%':'contain';
+  sprite.style.backgroundPosition=danceReady?'0% 0%':'center';
   const position=()=>{
     const size=Math.min(stage.clientHeight*config.height,stage.clientWidth*.94);
     sprite.style.width=sprite.style.height=size+'px';
@@ -684,8 +702,18 @@ async function playProfessorDance(kind){
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const animate=()=>{
       const elapsed=playing&&!audio.paused?Math.max(0,audio.currentTime-config.start):(performance.now()-began)/1000;
-      const frame=professorDanceFrame(kind,reduced?elapsed*.55:elapsed);
-      if(danceReady)sprite.style.backgroundPosition=((frame%2)*100)+'% '+(Math.floor(frame/2)*100)+'%';
+      const time=reduced?elapsed*.55:elapsed;
+      const frame=professorDanceFrame(kind,time);
+      if(danceReady){
+        const tile=frame%4;
+        const sheet=stepsReady&&frame>=4?extraSheet:kind;
+        sprite.style.backgroundImage='url('+dreamArt[sheet]+')';
+        sprite.style.backgroundPosition=((tile%2)*100)+'% '+(Math.floor(tile/2)*100)+'%';
+      }
+      if(!reduced&&config.lift){
+        const index=Math.floor(time/config.step)%config.frames.length;
+        sprite.style.translate='0 '+(-config.lift[index])+'%';
+      }
       animation=requestAnimationFrame(animate);
     };
     animate();
