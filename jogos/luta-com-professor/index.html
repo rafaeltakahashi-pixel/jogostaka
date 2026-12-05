@@ -134,7 +134,7 @@
 #game>.sceneSlot>.stage>.board{left:22%;right:22%;top:16%;height:26%;padding:0}
 #game>.sceneSlot>.stage>.board h1{font:700 clamp(17px,3.3cqw,48px)/1.05 'Segoe Print',cursive,sans-serif;letter-spacing:.055em}
 #game>.sceneSlot>.stage.writingPauta>.teacher{left:26%;height:52%;max-width:37%;bottom:20%}
-#game>.sceneSlot>.stage.writingPauta>.board h1{animation:chalkLetters 2.3s steps(12,end) both}
+#game>.sceneSlot>.stage.writingPauta>.board h1:not(:empty){animation:chalkLetters 2.3s steps(12,end) both}
 @keyframes chalkLetters{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 #game>.sceneSlot>.stage.dream>.board{left:24%;right:24%;top:16%;height:36%;align-items:flex-start}
 #game>.sceneSlot>.stage.dream>.board h1.dreamTitle{font:950 clamp(18px,3.3cqw,49px)/1.05 Georgia,serif;letter-spacing:.03em;color:#ffe690;transform:rotate(-4deg);text-shadow:1px 2px #24332e}
@@ -144,7 +144,7 @@
 .dreamChalkRight{right:0;transform:rotate(5deg)}
 .dreamChalk span:nth-child(2){color:#a9edee;transform:translateX(6%) rotate(4deg)}
 .dreamChalk span:nth-child(3){color:#ffc0bb;transform:rotate(-4deg)}
-@media(prefers-reduced-motion:reduce){#game>.sceneSlot>.stage.writingPauta>.board h1{animation:none}}
+@media(prefers-reduced-motion:reduce){#game>.sceneSlot>.stage.writingPauta>.board h1:not(:empty){animation:none}}
 </style><style>
 #game>.sceneSlot>.stage.dream>.teacher.dreamLaugh{animation:smallGuffaw .52s ease-in-out infinite;transform-origin:50% 88%}
 #game>.sceneSlot>.stage.dream>.teacher.power2.dreamLaugh{animation:bigGuffaw .43s ease-in-out infinite}
@@ -373,12 +373,11 @@ async function arriveAndRest(){
   stage.classList.remove('resting','deskRestReady');
   hands.classList.remove('onDesk');
   hands.style.display='none';
+  stage.classList.add('writingPauta');
   setTeacher('PROF-02.png');
   eyelids.className='eyelids closed';
   await sleep(260);
   eyelids.classList.remove('closed');
-  await sleep(450);
-  stage.classList.add('writingPauta');
   boardText.textContent='PAUTA DO DIA';
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const writing=teacher.animate([{left:'26%'},{left:'54%'}],{duration:reduced?1:2300,easing:'linear',fill:'forwards'});
