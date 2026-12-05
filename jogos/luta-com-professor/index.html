@@ -181,7 +181,7 @@
 </style><style>
 #game>.stage.dream>.teacher.giantProfessor{
   width:76%;max-width:1040px;top:8%;bottom:auto;
-  height:max(0px,calc(var(--professor-final-floor,86%) - 8%));object-fit:fill
+  height:78%;object-fit:fill
 }
 #game>.stage>.danceFinalSprite.danceTransition{animation:danceEnter .24s ease-out both}
 @keyframes danceEnter{from{opacity:0}to{opacity:1}}
@@ -221,7 +221,7 @@
     <span><b>GEOGRAFIA</b><br>↓ NORTE ↑ ?</span>
     <span><b>ARTE</b><br>☆ △ ♪ ≋</span>
   </div>
-</div><div class="hud"><div id="phase" class="phase">Pauta do dia</div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div><div id="playerLives" class="playerLives" role="status" aria-label="Minhas vidas: 3 de 3">
+</div><div class="hud"><div id="phase" class="phase">Pauta do dia</div><div class="hpWrap"><div id="hp" class="hp"></div></div></div><img id="teacher" class="teacher" src="/jogostaka/assets/9a1f2638dbbd004c1eb3.webp" onerror="this.style.display='none'"><div class="desk"></div><img id="hands" class="hands" src="/jogostaka/assets/9b2baa7d1a7f5d070446.webp" onerror="this.style.display='none'"><div id="playerLives" class="playerLives" role="status" aria-label="Minhas vidas: 3 de 3">
   <span class="livesLabel" aria-hidden="true">Minhas vidas</span>
   <span class="heart" aria-hidden="true">❤️</span><span class="heart" aria-hidden="true">❤️</span><span class="heart" aria-hidden="true">❤️</span>
 </div><div id="startOverlay" class="startOverlay"><div class="startCard"><h2>Pauta do dia</h2><p>Quando estiver pronto, entre na aula...</p><button id="startButton" class="startButton" onclick="startGame()">▶ COMEÇAR</button></div></div><div id="gameOver" class="gameOver" role="dialog" aria-modal="true" aria-labelledby="lossTitle">
@@ -246,7 +246,9 @@
     </div>
     <button type="button" onclick="restartToStart()">JOGAR NOVAMENTE</button>
   </div>
-</div><div id="eventNotice" class="eventNotice"></div><div id="cinemaText" class="cinemaText"></div><div id="winOverlay" class="winOverlay"><div class="winWord">WIN</div></div><div id="darkMoment" class="darkMoment"></div><div id="eyelids" class="eyelids"></div><div id="flash" class="flash"></div></div><div class="toolbar"><span class="note">Durante a luta você tem 3 vidas. Cada erro remove 1 coração.</span></div></section>
+</div><div id="eventNotice" class="eventNotice"></div><div id="cinemaText" class="cinemaText"></div><div id="winOverlay" class="winOverlay"><div class="winWord">WIN</div></div><div id="darkMoment" class="darkMoment"></div><div id="eyelids" class="eyelids"></div><div id="flash" class="flash"></div></div>
+<div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div>
+<div class="toolbar"><span class="note">Durante a luta você tem 3 vidas. Cada erro remove 1 coração.</span></div></section>
 <section id="manager" class="panel manager hidden"><h2>🎮 Gerenciador — Banco de Perguntas</h2><p class="note">Um único banco em lote, dividido por fase. O jogo sorteia perguntas sem repetir durante a partida.</p><div class="peiChoices" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:14px 0"><label>Ciclo<select id="peiCycle"><option value="iniciais">Anos iniciais</option><option value="finais" selected>Anos finais</option><option value="medio">Ensino médio</option><option value="tecnico">Ensino médio profissionalizante</option></select></label><label>Matéria<select id="peiSubject"></select></label><label>Dificuldade<select id="peiLevel"><option value="muito-facil">Muito fácil</option><option value="facil" selected>Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select></label><button id="loadPEIBank" class="btn green" type="button">CARREGAR 100 QUESTÕES</button></div><div class="managerBox"><div class="toolbar"><button class="btn" onclick="copyPromptScript()">📋 COPIAR SCRIPT PARA O CHATGPT</button><button class="btn green" onclick="applyManagerBatch()">💾 SALVAR BANCO</button><button class="btn secondary" onclick="downloadBackup()">⬇ BACKUP</button><button class="btn danger" onclick="restoreDefaults()">↩ RESTAURAR ORIGINAL</button></div><p class="note"><b>[FASE 1]</b> = 2 alternativas (corretas 50% / 50%) · <b>[FASE 2]</b> = 3 alternativas (33% / 33% / 33%) · <b>[FASE 3]</b> = 4 alternativas (25% em cada posição) · <b>[PERGUNTA FINAL]</b> = banco separado, 4 alternativas (25% em cada posição).</p><div class="managerStats"><span class="managerPill" id="st1"></span><span class="managerPill" id="st2"></span><span class="managerPill" id="st3"></span><span class="managerPill" id="stf"></span></div><textarea id="managerBatch" class="managerBatch" oninput="managerLive()"></textarea><p id="managerStatus" class="note"></p></div></section></div></div>
 <div id="modal" class="modal hidden"><div class="modalBox"><h2>Alteração em lote</h2><p class="note">Edite o JSON abaixo. Ao aplicar, ele substitui o banco atual. O campo <b>correct</b> começa em 0 (primeira alternativa).</p><textarea id="batch"></textarea><div class="toolbar"><button class="btn green" onclick="applyBatch()">APLICAR LOTE</button><button class="btn secondary" onclick="document.getElementById('modal').classList.add('hidden')">CANCELAR</button></div></div></div><div id="toast" class="toast"></div>
 <script>
@@ -358,6 +360,7 @@ async function arriveAndRest(){
   boardText.textContent='';
   await scene.animate([{transform:'translateX(-3%) scale(1.07)'},{transform:'translateX(1%) scale(1.05)',offset:.55},{transform:'none'}],{duration:1150,easing:'ease-out'}).finished;
   await say('VOCÊ','Cheguei... vou me deitar na carteira só um pouquinho.',2200);
+  hands.classList.add('onDesk');
   hands.src='/jogostaka/assets/f6303f719f35aab242c5.webp';
   hands.style.display='';
   await hands.animate([{transform:'translateY(10%)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:'ease-out'}).finished;
@@ -368,6 +371,7 @@ async function arriveAndRest(){
   eyelids.className='eyelids slow closed';
   await sleep(1250);
   stage.classList.remove('resting','deskRestReady');
+  hands.classList.remove('onDesk');
   hands.style.display='none';
   setTeacher('PROF-02.png');
   eyelids.className='eyelids closed';
@@ -415,7 +419,7 @@ async function startGame(){
   question.classList.remove('hidden');nextQuestion();
 }
 function nextQuestion(){let arr=phaseQs(state.phase);if(!arr.length){alert('Não há perguntas cadastradas nesta fase.');return}state.used=state.used||[];let available=arr.filter(q=>!state.used.includes(q.id));if(!available.length){state.used=[];available=arr.slice()}let q=available[Math.floor(Math.random()*available.length)];state.used.push(q.id);state.current=q;qtext.textContent=normalizeMath(q.text);answers.innerHTML='';answers.style.gridTemplateColumns=q.answers.length>=4?'repeat(2,1fr)':q.answers.length===3?'repeat(3,1fr)':'repeat(2,1fr)';q.answers.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=normalizeMath(a);b.onclick=()=>answer(i);answers.appendChild(b)});phase.textContent=state.phase==='final'?'PERGUNTA FINAL':'FASE '+state.phase}
-// One fist from the existing transparent asset, aimed at the professor's torso.
+// One fist from the existing transparent asset, aligned with the cartoon professor's face.
 const hitSides={'PROF-04.png':'right','PROF-05.png':'left','PROF-09.png':'right','PROF-10.png':'left','PROF-11.png':'right','PROF-12.png':'left','PROF-16.png':'left','PROF-17.png':'right','PROF-18.png':'left','PROF-19.png':'right','PROF-20.png':'left','PROF-22.png':'right'};
 let activePunch=null,punchImpactFrame=null;
 const punchPreload=new Image();punchPreload.src='/jogostaka/assets/1052ee3dcb3a82f29559.webp';
@@ -423,20 +427,28 @@ function clearPunch(){cancelAnimationFrame(punchImpactFrame);punchImpactFrame=nu
 function punchProfessor(pose){
   clearPunch();
   const side=hitSides[pose]||'left';
-  const stageBox=stage.getBoundingClientRect(),box=teacher.getBoundingClientRect();
-  // object-fit: contain may leave horizontal space inside the teacher element.
-  const ratio=teacher.naturalWidth&&teacher.naturalHeight?teacher.naturalWidth/teacher.naturalHeight:2/3;
-  const pictureWidth=Math.min(box.width,box.height*ratio);
-  const pictureHeight=teacher.classList.contains('giantProfessor')?box.height:pictureWidth/ratio;
-  const x=box.left-stageBox.left-stage.clientLeft+box.width/2;
-  const y=box.top-stageBox.top-stage.clientTop+(box.height-pictureHeight)/2+pictureHeight*(teacher.classList.contains('giantProfessor')?.42:.24);
-  const width=stage.clientWidth*.62,height=width*941/1672;
-  const fistX=side==='left'?.30:.735,fistY=side==='left'?.47:.43;
+  // All contact and motion coordinates use percentages of the classroom artwork.
+  const giant=teacher.classList.contains('giantProfessor');
+  const stageWidth=stage.clientWidth,stageHeight=stage.clientHeight;
+  const faceX=teacher.offsetLeft/stageWidth*100;
+  const faceY=(teacher.offsetTop+teacher.offsetHeight*(giant?.26:.19))/stageHeight*100;
+  const width=62,height=62;
+  const fistX=side==='left'?.33:.72,fistY=side==='left'?.46:.42;
   const node=document.createElement('div');node.className='punchArm';node.dataset.side=side;
-  Object.assign(node.style,{position:'absolute',pointerEvents:'none',zIndex:'8',width:width+'px',height:height+'px',left:(x-width*fistX)+'px',top:(y-height*fistY)+'px',backgroundImage:'url("/jogostaka/assets/1052ee3dcb3a82f29559.webp")',backgroundSize:'100% 100%',clipPath:side==='left'?'inset(0 50% 0 0)':'inset(0 0 0 50%)',transformOrigin:(fistX*100)+'% '+(fistY*100)+'%'});
+  Object.assign(node.style,{
+    width:width+'%',height:height+'%',
+    left:(faceX-width*fistX)+'%',top:(faceY-height*fistY)+'%',
+    transformOrigin:(fistX*100)+'% '+(fistY*100)+'%'
+  });
   hands.style.visibility='hidden';stage.appendChild(node);activePunch=node;
-  const dx=stage.clientWidth*(side==='left'?-.30:.30),dy=stage.clientHeight*.30;
-  const motion=node.animate([{transform:`translate(${dx}px,${dy}px) scale(1.25)`,opacity:0},{transform:'translate(0,0) scale(1)',opacity:1,offset:.36},{transform:'translate(0,0) scale(1)',opacity:1,offset:.53},{transform:`translate(${dx}px,${dy}px) scale(1.25)`,opacity:0}],{duration:720,easing:'linear',fill:'both'});
+  const guard=side==='left'?'translate(-48%,48%) scale(1.25)':'translate(48%,48%) scale(1.25)';
+  const contact='translate(0,0) scale(1)';
+  const motion=node.animate([
+    {transform:guard,opacity:0},
+    {transform:contact,opacity:1,offset:.36},
+    {transform:contact,opacity:1,offset:.53},
+    {transform:guard,opacity:0}
+  ],{duration:720,easing:'linear',fill:'both'});
   // Switch the damage pose on the same animation frame as fist contact.
   const impact=()=>{
     if(activePunch!==node)return;
@@ -444,7 +456,7 @@ function punchProfessor(pose){
       setTeacher(pose);
       const burst=document.createElement('span');
       burst.className='dreamImpact';burst.textContent='✦';burst.setAttribute('aria-hidden','true');
-      burst.style.left=x+'px';burst.style.top=y+'px';stage.appendChild(burst);
+      burst.style.left=faceX+'%';burst.style.top=faceY+'%';stage.appendChild(burst);
       stage.classList.add('shake');setTimeout(()=>{stage.classList.remove('shake');burst.remove()},350);
       punchImpactFrame=null;
     }else{punchImpactFrame=requestAnimationFrame(impact);}
@@ -560,24 +572,20 @@ async function phaseComplete(){
 }
 async function retreatProfessor(calmImage,steps){
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start=getComputedStyle(teacher);
-  const first={left:start.left,bottom:start.bottom,width:start.width,height:start.height};
-  const last={left:'60%',bottom:'20%',width:'38%',height:'52%'};
   const travel=teacher.animate([
-    {...first,offset:0},
-    {left:'63%',bottom:'-12%',width:'60%',height:'96%',offset:.25},
-    {left:'61%',bottom:'0%',width:'53%',height:'81%',offset:.52},
-    {left:'60.6%',bottom:'11%',width:'45%',height:'66%',offset:.75},
-    {...last,offset:1}
-  ],{duration:reduceMotion?1:2400,easing:'ease-in-out',fill:'forwards'});
+    {left:'64%',bottom:'-3%',height:'92%',offset:0},
+    {left:'63%',bottom:'2%',height:'86%',offset:.30},
+    {left:'62%',bottom:'9%',height:'78%',offset:.62},
+    {left:'61%',bottom:'16%',height:'70%',offset:1}
+  ],{duration:reduceMotion?1:2000,easing:'ease-in-out',fill:'forwards'});
   let paint=null,lastFrame=-1;
   const walk=()=>{
     const elapsed=Number(travel.currentTime)||0;
-    const frame=elapsed>=400&&elapsed<2190?Math.floor((elapsed-400)/360)%2:-1;
+    const frame=elapsed>=260&&elapsed<1710?Math.floor((elapsed-260)/300)%2:-1;
     if(frame!==lastFrame){
       lastFrame=frame;
       if(frame>=0&&steps[frame].naturalWidth)teacher.src=steps[frame].src;
-      else if(elapsed>=2190)teacher.src=calmImage.src;
+      else if(elapsed>=1710)teacher.src=calmImage.src;
     }
     paint=requestAnimationFrame(walk);
   };
@@ -709,16 +717,6 @@ async function playProfessorDance(kind){
 }
 function advance(p,img){state.phase=p;state.hp=100;state.index=0;state.used=[];setHP();setTeacher(img);question.classList.remove('hidden');hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';nextQuestion()}
 function setHP(){hp.style.width=state.hp+'%'}
-function positionFinalProfessor(){
-  const hasQuestion=!question.classList.contains('hidden')&&question.offsetHeight>0;
-  const floor=hasQuestion?Math.min(stage.clientHeight*.84,question.offsetTop-10):stage.clientHeight*.86;
-  stage.style.setProperty('--professor-final-floor',Math.max(0,floor)+'px');
-}
-if(typeof ResizeObserver!=='undefined'){
-  const finalRoomObserver=new ResizeObserver(positionFinalProfessor);
-  finalRoomObserver.observe(stage);
-  finalRoomObserver.observe(question);
-}
 function setTeacher(file){
   const number=Number((file.match(/\d+/)||['1'])[0]);
   const side=hitSides[file], laughing=file.includes('RINDO');
@@ -733,7 +731,6 @@ function setTeacher(file){
   const giant=(number===24||state.phase==='final')&&!awake[number]&&number!==22;
   teacher.src=awake[number]||(giant?(laughing?dreamArt.monsterLaugh:dreamArt.monster):number===22?dreamArt.final:art[laughing?'laugh':side||'guard']);
   teacher.classList.toggle('giantProfessor',giant);
-  if(giant)positionFinalProfessor();
   teacher.classList.remove('transformingProfessor');
   teacher.style.display='';
   teacher.dataset.hitSide=side||'';
@@ -2931,7 +2928,7 @@ window.copyPromptScript=async function(){const c=PEIBanks.cycles[document.getEle
     const toolbar=game.querySelector('.toolbar'),toolbarStyle=getComputedStyle(toolbar);
     const footer=toolbar.getBoundingClientRect().height+parseFloat(toolbarStyle.marginTop)+parseFloat(toolbarStyle.marginBottom);
     const available=window.innerHeight-parseFloat(appStyle.paddingTop)-parseFloat(appStyle.paddingBottom)-top.getBoundingClientRect().height-parseFloat(getComputedStyle(top).marginBottom)-extra-footer-2;
-    game.style.setProperty('--game-fit-width',Math.max(0,available)*16/9+extra+'px');
+    game.style.setProperty('--game-fit-width',Math.max(380,available*1672/941)+extra+'px');
   }
   window.addEventListener('resize',fitGame);
   new ResizeObserver(fitGame).observe(document.querySelector('.top'));
@@ -3038,4 +3035,106 @@ body>.codex-autoria{flex:none;height:30px;min-height:30px;padding:2px 6px;displa
 @media(max-width:720px){#game .answers{grid-template-columns:repeat(2,minmax(0,1fr))!important}#game .answers:has(>.answer:nth-child(3):last-child)>.answer:last-child{grid-column:1/-1}#game .answers>.answer{font-size:14px;padding:8px;min-height:44px}#game .qtext{font-size:17px;line-height:1.25}#game .stage .hud{gap:6px;flex-wrap:nowrap}#game .stage .phase{font-size:11px;padding:4px 7px}#game .hpWrap{min-width:65px}#game .gameOver h2{font-size:34px}body>.codex-autoria small{flex-basis:100%}#game .gameOver{padding:8px}#game .gameOverCard{padding:8px;max-height:100%}.shell>.top .brand{font-size:17px}.shell>.top .btn{font-size:12px;min-height:34px;padding:6px 10px}}
 @media(max-height:500px) and (orientation:landscape){body>.app{padding:5px 8px!important}.shell>.top{min-height:30px;margin-bottom:4px}.shell>.top .brand{font-size:17px}.shell>.top .btn,#game>.toolbar .btn{min-height:30px;padding:4px 10px;font-size:12px}#game>.toolbar{margin-top:4px}#game>.stage{border-width:3px}#game .stage .hud{top:5px;left:6px;right:6px;gap:6px;flex-wrap:nowrap}#game .stage .phase{font-size:11px;padding:3px 6px}#game .qtext{font-size:15px;line-height:1.2;margin-bottom:6px}#game .answers{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px}#game .answers:has(>.answer:nth-child(3):last-child)>.answer:last-child{grid-column:1/-1}#game .answers>.answer{min-height:36px;padding:6px 8px;font-size:13px;line-height:1.15}#game>.stage>.question{padding:7px;bottom:5px!important;left:5px!important;right:5px!important}#game .stage .startCard{padding:10px 16px}#game .startCard h2{font-size:25px}#game .startCard p{font-size:13px;margin:6px 0}#game .startButton{min-height:36px;font-size:19px;padding:6px 18px}#game .gameOver h2{font-size:27px}#game .gameOver p{font-size:14px}#game .gameOver button{min-height:36px;padding:6px 10px}body>.codex-autoria{height:24px;min-height:24px}body>.codex-autoria small{flex-basis:auto;font-size:8px}}
 @media(max-height:500px) and (orientation:landscape){#game .gameOver{gap:5px;padding:6px;justify-content:center}#game .gameOver>.reportCard{flex:0 1 auto;min-height:0;max-height:calc(100% - 68px);overflow:visible;padding:6px 10px}#game .gameOver>.reportCard .reportDocumentHead{padding-bottom:4px;gap:8px}#game .reportSchoolSeal{height:22px;width:22px}#game .reportSchoolSeal svg{height:16px;width:16px}#game .reportGradeGrid{font-size:10px}#game .reportGradeGrid th,#game .reportGradeGrid td{padding:2px 7px}#game .gameOver .reportStamp{font-size:25px;line-height:1;margin:6px 0;padding:4px 8px}#game .gameOver>.reportLossMessage{flex:none;font-size:12px;line-height:1.2;margin:0!important}#game .gameOver>button{flex:none;margin:0!important;min-height:36px}}
+</style>
+<style id="classroom-layout">
+/* A sala e todos os elementos sobre ela usam a proporção da arte original. */
+html{height:auto}
+body{height:auto;min-height:100dvh}
+.shell>#game{flex:none;max-width:var(--game-fit-width,1180px)!important}
+#game>.stage{
+  box-sizing:content-box;
+  aspect-ratio:1672/941;
+  flex:none;
+}
+#game>.stage>.scene,#game>.stage>.hands{object-fit:fill}
+#game>.question{
+  position:relative;
+  inset:auto;
+  margin-top:6px;
+  max-height:none;
+  overflow:visible;
+  box-shadow:0 3px 10px #0003;
+}
+#game>.stage>.startOverlay .startCard{padding:clamp(6px,2.4cqw,20px)}
+#game>.stage>.startOverlay .startCard h2{font-size:clamp(19px,5.5cqw,52px)}
+#game>.stage>.startOverlay .startCard p{font-size:clamp(11px,2.6cqw,20px);margin:.35em 0}
+#game>.stage>.startOverlay .startButton{font-size:clamp(13px,3.4cqw,22px)}
+#game>.stage>.hands.onDesk{
+  inset:44% auto auto 12%;
+  width:76%;
+  height:76%;
+}
+#game>.stage.resting>.scene{transform:none}
+#game>.stage.resting.deskRestReady>.deskRestView{
+  inset:50% auto auto 16%;
+  width:68%;
+  height:auto;
+  transform:none;
+  animation:deskRestSettle .65s ease-out both;
+}
+@keyframes deskRestSettle{
+  from{opacity:0;transform:translateY(5%)}
+  to{opacity:1;transform:none}
+}
+.punchArm{
+  position:absolute;
+  pointer-events:none;
+  z-index:8;
+  background:url('/jogostaka/assets/1052ee3dcb3a82f29559.webp') center/100% 100% no-repeat;
+}
+.punchArm[data-side="left"]{clip-path:inset(0 50% 0 0)}
+.punchArm[data-side="right"]{clip-path:inset(0 0 0 50%)}
+#game>.stage.dream>.board{
+  inset:16% 26% 48% 28%;
+  height:auto;
+  display:grid;
+  grid-template: auto 1fr / 1fr 1fr;
+  column-gap:24%;
+  align-items:stretch;
+}
+#game>.stage.dream>.board h1.dreamTitle{
+  grid-column:1/-1;
+  line-height:1.08;
+  font-size:3cqw;
+  transform:none;
+}
+#game>.stage.dream .dreamChalk{
+  position:static;
+  width:auto;
+  gap:0;
+  justify-content:space-evenly;
+  font-size:1.27cqw;
+  line-height:1.12;
+  transform:none;
+}
+#game>.stage.dream .dreamChalk span{transform:none}
+#game>.stage.dream .dreamChalkRight{text-align:right}
+#game>.stage.gentleEnding>.teacher.wakeClose,
+#game>.stage.gentleEnding>.teacher.wakeReturned{
+  width:auto;
+  max-width:none;
+  object-fit:contain;
+}
+#game>.stage.gentleEnding>.teacher.wakeClose{left:64%;bottom:-3%;height:92%}
+#game>.stage.gentleEnding>.teacher.wakeReturned{left:61%;bottom:16%;height:70%}
+#game>.stage.gentleEnding>.teacherDialogue{
+  left:auto;
+  right:43%;
+  top:21%;
+  width:39%;
+  padding:.55em .8em;
+  font-size:clamp(10px,1.9cqw,23px);
+}
+#game>.stage.gentleEnding:has(>.teacher.wakeClose)>.teacherDialogue{right:39%;top:18%}
+#game>.stage.gentleEnding>.teacherDialogue::after{
+  width:.65em;
+  height:.65em;
+  right:0;
+  top:.9em;
+  bottom:auto;
+  transform:translateX(55%) rotate(-45deg);
+}
+@media(prefers-reduced-motion:reduce){
+  #game>.stage.resting.deskRestReady>.deskRestView{animation:none}
+}
 </style>
