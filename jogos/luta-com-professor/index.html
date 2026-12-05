@@ -696,15 +696,14 @@ async function playProfessorDance(kind){
     if(observer)observer.disconnect();
     audio.pause();
     audio.currentTime=0;
-    if(kind!=='vai'){
+    if(kind==='six'){
       teacher.style.visibility=visibility;
-      if(kind==='six')revealProfessorTransformation(config.pose);
-      else setTeacher(config.pose);
+      revealProfessorTransformation(config.pose);
     }
     const exit=sprite.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
     await exit.finished.catch(()=>{});
     sprite.remove();
-    if(kind==='vai'){
+    if(kind!=='six'){
       teacher.style.visibility=visibility;
       revealProfessorTransformation(config.pose);
     }
