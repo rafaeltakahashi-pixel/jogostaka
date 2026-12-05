@@ -307,8 +307,8 @@ const dreamArt={
   right:'./arte/professor-br-impacto-direita.png',
   laugh:'./arte/professor-br-risada.png',
   final:'./arte/professor-br-final.png',
-  vai:'./arte/professor-normal-vai-taca-cruzado.png',
-  jamal:'./arte/professor-forte-jamal-lateral.png',
+  vai:'./arte/professor-vai-taca-quatro-poses.png',
+  jamal:'./arte/professor-jamal-quatro-poses.png',
   six:'./arte/professor-gigante-six-seven.png',
   monster:'./arte/professor-gigante-frente-da-sala.png',
   monsterLaugh:'./arte/professor-gigante-risada.png',
@@ -638,13 +638,19 @@ async function wakeUp(){
   dialogue.classList.remove('hidden');
 }
 const professorDances={
-  vai:{audio:'audioDanca1',start:0,end:7.8,step:.18,pose:'PROF-08.png',height:.57,frames:[0,1,1,2,3,0],travel:[0,0,0,0],name:'Vai Taca Taca'},
-  jamal:{audio:'audioDanca3',start:1.212,end:20,step:.165,pose:'PROF-15.png',height:.70,frames:[0,0,1,2,2,3],travel:[-7,-2,7,2],name:'Passinho do Jamal'},
-  six:{audio:'audioDanca2',start:0,end:7.8,step:.105,pose:'PROF-24.png',height:.88,frames:[0,1,2,3],travel:[0,0,0,0],name:'Six Seven'}
+  vai:{audio:'audioDanca1',start:0,end:7.8,step:.26,pose:'PROF-08.png',height:.63,frames:[0,1,2,3],name:'Vai Taca Taca'},
+  jamal:{audio:'audioDanca3',start:1.212,end:20,step:.28,pose:'PROF-15.png',height:.70,frames:[0,1,2,3],name:'Passinho do Jamal'},
+  six:{audio:'audioDanca2',start:0,end:7.8,step:.105,pose:'PROF-24.png',height:.88,frames:[0,1,2,3],name:'Six Seven'}
 };
 function professorDanceFrame(kind,elapsed){
   const {step,frames}=professorDances[kind];
-  if(kind!=='six')return frames[Math.floor(elapsed/step)%frames.length];
+  if(kind==='jamal'){
+    const beat=elapsed/step;
+    const pair=Math.floor(beat/4)%2;
+    const tap=beat%4;
+    return pair*2+(tap<3&&tap%1<.53?0:1);
+  }
+  if(kind==='vai')return frames[Math.floor(elapsed/step)%frames.length];
   // Acelera os meios-gestos entre as palmas altas, com os pés no lugar.
   const ramp=Math.min(elapsed,3);
   const beat=elapsed/step+.8*ramp*ramp+4.8*(elapsed-ramp);
@@ -687,7 +693,14 @@ async function playProfessorDance(kind){
       const elapsed=playing&&!audio.paused?Math.max(0,audio.currentTime-config.start):(performance.now()-began)/1000;
       const frame=professorDanceFrame(kind,reduced?elapsed*.55:elapsed);
       if(danceReady)sprite.style.backgroundPosition=((frame%2)*100)+'% '+(Math.floor(frame/2)*100)+'%';
-      if(!reduced&&kind==='jamal')sprite.style.transform='translateX('+config.travel[frame]+'%)';
+      if(!reduced&&danceReady&&kind==='jamal'){
+        // Três batidas curtas, seguidas pela transferência de peso para o outro lado.
+        const beat=elapsed/config.step;
+        const direction=Math.floor(beat/4)%2===0?-1:1;
+        const stepAcross=Math.max(0,beat%4-3);
+        const travel=direction*12*Math.cos(stepAcross*Math.PI);
+        sprite.style.transform='translateX('+travel+'%)';
+      }
       animation=requestAnimationFrame(animate);
     };
     animate();
