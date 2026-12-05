@@ -106,8 +106,8 @@
 .stage.resting .hands{transform:none;transition:none}
 .stage.dream .scene{transform:none;filter:none;transition:none}
 .stage.dream .teacher{height:55%;max-width:36%;bottom:16%;filter:drop-shadow(0 4px 0 #211d254d)}
-#game>.stage.dream>.teacher.power2{filter:drop-shadow(0 0 7px #5ce9ef)}
-#game>.stage.dream>.teacher.power3{filter:drop-shadow(0 0 9px #f3a1ff)}
+#game>.sceneSlot>.stage.dream>.teacher.power2{filter:drop-shadow(0 0 7px #5ce9ef)}
+#game>.sceneSlot>.stage.dream>.teacher.power3{filter:drop-shadow(0 0 9px #f3a1ff)}
 .stage.dream .teacher.dreamLaugh{transform-origin:center 90%;animation:dreamGuffaw .44s ease-in-out infinite}
 @keyframes dreamGuffaw{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.04,.94)}}
 .dreamImpact{position:absolute;pointer-events:none;z-index:9;color:#fff09a;text-shadow:2px 2px #34222b,-2px -2px #34222b;font:900 clamp(24px,6cqw,70px)/1 Arial;animation:dreamImpactPop .35s ease-out both}
@@ -122,34 +122,34 @@
 .stage.resting.deskRestReady .hands{opacity:0;transition:opacity .42s ease}
 .stage.resting.deskRestReady .deskRestView{object-fit:fill;transform-origin:50% 100%;transform:scale(.78,.48);animation:armsOnDesk .68s ease-out both}
 @keyframes armsOnDesk{from{opacity:0;transform:translateY(2%) scale(.78,.48)}to{opacity:1;transform:scale(.78,.48)}}
-#game>.stage.dream>.teacher.power2{height:61%;max-width:45%;bottom:15%}
-#game>.stage.dream>.teacher.power3{height:69%;max-width:57%;bottom:13%}
-#game>.stage.dream>.teacher.giantProfessor{width:106%;max-width:none;height:97%;bottom:2%;object-fit:fill;filter:drop-shadow(0 5px 9px #251d3273)}
+#game>.sceneSlot>.stage.dream>.teacher.power2{height:61%;max-width:45%;bottom:15%}
+#game>.sceneSlot>.stage.dream>.teacher.power3{height:69%;max-width:57%;bottom:13%}
+#game>.sceneSlot>.stage.dream>.teacher.giantProfessor{width:106%;max-width:none;height:97%;bottom:2%;object-fit:fill;filter:drop-shadow(0 5px 9px #251d3273)}
 .stage.dream .teacher.transformingProfessor{transform-origin:50% 92%;animation:professorGrows .7s cubic-bezier(.21,.71,.45,1)}
 @keyframes professorGrows{0%{transform:translateX(-50%) scale(.69,.73)}65%{transform:translateX(-50%) scale(1.06,1.025)}100%{transform:translateX(-50%) scale(1)}}
-#game>.stage.gentleEnding>.teacher.wakeClose{height:108%;width:63%;max-width:none;bottom:-23%;left:62%;object-fit:contain}
-@media(max-width:600px){#game>.stage.gentleEnding>.teacher.wakeClose{left:66%;width:72%;height:104%;bottom:-21%}}
+#game>.sceneSlot>.stage.gentleEnding>.teacher.wakeClose{height:108%;width:63%;max-width:none;bottom:-23%;left:62%;object-fit:contain}
+@media(max-width:600px){#game>.sceneSlot>.stage.gentleEnding>.teacher.wakeClose{left:66%;width:72%;height:104%;bottom:-21%}}
 @media(prefers-reduced-motion:reduce){.stage.resting.deskRestReady .deskRestView,.stage.dream .teacher.transformingProfessor{animation:none}}
 </style><style>
-#game>.stage>.board{left:22%;right:22%;top:16%;height:26%;padding:0}
-#game>.stage>.board h1{font:700 clamp(17px,3.3cqw,48px)/1.05 'Segoe Print',cursive,sans-serif;letter-spacing:.055em}
-#game>.stage.writingPauta>.teacher{left:26%;height:52%;max-width:37%;bottom:20%}
-#game>.stage.writingPauta>.board h1{animation:chalkLetters 2.3s steps(12,end) both}
+#game>.sceneSlot>.stage>.board{left:22%;right:22%;top:16%;height:26%;padding:0}
+#game>.sceneSlot>.stage>.board h1{font:700 clamp(17px,3.3cqw,48px)/1.05 'Segoe Print',cursive,sans-serif;letter-spacing:.055em}
+#game>.sceneSlot>.stage.writingPauta>.teacher{left:26%;height:52%;max-width:37%;bottom:20%}
+#game>.sceneSlot>.stage.writingPauta>.board h1{animation:chalkLetters 2.3s steps(12,end) both}
 @keyframes chalkLetters{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-#game>.stage.dream>.board{left:24%;right:24%;top:16%;height:36%;align-items:flex-start}
-#game>.stage.dream>.board h1.dreamTitle{font:950 clamp(18px,3.3cqw,49px)/1.05 Georgia,serif;letter-spacing:.03em;color:#ffe690;transform:rotate(-4deg);text-shadow:1px 2px #24332e}
+#game>.sceneSlot>.stage.dream>.board{left:24%;right:24%;top:16%;height:36%;align-items:flex-start}
+#game>.sceneSlot>.stage.dream>.board h1.dreamTitle{font:950 clamp(18px,3.3cqw,49px)/1.05 Georgia,serif;letter-spacing:.03em;color:#ffe690;transform:rotate(-4deg);text-shadow:1px 2px #24332e}
 .dreamChalk{display:none}
 .stage.dream .dreamChalk{display:flex;flex-direction:column;position:absolute;top:31%;gap:.47em;width:36%;font:700 clamp(5px,1.16cqw,15px)/1.1 'Segoe Print',cursive,sans-serif;text-align:left;color:#ffebcb}
 .dreamChalkLeft{left:0;transform:rotate(-6deg)}
 .dreamChalkRight{right:0;transform:rotate(5deg)}
 .dreamChalk span:nth-child(2){color:#a9edee;transform:translateX(6%) rotate(4deg)}
 .dreamChalk span:nth-child(3){color:#ffc0bb;transform:rotate(-4deg)}
-@media(prefers-reduced-motion:reduce){#game>.stage.writingPauta>.board h1{animation:none}}
+@media(prefers-reduced-motion:reduce){#game>.sceneSlot>.stage.writingPauta>.board h1{animation:none}}
 </style><style>
-#game>.stage.dream>.teacher.dreamLaugh{animation:smallGuffaw .52s ease-in-out infinite;transform-origin:50% 88%}
-#game>.stage.dream>.teacher.power2.dreamLaugh{animation:bigGuffaw .43s ease-in-out infinite}
-#game>.stage.dream>.teacher.power3.dreamLaugh{animation:bigGuffaw .32s ease-in-out infinite}
-#game>.stage.dream>.teacher.giantProfessor.dreamLaugh{animation:bigGuffaw .25s ease-in-out infinite}
+#game>.sceneSlot>.stage.dream>.teacher.dreamLaugh{animation:smallGuffaw .52s ease-in-out infinite;transform-origin:50% 88%}
+#game>.sceneSlot>.stage.dream>.teacher.power2.dreamLaugh{animation:bigGuffaw .43s ease-in-out infinite}
+#game>.sceneSlot>.stage.dream>.teacher.power3.dreamLaugh{animation:bigGuffaw .32s ease-in-out infinite}
+#game>.sceneSlot>.stage.dream>.teacher.giantProfessor.dreamLaugh{animation:bigGuffaw .25s ease-in-out infinite}
 @keyframes smallGuffaw{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-1.5%) rotate(-2deg)}}
 @keyframes bigGuffaw{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.065,.915) rotate(2deg)}}
 #gameOver.show{justify-content:flex-end;align-items:center;background:linear-gradient(90deg,transparent 24%,#102820a0 56%,#102820e8 100%),url('./arte/professor-game-over.png') 34% center/cover #102820}
@@ -158,7 +158,7 @@
 #gameOver .lossTaunt{font-size:clamp(11px,1.9cqw,24px);margin:clamp(8px,1.4cqw,18px) 0}
 #gameOver .lossCard button{font-size:clamp(10px,1.5cqw,18px);padding:clamp(7px,1.3cqw,14px)}
 @media(max-width:600px){#gameOver .lossCard{width:54%}#gameOver.show{background-position:30% center}}
-@media(prefers-reduced-motion:reduce){#game>.stage.dream>.teacher.dreamLaugh{animation:none}}
+@media(prefers-reduced-motion:reduce){#game>.sceneSlot>.stage.dream>.teacher.dreamLaugh{animation:none}}
 </style><style>
 #gameOver .lossReport{width:min(100%,19rem);margin:0 auto clamp(8px,1.4cqw,18px);padding:clamp(7px,1.25cqw,16px);border:1px solid #d1b988;border-radius:5px;background:#fff5df;color:#262d25;box-shadow:0 6px 0 #080d1133}
 #gameOver .lossReport table{width:100%;border-collapse:collapse;font:700 clamp(9px,1.32cqw,17px)/1.25 Arial,sans-serif}
@@ -169,31 +169,31 @@
 #gameOver.show .lossReportStamp{animation:lossStampIn .38s .48s cubic-bezier(.15,.7,.3,1.3) both}
 @keyframes lossStampIn{from{opacity:0;transform:rotate(-9deg) scale(1.36)}to{opacity:1;transform:rotate(-5deg) scale(1)}}
 </style><style>
-#game>.stage>.playerLives{position:absolute;left:clamp(7px,2cqw,22px);bottom:clamp(5px,1.2cqw,14px);z-index:10;gap:clamp(3px,.45cqw,6px);padding:4px 8px}
-#game>.stage>.playerLives .livesLabel{margin-right:.25em;color:#fff;font:750 clamp(10px,1.3cqw,16px)/1 Arial,sans-serif}
-#game>.stage.story>.playerLives{visibility:hidden}
-#game>.stage:has(>.playerLives.show)>.question{bottom:clamp(37px,5.2cqw,60px)!important;max-height:calc(100% - clamp(75px,9cqw,104px))}
+#game>.sceneSlot>.stage>.playerLives{position:absolute;left:clamp(7px,2cqw,22px);bottom:clamp(5px,1.2cqw,14px);z-index:10;gap:clamp(3px,.45cqw,6px);padding:4px 8px}
+#game>.sceneSlot>.stage>.playerLives .livesLabel{margin-right:.25em;color:#fff;font:750 clamp(10px,1.3cqw,16px)/1 Arial,sans-serif}
+#game>.sceneSlot>.stage.story>.playerLives{visibility:hidden}
+#game>.sceneSlot>.stage:has(>.playerLives.show)>.question{bottom:clamp(37px,5.2cqw,60px)!important;max-height:calc(100% - clamp(75px,9cqw,104px))}
 </style><style>
-#game>.stage>.danceFinalSprite.danceTransition{transition:transform .13s ease-out}
+#game>.sceneSlot>.stage>.danceFinalSprite.danceTransition{transition:transform .13s ease-out}
 @media(prefers-reduced-motion:reduce){
-  #game>.stage>.danceFinalSprite.danceTransition{transition:none}
+  #game>.sceneSlot>.stage>.danceFinalSprite.danceTransition{transition:none}
 }
 </style><style>
-#game>.stage.dream>.teacher.giantProfessor{
+#game>.sceneSlot>.stage.dream>.teacher.giantProfessor{
   width:76%;max-width:1040px;top:8%;bottom:auto;
   height:78%;object-fit:fill
 }
-#game>.stage>.danceFinalSprite.danceTransition{animation:danceEnter .24s ease-out both}
+#game>.sceneSlot>.stage>.danceFinalSprite.danceTransition{animation:danceEnter .24s ease-out both}
 @keyframes danceEnter{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){#game>.stage>.danceFinalSprite.danceTransition{animation:none}}
+@media(prefers-reduced-motion:reduce){#game>.sceneSlot>.stage>.danceFinalSprite.danceTransition{animation:none}}
 </style><style>
-#game>.stage.gentleEnding.waking>.scene{transform:none;filter:blur(1.5px)}
-#game>.stage.gentleEnding.waking.clear>.scene{transform:none;filter:none}
-#game>.stage.gentleEnding>.teacher.wakeReturned{left:60%;bottom:20%;width:38%;max-width:none;height:52%;object-fit:contain}
-#game>.stage.resting>.scene{transform-origin:50% 100%;transform:scale(1.035);filter:blur(.6px)}
-#game>.stage.resting.deskRestReady>.deskRestView{transform:scale(.72,.37);animation:armsSettleOnDesk .65s ease-out both}
+#game>.sceneSlot>.stage.gentleEnding.waking>.scene{transform:none;filter:blur(1.5px)}
+#game>.sceneSlot>.stage.gentleEnding.waking.clear>.scene{transform:none;filter:none}
+#game>.sceneSlot>.stage.gentleEnding>.teacher.wakeReturned{left:60%;bottom:20%;width:38%;max-width:none;height:52%;object-fit:contain}
+#game>.sceneSlot>.stage.resting>.scene{transform-origin:50% 100%;transform:scale(1.035);filter:blur(.6px)}
+#game>.sceneSlot>.stage.resting.deskRestReady>.deskRestView{transform:scale(.72,.37);animation:armsSettleOnDesk .65s ease-out both}
 @keyframes armsSettleOnDesk{from{opacity:0;transform:translateY(1%) scale(.72,.37)}to{opacity:1;transform:scale(.72,.37)}}
-@media(prefers-reduced-motion:reduce){#game>.stage.resting.deskRestReady>.deskRestView{animation:none}}
+@media(prefers-reduced-motion:reduce){#game>.sceneSlot>.stage.resting.deskRestReady>.deskRestView{animation:none}}
 </style><style>
 #gameOver{container-type:size}
 #gameOver .lossCard{width:min(52%,530px);max-height:none;overflow:visible;padding:clamp(4px,2.5cqh,17px);box-sizing:border-box}
@@ -209,7 +209,7 @@
 #gameOver .lossReportStamp{font-size:clamp(12px,5.7cqh,40px);margin:.32em 0 .13em}
 #gameOver .lossCard button{font-size:clamp(8px,3.65cqh,17px);padding:.58em .72em}
 </style></head><body><div class="app"><div class="shell"><div class="top"><div class="brand">Pauta do dia</div><div class="tabs"><button class="btn green" onclick="showGame()">▶ JOGO</button><button class="btn" onclick="showManager()">⚙ ADICIONAR PERGUNTAS</button></div></div>
-<section id="game" class="panel"><div id="stage" class="stage initial"><img id="scene" class="scene" src="./arte/sala-carteiras-laterais.png"><div class="board">
+<section id="game" class="panel"><div class="sceneSlot"><div id="stage" class="stage initial"><img id="scene" class="scene" src="./arte/sala-carteiras-laterais.png"><div class="board">
   <h1 id="boardText"></h1>
   <div class="dreamChalk dreamChalkLeft">
     <span><b>MATEMÁTICA</b><br>2 + 2 = ♡ ?</span>
@@ -246,7 +246,7 @@
     </div>
     <button type="button" onclick="restartToStart()">JOGAR NOVAMENTE</button>
   </div>
-</div><div id="eventNotice" class="eventNotice"></div><div id="cinemaText" class="cinemaText"></div><div id="winOverlay" class="winOverlay"><div class="winWord">WIN</div></div><div id="darkMoment" class="darkMoment"></div><div id="eyelids" class="eyelids"></div><div id="flash" class="flash"></div></div>
+</div><div id="eventNotice" class="eventNotice"></div><div id="cinemaText" class="cinemaText"></div><div id="winOverlay" class="winOverlay"><div class="winWord">WIN</div></div><div id="darkMoment" class="darkMoment"></div><div id="eyelids" class="eyelids"></div><div id="flash" class="flash"></div></div></div>
 <div id="question" class="question hidden"><div id="qtext" class="qtext"></div><div id="answers" class="answers"></div></div>
 <div class="toolbar"><span class="note">Durante a luta você tem 3 vidas. Cada erro remove 1 coração.</span></div></section>
 <section id="manager" class="panel manager hidden"><h2>🎮 Gerenciador — Banco de Perguntas</h2><p class="note">Um único banco em lote, dividido por fase. O jogo sorteia perguntas sem repetir durante a partida.</p><div class="peiChoices" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:14px 0"><label>Ciclo<select id="peiCycle"><option value="iniciais">Anos iniciais</option><option value="finais" selected>Anos finais</option><option value="medio">Ensino médio</option><option value="tecnico">Ensino médio profissionalizante</option></select></label><label>Matéria<select id="peiSubject"></select></label><label>Dificuldade<select id="peiLevel"><option value="muito-facil">Muito fácil</option><option value="facil" selected>Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select></label><button id="loadPEIBank" class="btn green" type="button">CARREGAR 100 QUESTÕES</button></div><div class="managerBox"><div class="toolbar"><button class="btn" onclick="copyPromptScript()">📋 COPIAR SCRIPT PARA O CHATGPT</button><button class="btn green" onclick="applyManagerBatch()">💾 SALVAR BANCO</button><button class="btn secondary" onclick="downloadBackup()">⬇ BACKUP</button><button class="btn danger" onclick="restoreDefaults()">↩ RESTAURAR ORIGINAL</button></div><p class="note"><b>[FASE 1]</b> = 2 alternativas (corretas 50% / 50%) · <b>[FASE 2]</b> = 3 alternativas (33% / 33% / 33%) · <b>[FASE 3]</b> = 4 alternativas (25% em cada posição) · <b>[PERGUNTA FINAL]</b> = banco separado, 4 alternativas (25% em cada posição).</p><div class="managerStats"><span class="managerPill" id="st1"></span><span class="managerPill" id="st2"></span><span class="managerPill" id="st3"></span><span class="managerPill" id="stf"></span></div><textarea id="managerBatch" class="managerBatch" oninput="managerLive()"></textarea><p id="managerStatus" class="note"></p></div></section></div></div>
@@ -2907,7 +2907,7 @@ window.copyPromptScript=async function(){const c=PEIBanks.cycles[document.getEle
 .shell{container-type:inline-size}
 .top{gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .tabs{flex-wrap:wrap;gap:6px}.top .btn{padding:8px 12px}
-#game{width:100%;max-width:var(--game-fit-width,1180px);margin-inline:auto;padding:8px;border-width:3px}
+#game{width:100%;max-width:1180px;margin-inline:auto;padding:8px;border-width:3px}
 .stage{container-type:inline-size;border-width:4px}
 .startCard{max-width:94%;max-height:94%;overflow:auto;padding:clamp(12px,2cqw,24px)}
 .question{padding:clamp(6px,1cqw,12px)}
@@ -2918,23 +2918,6 @@ window.copyPromptScript=async function(){const c=PEIBanks.cycles[document.getEle
 .playerLives{font-size:clamp(14px,2cqw,24px);padding:3px 5px}.hp{height:clamp(8px,1.5cqw,18px)}
 @media(max-width:700px){.top{flex-direction:row;align-items:center}.brand{font-size:18px}.top .btn{font-size:12px;padding:7px 9px}}
 </style>
-<script>
-(()=>{
-  function fitGame(){
-    const app=document.querySelector('.app'),top=document.querySelector('.top'),game=document.getElementById('game');
-    const appStyle=getComputedStyle(app),panelStyle=getComputedStyle(game);
-    const extra=parseFloat(panelStyle.paddingTop)+parseFloat(panelStyle.paddingBottom)+parseFloat(panelStyle.borderTopWidth)+parseFloat(panelStyle.borderBottomWidth);
-    const toolbar=game.querySelector('.toolbar'),toolbarStyle=getComputedStyle(toolbar);
-    const footer=toolbar.getBoundingClientRect().height+parseFloat(toolbarStyle.marginTop)+parseFloat(toolbarStyle.marginBottom);
-    const available=window.innerHeight-parseFloat(appStyle.paddingTop)-parseFloat(appStyle.paddingBottom)-top.getBoundingClientRect().height-parseFloat(getComputedStyle(top).marginBottom)-extra-footer-2;
-    game.style.setProperty('--game-fit-width',Math.max(380,available*1672/941)+extra+'px');
-  }
-  window.addEventListener('resize',fitGame);
-  new ResizeObserver(fitGame).observe(document.querySelector('.top'));
-  new ResizeObserver(fitGame).observe(document.querySelector('#game .toolbar'));
-  fitGame();
-})();
-</script>
 <style id="revisaoTelas2026">/* Revisão de telas: notebook, celular em pé e deitado. */
 button,input,select,textarea{touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button{overflow-wrap:anywhere}input,textarea,select{max-width:100%}
@@ -3021,50 +3004,102 @@ body>.app{height:auto;min-height:0!important;flex:1;min-width:0;padding:8px!impo
 body>.app>.shell{height:100%;min-height:0;flex:1;width:100%;max-width:1500px;display:flex;flex-direction:column}
 .shell>.top{flex:none;min-height:36px;margin:0 0 6px;gap:8px;flex-wrap:nowrap}.shell>.top .brand{font-size:clamp(16px,2vw,27px);letter-spacing:.6px}.shell>.top .btn{min-height:36px;padding:6px 12px;font-size:13px}
 .shell>#game{width:100%;max-width:none!important;flex:1;min-height:0;padding:6px;border-width:3px;display:flex;flex-direction:column}
-#game>.stage{height:auto!important;flex:1;min-height:0!important;aspect-ratio:auto;position:relative;overflow:hidden}
+#game>.sceneSlot>.stage{height:auto!important;flex:1;min-height:0!important;aspect-ratio:auto;position:relative;overflow:hidden}
 #game>.toolbar{flex:none;margin:6px 0 0;gap:8px}#game>.toolbar .btn{min-height:36px;padding:6px 12px;font-size:13px}
-#game>.stage>.scene,#game>.stage>.hands{height:100%;top:0;bottom:auto}
-#game>.stage>.teacher{top:auto;bottom:19%;height:57%;max-width:43%}#game>.stage>.teacher.wake{top:auto;height:54%;bottom:17%}
-#game>.stage>.board{top:8%;left:10%;right:10%;height:36%;padding:8px}#game>.stage>.board h1{font-size:clamp(22px,3.5cqw,46px)}
-#game>.stage>.question{position:absolute!important;left:8px!important;right:8px!important;bottom:8px!important;top:auto!important;margin:0!important;padding:10px;max-height:calc(100% - 44px);height:auto;overflow:visible;box-shadow:0 8px 22px #0006}
+#game>.sceneSlot>.stage>.scene,#game>.sceneSlot>.stage>.hands{height:100%;top:0;bottom:auto}
+#game>.sceneSlot>.stage>.teacher{top:auto;bottom:19%;height:57%;max-width:43%}#game>.sceneSlot>.stage>.teacher.wake{top:auto;height:54%;bottom:17%}
+#game>.sceneSlot>.stage>.board{top:8%;left:10%;right:10%;height:36%;padding:8px}#game>.sceneSlot>.stage>.board h1{font-size:clamp(22px,3.5cqw,46px)}
+#game>.sceneSlot>.stage>.question{position:absolute!important;left:8px!important;right:8px!important;bottom:8px!important;top:auto!important;margin:0!important;padding:10px;max-height:calc(100% - 44px);height:auto;overflow:visible;box-shadow:0 8px 22px #0006}
 #game .qtext{font-size:clamp(16px,1.5vw,23px);line-height:1.25;margin:0 0 8px;overflow-wrap:anywhere}
 #game .answers{gap:7px;min-width:0}#game .answers>.answer{min-height:44px;padding:9px 10px;font-size:clamp(14px,1.3vw,19px);line-height:1.2;overflow-wrap:anywhere}
 #game .stage .startCard{max-width:94%;max-height:calc(100% - 16px);padding:14px 20px}#game .startCard h2{font-size:clamp(27px,4vw,52px);margin:0 0 8px}#game .startCard p{font-size:clamp(14px,1.7vw,20px);line-height:1.3;margin:8px 0}#game .startButton{min-height:44px;font-size:22px;padding:9px 24px}
 body>.codex-autoria{flex:none;height:30px;min-height:30px;padding:2px 6px;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:0 8px;font-size:9px;line-height:1.1}body>.codex-autoria span{font-size:8px;letter-spacing:1px}body>.codex-autoria strong{font-size:10px}body>.codex-autoria small{font-size:9px}
 @media(max-width:720px){#game .answers{grid-template-columns:repeat(2,minmax(0,1fr))!important}#game .answers:has(>.answer:nth-child(3):last-child)>.answer:last-child{grid-column:1/-1}#game .answers>.answer{font-size:14px;padding:8px;min-height:44px}#game .qtext{font-size:17px;line-height:1.25}#game .stage .hud{gap:6px;flex-wrap:nowrap}#game .stage .phase{font-size:11px;padding:4px 7px}#game .hpWrap{min-width:65px}#game .gameOver h2{font-size:34px}body>.codex-autoria small{flex-basis:100%}#game .gameOver{padding:8px}#game .gameOverCard{padding:8px;max-height:100%}.shell>.top .brand{font-size:17px}.shell>.top .btn{font-size:12px;min-height:34px;padding:6px 10px}}
-@media(max-height:500px) and (orientation:landscape){body>.app{padding:5px 8px!important}.shell>.top{min-height:30px;margin-bottom:4px}.shell>.top .brand{font-size:17px}.shell>.top .btn,#game>.toolbar .btn{min-height:30px;padding:4px 10px;font-size:12px}#game>.toolbar{margin-top:4px}#game>.stage{border-width:3px}#game .stage .hud{top:5px;left:6px;right:6px;gap:6px;flex-wrap:nowrap}#game .stage .phase{font-size:11px;padding:3px 6px}#game .qtext{font-size:15px;line-height:1.2;margin-bottom:6px}#game .answers{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px}#game .answers:has(>.answer:nth-child(3):last-child)>.answer:last-child{grid-column:1/-1}#game .answers>.answer{min-height:36px;padding:6px 8px;font-size:13px;line-height:1.15}#game>.stage>.question{padding:7px;bottom:5px!important;left:5px!important;right:5px!important}#game .stage .startCard{padding:10px 16px}#game .startCard h2{font-size:25px}#game .startCard p{font-size:13px;margin:6px 0}#game .startButton{min-height:36px;font-size:19px;padding:6px 18px}#game .gameOver h2{font-size:27px}#game .gameOver p{font-size:14px}#game .gameOver button{min-height:36px;padding:6px 10px}body>.codex-autoria{height:24px;min-height:24px}body>.codex-autoria small{flex-basis:auto;font-size:8px}}
+@media(max-height:500px) and (orientation:landscape){body>.app{padding:5px 8px!important}.shell>.top{min-height:30px;margin-bottom:4px}.shell>.top .brand{font-size:17px}.shell>.top .btn,#game>.toolbar .btn{min-height:30px;padding:4px 10px;font-size:12px}#game>.toolbar{margin-top:4px}#game>.sceneSlot>.stage{border-width:3px}#game .stage .hud{top:5px;left:6px;right:6px;gap:6px;flex-wrap:nowrap}#game .stage .phase{font-size:11px;padding:3px 6px}#game .qtext{font-size:15px;line-height:1.2;margin-bottom:6px}#game .answers{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px}#game .answers:has(>.answer:nth-child(3):last-child)>.answer:last-child{grid-column:1/-1}#game .answers>.answer{min-height:36px;padding:6px 8px;font-size:13px;line-height:1.15}#game>.sceneSlot>.stage>.question{padding:7px;bottom:5px!important;left:5px!important;right:5px!important}#game .stage .startCard{padding:10px 16px}#game .startCard h2{font-size:25px}#game .startCard p{font-size:13px;margin:6px 0}#game .startButton{min-height:36px;font-size:19px;padding:6px 18px}#game .gameOver h2{font-size:27px}#game .gameOver p{font-size:14px}#game .gameOver button{min-height:36px;padding:6px 10px}body>.codex-autoria{height:24px;min-height:24px}body>.codex-autoria small{flex-basis:auto;font-size:8px}}
 @media(max-height:500px) and (orientation:landscape){#game .gameOver{gap:5px;padding:6px;justify-content:center}#game .gameOver>.reportCard{flex:0 1 auto;min-height:0;max-height:calc(100% - 68px);overflow:visible;padding:6px 10px}#game .gameOver>.reportCard .reportDocumentHead{padding-bottom:4px;gap:8px}#game .reportSchoolSeal{height:22px;width:22px}#game .reportSchoolSeal svg{height:16px;width:16px}#game .reportGradeGrid{font-size:10px}#game .reportGradeGrid th,#game .reportGradeGrid td{padding:2px 7px}#game .gameOver .reportStamp{font-size:25px;line-height:1;margin:6px 0;padding:4px 8px}#game .gameOver>.reportLossMessage{flex:none;font-size:12px;line-height:1.2;margin:0!important}#game .gameOver>button{flex:none;margin:0!important;min-height:36px}}
 </style>
 <style id="classroom-layout">
 /* A sala e todos os elementos sobre ela usam a proporção da arte original. */
 html{height:auto}
 body{height:auto;min-height:100dvh}
-.shell>#game{flex:none;max-width:var(--game-fit-width,1180px)!important}
-#game>.stage{
+body:has(#game:not(.hidden)){
+  height:100dvh;
+  overflow:hidden;
+}
+body:has(#game:not(.hidden))>.app{
+  padding-left:max(8px,env(safe-area-inset-left))!important;
+  padding-right:max(8px,env(safe-area-inset-right))!important;
+  padding-top:max(8px,env(safe-area-inset-top))!important;
+}
+body:has(#game:not(.hidden))>.codex-autoria{
+  margin-bottom:env(safe-area-inset-bottom);
+}
+.shell>#game{
+  flex:1;
+  container-type:inline-size;
+  max-width:1180px!important;
+  justify-content:center;
+}
+#game>.sceneSlot{
+  flex:1;
+  min-height:0;
+  max-height:calc(100cqw * 941 / 1672 + 8px);
+  container-type:size;
+  display:grid;
+  place-items:center;
+  --scene-border:4px;
+}
+#game>.sceneSlot>.stage{
   box-sizing:content-box;
   aspect-ratio:1672/941;
-  flex:none;
+  width:max(0px,min(calc(100cqw - 2 * var(--scene-border)),
+    calc((100cqh - 2 * var(--scene-border)) * 1672 / 941)));
+  border-width:var(--scene-border);
 }
-#game>.stage>.scene,#game>.stage>.hands{object-fit:fill}
+#game>.sceneSlot>.stage>.scene,#game>.sceneSlot>.stage>.hands{object-fit:fill}
 #game>.question{
   position:relative;
   inset:auto;
-  margin-top:6px;
-  max-height:none;
-  overflow:visible;
+  flex:0 1 auto;
+  margin:6px auto 0;
+  width:min(100%,940px);
+  max-height:46dvh;
+  overflow:auto;
+  overscroll-behavior:contain;
   box-shadow:0 3px 10px #0003;
 }
-#game>.stage>.startOverlay .startCard{padding:clamp(6px,2.4cqw,20px)}
-#game>.stage>.startOverlay .startCard h2{font-size:clamp(19px,5.5cqw,52px)}
-#game>.stage>.startOverlay .startCard p{font-size:clamp(11px,2.6cqw,20px);margin:.35em 0}
-#game>.stage>.startOverlay .startButton{font-size:clamp(13px,3.4cqw,22px)}
-#game>.stage>.hands.onDesk{
+#game>.toolbar{justify-content:center}
+#game>.toolbar>.note{text-align:center}
+@media(max-width:440px){
+  .shell>.top{gap:5px}
+  .shell>.top .brand{flex:none;font-size:clamp(12px,4vw,17px)}
+  .shell>.top .tabs{justify-content:flex-end;gap:4px}
+  .shell>.top .btn{padding-inline:6px;font-size:clamp(10px,2.7vw,12px)}
+}
+@media (min-width:540px) and (orientation:landscape){
+  #game>.question .answers:has(>.answer:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #game>.question .answers:has(>.answer:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #game>.question .answers>.answer{grid-column:auto!important}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #game>.sceneSlot{--scene-border:3px}
+  #game>.question{margin-top:4px;padding:5px 7px}
+  #game>.toolbar>.note{font-size:10px}
+  body:has(#game:not(.hidden))>.app{
+    padding-top:max(4px,env(safe-area-inset-top))!important;
+  }
+}
+#game>.sceneSlot>.stage>.startOverlay .startCard{padding:clamp(6px,2.4cqw,20px)}
+#game>.sceneSlot>.stage>.startOverlay .startCard h2{font-size:clamp(19px,5.5cqw,52px)}
+#game>.sceneSlot>.stage>.startOverlay .startCard p{font-size:clamp(11px,2.6cqw,20px);margin:.35em 0}
+#game>.sceneSlot>.stage>.startOverlay .startButton{font-size:clamp(13px,3.4cqw,22px)}
+#game>.sceneSlot>.stage>.hands.onDesk{
   inset:44% auto auto 12%;
   width:76%;
   height:76%;
 }
-#game>.stage.resting>.scene{transform:none}
-#game>.stage.resting.deskRestReady>.deskRestView{
+#game>.sceneSlot>.stage.resting>.scene{transform:none}
+#game>.sceneSlot>.stage.resting.deskRestReady>.deskRestView{
   inset:50% auto auto 16%;
   width:68%;
   height:auto;
@@ -3083,7 +3118,7 @@ body{height:auto;min-height:100dvh}
 }
 .punchArm[data-side="left"]{clip-path:inset(0 50% 0 0)}
 .punchArm[data-side="right"]{clip-path:inset(0 0 0 50%)}
-#game>.stage.dream>.board{
+#game>.sceneSlot>.stage.dream>.board{
   inset:16% 26% 48% 28%;
   height:auto;
   display:grid;
@@ -3091,13 +3126,13 @@ body{height:auto;min-height:100dvh}
   column-gap:24%;
   align-items:stretch;
 }
-#game>.stage.dream>.board h1.dreamTitle{
+#game>.sceneSlot>.stage.dream>.board h1.dreamTitle{
   grid-column:1/-1;
   line-height:1.08;
   font-size:3cqw;
   transform:none;
 }
-#game>.stage.dream .dreamChalk{
+#game>.sceneSlot>.stage.dream .dreamChalk{
   position:static;
   width:auto;
   gap:0;
@@ -3106,18 +3141,18 @@ body{height:auto;min-height:100dvh}
   line-height:1.12;
   transform:none;
 }
-#game>.stage.dream .dreamChalk span{transform:none}
-#game>.stage.dream .dreamChalkRight{text-align:right}
-#game>.stage.gentleEnding>.teacher.wakeClose,
-#game>.stage.gentleEnding>.teacher.wakeReturned{
+#game>.sceneSlot>.stage.dream .dreamChalk span{transform:none}
+#game>.sceneSlot>.stage.dream .dreamChalkRight{text-align:right}
+#game>.sceneSlot>.stage.gentleEnding>.teacher.wakeClose,
+#game>.sceneSlot>.stage.gentleEnding>.teacher.wakeReturned{
   width:auto;
   max-width:none;
   object-fit:contain;
 }
-#game>.stage.gentleEnding>.teacher.wakeClose{left:64%;bottom:-3%;height:92%}
-#game>.stage.gentleEnding>.teacher.wakeReturned{left:61%;bottom:19%;height:70%}
+#game>.sceneSlot>.stage.gentleEnding>.teacher.wakeClose{left:64%;bottom:-3%;height:92%}
+#game>.sceneSlot>.stage.gentleEnding>.teacher.wakeReturned{left:61%;bottom:19%;height:70%}
 /* Reutiliza só o tampo do cenário na frente do professor e atrás das mãos. */
-#game>.stage.gentleEnding:has(>.scene[src="./arte/sala-carteiras-laterais.png"])::after{
+#game>.sceneSlot>.stage.gentleEnding:has(>.scene[src="./arte/sala-carteiras-laterais.png"])::after{
   content:"";
   position:absolute;
   inset:0;
@@ -3127,7 +3162,7 @@ body{height:auto;min-height:100dvh}
   clip-path:polygon(10.1% 100%,14.9% 88.8%,16.6% 85.1%,18.5% 83.8%,20.4% 83.3%,
     76.3% 82.8%,79.1% 83.2%,81.0% 84.6%,82.6% 87%,88.4% 100%);
 }
-#game>.stage.gentleEnding>.teacherDialogue{
+#game>.sceneSlot>.stage.gentleEnding>.teacherDialogue{
   left:auto;
   right:43%;
   top:21%;
@@ -3135,8 +3170,8 @@ body{height:auto;min-height:100dvh}
   padding:.55em .8em;
   font-size:clamp(10px,1.9cqw,23px);
 }
-#game>.stage.gentleEnding:has(>.teacher.wakeClose)>.teacherDialogue{right:39%;top:18%}
-#game>.stage.gentleEnding>.teacherDialogue::after{
+#game>.sceneSlot>.stage.gentleEnding:has(>.teacher.wakeClose)>.teacherDialogue{right:39%;top:18%}
+#game>.sceneSlot>.stage.gentleEnding>.teacherDialogue::after{
   width:.65em;
   height:.65em;
   right:0;
@@ -3145,6 +3180,6 @@ body{height:auto;min-height:100dvh}
   transform:translateX(55%) rotate(-45deg);
 }
 @media(prefers-reduced-motion:reduce){
-  #game>.stage.resting.deskRestReady>.deskRestView{animation:none}
+  #game>.sceneSlot>.stage.resting.deskRestReady>.deskRestView{animation:none}
 }
 </style>
