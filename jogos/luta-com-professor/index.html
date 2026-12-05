@@ -499,6 +499,7 @@ function showGameOver(){
   hands.style.display='none';
   darkMoment.classList.add('on');
   gameOver.classList.add('show');
+  playGameCue('audioDerrota',.73);
   phase.textContent='VOCÊ PERDEU';
   gameOver.querySelector('button').focus();
 }
@@ -506,7 +507,7 @@ function updateLives(){
   playerLives.setAttribute('aria-label','Minhas vidas: '+state.lives+' de 3');
   playerLives.querySelectorAll('.heart').forEach((heart,index)=>heart.classList.toggle('lost',index>=state.lives));
 }
-function restartToStart(){stage.classList.remove('gentleEnding');stage.classList.add('initial');hideDialogues();stage.classList.remove('story','resting','deskRestReady','waking','clear');teacher.classList.remove('gentle','writing','wakeClose','wakeReturned','transformingProfessor','giantProfessor');eyelids.className='eyelids';clearPunch();state.running=false;winOverlay.className='winOverlay';gameOver.classList.remove('show');darkMoment.classList.remove('on');question.classList.add('hidden');playerLives.classList.remove('show');useNormalScene();boardText.textContent='';boardText.className='';setTeacher('PROF-01.png');hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';hands.style.display='';phase.textContent='Pauta do dia';hp.style.width='100%';startOverlay.classList.remove('hidden');}
+function restartToStart(){document.getElementById('audioDerrota')?.pause();stage.classList.remove('gentleEnding');stage.classList.add('initial');hideDialogues();stage.classList.remove('story','resting','deskRestReady','waking','clear');teacher.classList.remove('gentle','writing','wakeClose','wakeReturned','transformingProfessor','giantProfessor');eyelids.className='eyelids';clearPunch();state.running=false;winOverlay.className='winOverlay';gameOver.classList.remove('show');darkMoment.classList.remove('on');question.classList.add('hidden');playerLives.classList.remove('show');useNormalScene();boardText.textContent='';boardText.className='';setTeacher('PROF-01.png');hands.src='/jogostaka/assets/9b2baa7d1a7f5d070446.webp';hands.style.display='';phase.textContent='Pauta do dia';hp.style.width='100%';startOverlay.classList.remove('hidden');}
 function hitFile(){if(state.phase==='1')return state.hp===50?'PROF-04.png':'PROF-05.png';if(state.phase==='2')return ['PROF-12.png','PROF-11.png','PROF-10.png','PROF-09.png'][state.hp/25]||'PROF-12.png';if(state.phase==='3')return state.hp===80?'PROF-16.png':state.hp===60?'PROF-17.png':state.hp===40?'PROF-18.png':state.hp===20?'PROF-19.png':'PROF-20.png';return 'PROF-22.png'}
 async function fakeVictory(defeatedFile, twistAction, longer=false){
   // Sequência deliberadamente linear: não há timers concorrentes capazes de prender a fase.
@@ -785,10 +786,11 @@ fillManager();restartToStart();
 <audio id="audioFakeWinFinal" preload="auto" src="./audio/vitoria.wav"></audio>
 <audio id="audioDespertar" preload="auto" src="./audio/acordar.wav"></audio>
 <audio id="audioDanca3" preload="auto" src="./audio/batida-passos.wav"></audio>
-<audio id="audioConfronto" preload="auto" src="./audio/batida-confronto.wav" loop></audio>
+<audio id="audioConfronto" preload="auto" src="./audio/confronto-arcade.wav" loop></audio>
 <audio id="audioImpacto" preload="auto" src="./audio/impacto.wav"></audio>
 <audio id="audioRisada" preload="auto" src="./audio/risada.wav"></audio>
-<audio id="audioAdormecer" preload="auto" src="./audio/adormecer.wav"></audio>
+<audio id="audioAdormecer" preload="auto" src="./audio/adormecer-respiracao.wav"></audio>
+<audio id="audioDerrota" preload="auto" src="./audio/derrota.wav"></audio>
 <script>
 function playGameCue(id,volume){
   const cue=document.getElementById(id);
@@ -798,7 +800,7 @@ function playGameCue(id,volume){
 }
 (()=>{
   const track=document.getElementById('audioConfronto');
-  track.volume=.24;
+  track.volume=.31;
   const syncCombatAudio=()=>{
     const fighting=!game.classList.contains('hidden')&&stage.classList.contains('dream')&&
       !stage.classList.contains('story')&&!question.classList.contains('hidden');
