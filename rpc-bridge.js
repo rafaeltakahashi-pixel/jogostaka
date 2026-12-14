@@ -68,3 +68,28 @@
   }, { once: true });
  }
 })();
+
+/* Pauta do Dia reads topics from the shared Jogos do Taka bank. */
+(function(){
+  'use strict';
+  var entry=document.currentScript;
+  if(entry.dataset.game!=='luta-com-professor')return;
+  var catalog='https://jogos-do-taka.rafaeltakahashi.chatgpt.site';
+  if(location.pathname.endsWith('/manager.html')||new URL(location.href).searchParams.get('page')==='gerenciador'){
+    location.replace(catalog+'/banco/');
+    return;
+  }
+  function connectBank(){
+    var bank=document.createElement('script');
+    bank.src=catalog+'/banco-compartilhado.js?v=1';
+    bank.dataset.bankOrigin=catalog;
+    bank.onload=function(){
+      var choice=document.createElement('script');
+      choice.src=catalog+'/pauta-banco.js?v=1';
+      document.head.append(choice);
+    };
+    document.head.append(bank);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',connectBank,{once:true});
+  else connectBank();
+})();
